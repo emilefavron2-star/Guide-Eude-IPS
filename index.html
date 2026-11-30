@@ -34325,20 +34325,15 @@ function goPap(i) {
     <div class="block clin u-19b365">
     <div class="block-title" id="aod-indic"><span class="tag">Indications des AOD</span></div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;">
-      <button id="aoditab0" data-panel="aodip0" onclick="showPanel('aodip','aodip0',3)" style="background:#346538;color:#FFFFFF;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:12px;"><span class="g g-ok">✓</span> Indications reconnues</button>
-      <button id="aoditab1" data-panel="aodip1" onclick="showPanel('aodip','aodip1',3)" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:12px;"><span class="g g-no">✕</span> Quand l'AOD n'est PAS le bon choix</button>
-      <button id="aoditab2" data-panel="aodip2" onclick="showPanel('aodip','aodip2',3)" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:12px;">Choisir l'agent</button>
-    </div>
-
+    
     <div id="aodip0">
       <div class="u-e4e804">
         <table class="u-7d15ea">
           <thead><tr><th>Indication</th><th>Agents &amp; posologie</th><th>Durée</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr class="r-blue"><td><strong>FA non valvulaire</strong><br><span class="u-708a45">Prévention de l'AVC</span></td><td><span class="drug-badge line1">Apixaban 5 mg BID</span> — 2,5 mg BID si ≥ 2 critères (≥ 80 ans · ≤ 60 kg · créatinine ≥ 133 µmol/L)<br><span class="drug-badge line1">Rivaroxaban 20 mg DIE</span> avec un repas (15 mg si DFGe 30–49)<br><span class="drug-badge line2">Édoxaban 60 mg DIE</span> (30 mg si DFGe 15–50, &lt; 60 kg ou inhibiteur P-gp)<br><span class="drug-badge line2">Dabigatran 150 mg BID</span> (110 mg si ≥ 80 ans)</td><td><strong>À vie</strong>, selon le score</td><td>Indication posée par le <strong>CHADS-65</strong> — voir la section FA<br><span class="drug-badge warn">Les AOD sont préférés à la warfarine</span> en FA non valvulaire</td></tr>
-            <tr><td><strong>TEV — traitement</strong><br><span class="u-708a45">TVP · EP</span></td><td><span class="drug-badge line1">Apixaban</span> 10 mg BID × 7 j → 5 mg BID<br><span class="drug-badge line1">Rivaroxaban</span> 15 mg BID × 21 j → 20 mg DIE<br><span class="drug-badge line2">Édoxaban / dabigatran</span> — après 5–10 j d'HBPM</td><td><strong>≥ 3 mois</strong>, puis réévaluation</td><td>Apixaban et rivaroxaban permettent de <strong>se passer d'HBPM initiale</strong></td></tr>
-            <tr class="r-green"><td><strong>TEV — prévention secondaire prolongée</strong></td><td><span class="drug-badge line1">Apixaban 2,5 mg BID</span><br><span class="drug-badge line1">Rivaroxaban 10 mg DIE</span></td><td>Au-delà de 6 mois, si poursuite indiquée</td><td>Dose réduite : <strong>même efficacité, moins de saignements</strong> · propre aux anti-Xa</td></tr>
+            <tr class="r-blue"><td><strong>FA non valvulaire</strong><br><span class="u-708a45">Prévention de l'AVC</span></td><td>Apixaban · rivaroxaban · édoxaban · dabigatran — doses et ajustements selon le DFG ➜ section FA, <em>Posologie selon la fonction rénale</em></td><td><strong>À vie</strong>, selon le score</td><td>Indication posée par le <strong>CHADS-65</strong> — voir la section FA<br><span class="drug-badge warn">Les AOD sont préférés à la warfarine</span> en FA non valvulaire</td></tr>
+            <tr><td><strong>TEV — traitement</strong><br><span class="u-708a45">TVP · EP</span></td><td>Les 4 AOD — schémas ➜ tableau <em>Posologie AOD pour la TEV</em> ci-dessous</td><td><strong>≥ 3 mois</strong>, puis réévaluation</td><td>Apixaban et rivaroxaban permettent de <strong>se passer d'HBPM initiale</strong></td></tr>
+            <tr class="r-green"><td><strong>TEV — prévention secondaire prolongée</strong></td><td>Apixaban, rivaroxaban à dose réduite ➜ colonne <em>Prolongation</em> du tableau TEV</td><td>Au-delà de 6 mois, si poursuite indiquée</td><td>Dose réduite : <strong>même efficacité, moins de saignements</strong> · propre aux anti-Xa</td></tr>
             <tr><td><strong>Prophylaxie post-arthroplastie</strong><br><span class="u-708a45">Hanche · genou</span></td><td><span class="drug-badge line1">Rivaroxaban 10 mg DIE</span><br><span class="drug-badge line1">Apixaban 2,5 mg BID</span><br><span class="drug-badge line2">Dabigatran 220 mg DIE</span></td><td><strong>Hanche :</strong> ~32–35 j<br><strong>Genou :</strong> ~10–14 j</td><td>Débuter 6–10 h après la chirurgie, une fois l'hémostase acquise</td></tr>
             <tr class="r-yellow"><td><strong>MCAS / MAP stable</strong><br><span class="u-708a45">« Dose vasculaire »</span></td><td><span class="drug-badge line1">Rivaroxaban 2,5 mg BID</span> <strong>+ AAS 81 mg</strong></td><td>Au long cours</td><td>Essai <strong>COMPASS</strong> : ↓ événements CV majeurs, au prix d'une ↑ des saignements majeurs — sélection du patient essentielle<br>Voir la section MAP</td></tr>
           </tbody>
@@ -34352,7 +34347,7 @@ function goPap(i) {
       </div>
     </div>
 
-    <div id="aodip1" style="display:none;">
+    <div id="aodip1" style=""><div class="u-adf69c">QUAND L’AOD N’EST PAS LE BON CHOIX</div>
       <div class="key-fact red u-881b0e"><strong>Les AOD ne sont pas universels.</strong> Dans les situations ci-dessous, ils sont soit contre-indiqués, soit inférieurs à la warfarine ou à l'HBPM — et cette erreur a des conséquences documentées.</div>
       <div class="u-8400c5">
         <table class="u-7d15ea">
@@ -34362,7 +34357,7 @@ function goPap(i) {
             <tr><td><strong>Sténose mitrale rhumatismale modérée à sévère</strong></td><td><span class="drug-badge ci">CI</span></td><td><strong>Warfarine</strong></td><td>Population exclue des essais sur les AOD — c'est la définition même de la « FA valvulaire »</td></tr>
             <tr class="r-gray"><td><strong>SAPL triple positif</strong></td><td><span class="drug-badge ci">CI</span></td><td><strong>Warfarine</strong></td><td>Le rivaroxaban a montré <strong>plus d'événements thrombotiques</strong> que la warfarine dans cette population</td></tr>
             <tr><td><strong>Grossesse et allaitement</strong></td><td><span class="drug-badge ci">CI</span></td><td><strong>HBPM</strong></td><td>Traversent le placenta · données insuffisantes</td></tr>
-            <tr class="r-gray"><td><strong>Insuffisance rénale sévère</strong></td><td>Selon l'agent</td><td>HNF · warfarine</td><td>Dabigatran CI si DFGe &lt; 30 (85 % d'élimination rénale) · apixaban et rivaroxaban : prudence puis CI aux stades avancés</td></tr>
+            <tr class="r-gray"><td><strong>Insuffisance rénale sévère</strong></td><td>Selon l'agent</td><td>HNF · warfarine</td><td>Dabigatran CI si DFGe &lt; 30 · apixaban et rivaroxaban : prudence puis CI aux stades avancés</td></tr>
             <tr><td><strong>Insuffisance hépatique Child-Pugh C</strong></td><td><span class="drug-badge ci">CI</span></td><td>Selon le contexte</td><td>Coagulopathie associée + métabolisme altéré</td></tr>
             <tr class="r-gray"><td><strong>Cancer digestif ou génito-urinaire actif</strong></td><td>Prudence</td><td><strong>HBPM</strong> ou apixaban</td><td>Risque accru de saignement muqueux avec l'édoxaban et le rivaroxaban</td></tr>
             <tr><td><strong>Poids extrêmes</strong></td><td>Prudence</td><td>Discuter · envisager un dosage</td><td>Données limitées aux poids très élevés — apixaban et rivaroxaban semblent les mieux étayés</td></tr>
@@ -34372,7 +34367,7 @@ function goPap(i) {
       <div class="key-fact yellow u-101bb9"><strong>Le raccourci mnémotechnique :</strong> devant une valve mécanique, une sténose mitrale rhumatismale, un SAPL triple positif ou une grossesse — <strong>l'AOD n'est jamais la réponse</strong>. Ce sont les quatre situations où l'on revient à la warfarine ou à l'HBPM.</div>
     </div>
 
-    <div id="aodip2" style="display:none;">
+    <div id="aodip2" style=""><div class="u-adf69c">CHOISIR L’AGENT</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
         <div class="u-d3d153">
           <strong class="u-4ce112">Apixaban — le choix par défaut</strong>
@@ -34384,14 +34379,14 @@ function goPap(i) {
         </div>
         <div class="u-791e69">
           <strong class="u-4ce112">Dabigatran — l'antidote</strong>
-          <div class="u-cf04ad">Seul AOD doté d'un <strong>antidote remboursé</strong> (idarucizumab)<br>À privilégier si le risque de saignement majeur ou de geste urgent domine<br><span class="drug-badge ci">85 % d'élimination rénale</span> · dyspepsie fréquente</div>
+          <div class="u-cf04ad">Seul AOD doté d'un <strong>antidote remboursé</strong> (idarucizumab)<br>À privilégier si le risque de saignement majeur ou de geste urgent domine<br><span class="drug-badge ci">élimination surtout rénale (➜ Pharmacologie)</span> · dyspepsie fréquente</div>
         </div>
         <div class="u-a31c1b">
           <strong class="u-8f0efd">Édoxaban — la niche</strong>
           <div class="u-cf04ad">Uniquotidien, après une phase d'HBPM<br><span class="drug-badge warn">Efficacité réduite si DFGe élevé</span> (&gt; 95 mL/min) en FA — particularité contre-intuitive à connaître</div>
         </div>
       </div>
-      <div class="key-fact blue u-94cfd7"><strong>En pratique, trois questions suffisent :</strong> le patient a-t-il une <strong>indication reconnue</strong> ? · a-t-il une des <strong>quatre situations d'exclusion</strong> (valve mécanique, sténose mitrale rhumatismale, SAPL triple positif, grossesse) ? · quel est son <strong>DFGe</strong> ? Les réponses déterminent l'agent et la dose dans la grande majorité des cas.</div>
+      <div class="key-fact blue u-94cfd7"><strong>En pratique, trois questions suffisent :</strong> le patient a-t-il une <strong>indication reconnue</strong> ? · a-t-il une des <strong>quatre situations d'exclusion</strong> (➜ raccourci ci-dessus) ? · quel est son <strong>DFGe</strong> ? Les réponses déterminent l'agent et la dose dans la grande majorité des cas.</div>
     </div>
 
     <script>
@@ -34407,30 +34402,15 @@ function goPap(i) {
         </thead>
         <tbody>
           <tr><td><strong>Cible</strong></td><td>Xa</td><td>Xa</td><td>Xa</td><td>IIa (thrombine)</td></tr>
-          <tr class="r-gray"><td><strong>Schéma TEV</strong></td><td>10 mg BID × 7j → 5 mg BID</td><td>15 mg BID × 21j → 20 mg DIE</td><td>HBPM 5–10j → 60 mg DIE</td><td>HBPM 5–10j → 150 mg BID</td></tr>
-          <tr><td><strong>Schéma FA</strong></td><td>5 mg BID (2,5 mg BID si ≥2 critères)</td><td>20 mg DIE (avec repas)</td><td>60 mg DIE</td><td>150 mg BID (110 mg si ≥80 ans)</td></tr>
-          <tr class="r-gray"><td><strong>Biodisponibilité</strong></td><td>~50%</td><td>80–100% (avec aliments)</td><td>62%</td><td>6,5%</td></tr>
+                              <tr class="r-gray"><td><strong>Biodisponibilité</strong></td><td>~50%</td><td>80–100% (avec aliments)</td><td>62%</td><td>6,5%</td></tr>
           <tr><td><strong>Clairance rénale</strong></td><td>27%</td><td>33%</td><td>50%</td><td>85% </td></tr>
-          <tr class="r-gray"><td><strong>Effet aliments</strong></td><td>Non</td><td>Oui (dose thérapeutique ≥15mg — sinon -75% efficacité)</td><td>Non</td><td>Non (intolérance digestive)</td></tr>
+          <tr class="r-gray"><td><strong>Effet aliments</strong></td><td>Non</td><td>Oui : à dose ≥ 15 mg, prendre avec un repas — sinon absorption ↓ 75 %, risque de récidive de TEV</td><td>Non</td><td>Non (intolérance digestive)</td></tr>
           <tr><td><strong>Demi-vie</strong></td><td>~12h</td><td>7–13h</td><td>10–14h</td><td>14–17h</td></tr>
-          <tr class="r-gray"><td><strong>Antidote</strong></td><td>Andexanet alfa (non remboursé INESSS)</td><td>Andexanet alfa (non remboursé INESSS)</td><td>Aucun approuvé</td><td>Idarucizumab (Praxbind) <span class="g g-ok">✓</span> RAMQ</td></tr>
-          <tr><td><strong>HBPM initiale requise</strong></td><td><span class="g g-no">✕</span> Non</td><td><span class="g g-no">✕</span> Non</td><td><span class="g g-ok">✓</span> Oui (5–10j)</td><td><span class="g g-ok">✓</span> Oui (5–10j)</td></tr>
-        </tbody>
+                            </tbody>
       </table>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-      <div class="key-fact blue">
-        <strong>Apixaban</strong> = le plus utilisé (2026) :<br>
-        Moins de saignements GI et hémorragiques<br>
-        BID → pic/creux plus stable que DIE<br>
-        Moins sensible à la fonction rénale<br>
-        Efficacité équivalente ou supérieure
-      </div>
-      <div class="key-fact yellow">
-        <strong>Rivaroxaban :</strong> Prendre avec un repas à dose thérapeutique (≥15 mg) — sans aliments = 75% d'absorption en moins → risque récidive TEV.
-      </div>
-    </div>
+    
   </div>
 
   <!-- Posologie TEV détaillée -->
@@ -34441,15 +34421,15 @@ function goPap(i) {
         <thead><tr><th>Médicament</th><th>Traitement initial</th><th>Long terme (3 mois+)</th><th>Prolongation &gt;6 mois </th></tr></thead>
         <tbody>
           <tr class="r-blue"><td><strong>Apixaban </strong></td><td>10 mg BID × 7 jours</td><td>5 mg BID</td><td><strong>2,5 mg BID</strong></td></tr>
-          <tr><td><strong>Rivaroxaban</strong></td><td>15 mg BID × 21 jours</td><td>20 mg DIE</td><td><strong>10 mg DIE</strong></td></tr>
-          <tr class="r-gray"><td><strong>Dabigatran</strong></td><td>HBPM × 5–10j, puis</td><td>150 mg BID (110 mg BID si ≥80 ans)</td><td>Idem</td></tr>
+          <tr><td><strong>Rivaroxaban</strong></td><td>15 mg BID × 21 jours</td><td>20 mg DIE (CI si cirrhose Child B/C)</td><td><strong>10 mg DIE</strong></td></tr>
+          <tr class="r-gray"><td><strong>Dabigatran</strong></td><td>HBPM × 5–10j, puis</td><td>150 mg BID (CI si ClCr &lt; 30) · 110 mg : non étudié en TEV selon le guide TVP de Thrombose Canada, envisageable après 80 ans ou si risque hémorragique selon son guide EP</td><td>Idem</td></tr>
           <tr><td><strong>Édoxaban</strong></td><td>HBPM × 5–10j, puis</td><td>60 mg DIE (30 mg si DFGe 15–50 ou &lt;60 kg ou inh. P-gp)</td><td>Idem</td></tr>
         </tbody>
       </table>
     </div>
     <div class="key-fact green u-101bb9">
-      <strong>Réduction de dose après 6 mois (apixaban 2,5 mg BID / rivaroxaban 10 mg DIE) :</strong> aussi efficace que le placebo ou l'AAS pour prévenir les récidives, avec MOINS de saignements. Unique aux anti-Xa — impossible avec warfarine. <em>Ne s'applique pas à la FA.</em>
-    </div>
+      <strong>Réduction de dose après 6 mois (colonne Prolongation) :</strong> aussi efficace que le placebo ou l'AAS pour prévenir les récidives, avec MOINS de saignements. Unique aux anti-Xa — impossible avec warfarine. <em>Ne s'applique pas à la FA.</em>
+    <br><strong>Thrombose Canada précise :</strong> seul l’apixaban peut être envisagé en IR sévère (prudence si ClCr 15–29). <span class="u-708a45"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Treatment</em></span> <span class="u-708a45"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></span></div>
   </div>
 
   <!-- Antidotes -->
@@ -34481,7 +34461,7 @@ function goPap(i) {
       </div>
       <div class="u-e44c74">
         <strong class="u-8f0efd">À chaque visite</strong>
-        <div class="u-cf04ad"><strong>Observance</strong> — l'oubli est le principal facteur d'échec (demi-vie courte : sauter une dose expose réellement)<br>Saignements, même mineurs<br>Poids · nouveaux médicaments<br>Réévaluer l'indication et la dose</div>
+        <div class="u-cf04ad"><strong>Observance</strong> — l'oubli est le principal facteur d'échec (➜ encadré demi-vie ci-dessous)<br>Saignements, même mineurs<br>Poids · nouveaux médicaments<br>Réévaluer l'indication et la dose</div>
       </div>
       <div class="u-70b2b4">
         <strong class="u-4ce112">Ce qu'on ne surveille PAS</strong>
@@ -34753,8 +34733,8 @@ function goPap(i) {
         </div>
       </div>
     </div>
-    <div class="key-fact red u-94cfd7">
-      <strong>EP massive — Conséquences hémodynamiques VD :</strong> L'obstruction artérielle pulmonaire ↑ post-charge VD → VD se dilate (r↑) → tension pariétale VD ↑↑ (Laplace) → compression du VG par le septum → ↓ précharge VG → ↓ DC → choc obstructif. Cercle vicieux : tachycardie compensatrice → ↑ consommation O₂ VD → ischémie VD → défaillance.
+    <div class="key-fact blue u-94cfd7">
+      <strong>EP massive :</strong> la loi de Laplace explique la dilatation et l'ischémie du VD ➜ EP, Physiopathologie (cascade en 6 étapes et cercle vicieux).
     </div>
     <div class="key-fact blue u-101bb9">
       <strong>Gradient de pression TVP :</strong> Un thrombus occlusif → R↑ → accumulation de sang en amont → ↑ pression veineuse périphérique → œdème, douleur. Les veines collatérales se développent (basse pression → shunt) mais sont insuffisantes en aigu → syndrome post-thrombotique (SPT) à long terme.
@@ -34803,8 +34783,8 @@ function goPap(i) {
           <tr><td>Veines concernées</td><td class="u-8b0eb9">Poplitée, fémorale, iliaque</td><td class="u-515747">Tibiales, péronières, muscul.</td></tr>
           <tr><td>Risque d'EP</td><td class="u-8b0eb9"><strong>Élevé (40–50%)</strong></td><td class="u-515747">Faible (5–10%)</td></tr>
           <tr><td>Risque d'extension</td><td class="u-8b0eb9">—</td><td class="u-515747"><strong>20% sans traitement</strong></td></tr>
-          <tr><td>Anticoagulation</td><td class="u-8b0eb9"><strong>Systématique</strong></td><td class="u-515747">Selon contexte (FdR, Sx) — surveillance ou traiter</td></tr>
-          <tr><td>Durée minimale</td><td class="u-8b0eb9">3 mois</td><td class="u-515747">3 mois si traitée · écho ×2 à 7j si surveillance</td></tr>
+          <tr><td>Anticoagulation</td><td class="u-8b0eb9"><strong>Systématique</strong></td><td class="u-515747">Selon le risque d’extension ➜ encadré <em>TVP distale isolée</em> (Traitement)</td></tr>
+          <tr><td>Durée minimale</td><td class="u-8b0eb9">3 mois</td><td class="u-515747">3 mois si traitée · sinon écho en série</td></tr>
         </tbody>
       </table>
     </div>
@@ -34867,7 +34847,7 @@ function goPap(i) {
       </div>
     </div>
     <div class="key-fact yellow u-101bb9">
-      <strong>~50% des MTEV sont idiopathiques</strong> (aucun facteur déclenchant identifié) → risque de récidive annuel 5–10% → anticoagulation long terme à considérer.
+      <strong>~50 % des MTEV sont idiopathiques</strong> (aucun facteur déclenchant identifié) → risque de récidive et durée ➜ tableau <em>Durée d’anticoagulation</em> (Traitement).
     </div>
     <div class="u-101bb9">
       <strong class="u-32036f">Facteurs non classifiés (risques variables) :</strong>
@@ -34946,7 +34926,7 @@ function goPap(i) {
           <tr class="r-gray"><td><strong>Cellulite (érysipèle)</strong></td><td>Fièvre + porte d'entrée + placard érythémateux chaud délimité · Leucocytose · Contexte infectieux</td></tr>
           <tr><td><strong>Lymphœdème</strong></td><td>Bilatéral souvent · Chronique · Gonflement dorsal pied (signe de Kaposi-Stemmer+) · Pas de douleur aiguë</td></tr>
           <tr class="r-gray"><td><strong>Insuffisance veineuse chronique</strong></td><td>Bilatérale · Varices · Dermite ocre · Aggravation fin de journée · ATCD TVP</td></tr>
-          <tr><td><strong>Thrombophlébite superficielle</strong></td><td>Cordon induré superficiel · Rougeur linéaire sur trajet veineux · Faible risque EP sauf si proche JSF</td></tr>
+          <tr><td><strong>Thrombophlébite superficielle</strong></td><td>Cordon induré superficiel · Rougeur linéaire sur trajet veineux · risque ➜ encadré TVS (Anatomie)</td></tr>
           <tr class="r-gray"><td><strong>Déchirure musculaire</strong></td><td>Trauma identifiable · Douleur + ecchymose · Echographie → hématome intramusculaire</td></tr>
           <tr><td><strong>Compression extrinsèque</strong></td><td>Compression artérielle/veineuse par masse · Syndrome de May-Thurner (veine iliaque gauche comprimée par artère iliaque droite)</td></tr>
         </tbody>
@@ -34958,13 +34938,13 @@ function goPap(i) {
   <div class="block clin u-19b365">
     <div class="block-title" id="tvp-ddimeres"><span class="tag">D-Dimères — Interprétation clinique</span></div>
     <div class="stat-row u-1f9ed8">
-      <div class="stat-card green"><div class="stat-num">&gt;95%</div><div class="stat-label">Sensibilité (excellente)</div></div>
+      <div class="stat-card green"><div class="stat-num">&gt;90%</div><div class="stat-label">Sensibilité (tests canadiens)</div></div>
       <div class="stat-card red"><div class="stat-num">40–50%</div><div class="stat-label">Spécificité (faible)</div></div>
       <div class="stat-card blue"><div class="stat-num">≥500 µg/L</div><div class="stat-label">Seuil standard</div></div>
       <div class="stat-card yellow"><div class="stat-num">Âge×10</div><div class="stat-label">Seuil ajusté (&gt;50 ans)</div></div>
     </div>
     <div style="margin-top:12px;font-size:13px;">
-      <strong>Seuil ajusté à l'âge (&gt;50 ans) :</strong> D-dimère seuil = âge × 10 µg/L (ex. : 70 ans → seuil = 700 µg/L). Permet d'éviter des imageries inutiles chez les personnes âgées.
+      <strong>Seuil ajusté à l'âge (&gt;50 ans) :</strong> D-dimère seuil = âge × 10 µg/L (ex. : 70 ans → seuil = 700 µg/L). Permet d'éviter des imageries inutiles chez les personnes âgées ; en TVP, envisageable mais données limitées (Thrombose Canada).
     </div>
     <div class="u-101bb9">
       <strong class="u-32036f">Faux positifs fréquents (D-dim ↑ sans MTEV) :</strong>
@@ -34986,8 +34966,7 @@ function goPap(i) {
       <span class="g g-ok">✓</span> <strong>Utilité maximale : probabilité faible/intermédiaire pour <em>exclure</em> la MTEV</strong> — Ne sert PAS à confirmer le diagnostic.
     </div>
   
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>D-dimère :</strong> sensibilité &gt; 90 % (tests canadiens) · seuil fixe standard validé; seuil ajusté à l’âge envisageable (données limitées en TVP).</p></div>
-        <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
+                <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
         </div>
 
   <!-- SPT + Villalta -->
@@ -35029,58 +35008,18 @@ function goPap(i) {
         <div class="u-300634" style="overflow-x:auto;"><figure style="background:#FFFFFF;border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0 0;"><div style="font-weight:700;font-size:13px;margin-bottom:8px;">Figure 1 — Stratégie diagnostique suggérée en cas de suspicion de TVP (Thrombose Canada)</div><div style="max-width:860px;margin:0 auto;"><svg data-fit viewBox="0 0 860 375" role="img" aria-label="Thrombose Canada figure 1 : stratégie diagnostique de la TVP" style="width:100%;height:auto;display:block;font-family:Geist,'SF Pro Display',system-ui,sans-serif;"><defs><marker id="dbA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A1A1A"/></marker><pattern id="dbH" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#D9342B"/></pattern><pattern id="dbG" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#8BD15A"/></pattern></defs><rect x="300" y="5" width="220" height="36" rx="0" fill="#0E1F5A"/><text x="410.0" y="28" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Probabilité clinique*</text><path d="M410,41 L410,52" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M200,52 L620,52" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M200,52 L200,68" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M620,52 L620,68" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="120" y="70" width="160" height="36" rx="0" fill="#0E1F5A"/><text x="200.0" y="93" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">TVP peu probable*</text><rect x="520" y="70" width="200" height="36" rx="0" fill="#0E1F5A"/><text x="620.0" y="93" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">TVP probable</text><path d="M200,106 L200,120" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="140" y="122" width="120" height="34" rx="0" fill="#0E1F5A"/><text x="200.0" y="144" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">D-dimères**</text><path d="M620,106 L620,120" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="500" y="122" width="240" height="34" rx="0" fill="#0E1F5A"/><text x="620.0" y="144" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Écho des veines proximales</text><path d="M200,156 L200,166" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M110,166 L290,166" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M110,166 L110,180" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M290,166 L290,180" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="55" y="182" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="110.0" y="203" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Négatifs</text><rect x="235" y="182" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="290.0" y="203" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Positifs</text><path d="M110,214 L110,228" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="55" y="230" width="110" height="32" rx="0" fill="#57B05A"/><text x="110.0" y="251" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Pas de TVP</text><path d="M290,214 L290,228" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="235" y="230" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="290.0" y="251" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Écho</text><path d="M290,262 L290,272" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M220,272 L370,272" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M220,272 L220,286" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M370,272 L370,286" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="165" y="288" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="220.0" y="309" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Négative</text><rect x="315" y="288" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="370.0" y="309" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Positive</text><path d="M220,320 L220,334" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M370,320 L370,334" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="165" y="336" width="110" height="32" rx="0" fill="#57B05A"/><text x="220.0" y="357" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Pas de TVP</text><rect x="315" y="336" width="110" height="32" rx="0" fill="#E8392B"/><text x="370.0" y="357" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">TVP</text><path d="M620,156 L620,166" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M560,166 L700,166" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M560,166 L560,180" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M700,166 L700,180" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="505" y="182" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="560.0" y="203" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Positive</text><rect x="645" y="182" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="700.0" y="203" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Négative</text><path d="M560,214 L560,228" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="505" y="230" width="110" height="32" rx="0" fill="#E8392B"/><text x="560.0" y="251" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">TVP</text><path d="M700,214 L700,228" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="640" y="230" width="120" height="32" rx="0" fill="#0E1F5A"/><text x="700.0" y="251" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">D-dimères**</text><path d="M700,262 L700,272" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M630,272 L780,272" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M630,272 L630,286" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M780,272 L780,286" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="575" y="288" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="630.0" y="309" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Négatifs</text><rect x="725" y="288" width="110" height="32" rx="0" fill="#0E1F5A"/><text x="780.0" y="309" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Positifs</text><path d="M630,320 L630,334" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M780,320 L780,334" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="575" y="336" width="110" height="32" rx="0" fill="#57B05A"/><text x="630.0" y="357" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Pas de TVP</text><rect x="705" y="336" width="150" height="32" rx="0" fill="#E0782A"/><text x="780.0" y="357" text-anchor="middle" font-size="13" fill="#FFFFFF" xml:space="preserve">Répéter l’écho prox.</text></svg></div><figcaption class="u-708a45" style="margin-top:8px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) (redessinée et traduite)</em></figcaption></figure></div>
         <div class="u-708a45" style="margin-top:4px;">* Probabilité clinique selon une règle validée, p. ex. Wells à 2 niveaux (&lt; 2 = peu probable, 6 %; ≥ 2 = probable, 28 %). ** D-dimère hautement sensible; s’il n’est pas disponible, écho chez tous : écho négative + peu probable = TVP exclue; probable + écho négative = répéter l’écho à 5–7 jours.</div>
         <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
-        <div style="font-family:monospace;background:#F7F6F3;border-radius:10px;padding:14px;font-size:13px;line-height:2;">
-      <div style="display:flex;gap:10px;">
-        <div style="flex:1;background:#EDF3EC;border-radius:8px;padding:10px;">
-          <strong class="u-4ce112">Wells &lt; 2 (Peu probable)</strong><br>
-          ↓<br>
-          D-dimères<br>
-          ↓<br>
-          &lt;500 → <strong>TVP exclue</strong> (pas d'écho)<br>
-          ≥500 → Écho Doppler
-        </div>
-        <div style="flex:1;background:#FDEBEC;border-radius:8px;padding:10px;">
-          <strong style="color:#9F2F2D;">Wells ≥ 2 (Probable)</strong><br>
-          ↓<br>
-          Écho Doppler d'emblée<br>
-          Si écho proximale négative → D-dimères :<br>négatifs = TVP exclue · positifs = écho répétée à 5–7 j<br>
-          ↓<br>
-          Anticoaguler en attendant si délai &gt; 4 h (Thrombose Canada)
-        </div>
-      </div>
-    </div>
-    <div class="key-fact yellow u-101bb9">
-      <strong>Écho proximale seule négative :</strong> Répéter dans 5–7 jours pour exclure l'extension d'une TVP distale non vue. Le D-dimère n'est utile <em>qu'en basse probabilité</em> pour EXCLURE.
-    </div>
-  
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Écho :</strong> proximale (fémorale, poplitée) ou jambe entière · la TVP distale s’étend en proximal dans ~20 % → écho proximale négative à répéter à 5–7 j si probabilité probable et D-dimère positif · écho de jambe entière négative = pas de répétition, mais surdiagnostic de TVP distale isolée.</p><p class="kf-p"><strong>Récidive ipsilatérale :</strong> comparer avec l’écho antérieure (nouveau segment non compressible ou ↑ ≥ 4 mm du diamètre) · <strong>membre supérieur :</strong> D-dimère puis duplex si peu probable; duplex d’emblée si probable.</p></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Corrigé selon Thrombose Canada :</strong> anticoaguler si délai &gt; 4 h (et non 48 h) · D-dimère utile après une écho proximale négative chez le patient « probable » · dabigatran 110 mg non étudié en TEV · ajustement de l’HBPM en IR (énoxaparine 1 mg/kg DIE; pas d’anti-Xa).</p></div>
-        <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
+          
+        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Écho :</strong> proximale (fémorale, poplitée) ou jambe entière · extension de la TVP distale ➜ tableau proximale vs distale → écho proximale négative à répéter à 5–7 j si probabilité probable et D-dimère positif · écho de jambe entière négative = pas de répétition, mais surdiagnostic de TVP distale isolée. Si l’écho n’est pas disponible dans les 4 h et que la suspicion est modérée à élevée : anticoaguler avant la confirmation.</p><p class="kf-p"><strong>Récidive ipsilatérale :</strong> comparer avec l’écho antérieure (nouveau segment non compressible ou ↑ ≥ 4 mm du diamètre) · <strong>membre supérieur :</strong> D-dimère puis duplex si peu probable; duplex d’emblée si probable.</p></div>
+                <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
         </div>
 
   <!-- Traitement TVP -->
   <div class="block rx u-19b365">
     <div class="block-title" id="tvp-4"><span class="tag">Traitement de la TVP (2026)</span></div>
 
-    <div class="key-fact green u-5c2773">
-      <span class="g g-ok">✓</span> <strong>Moderne, 1er choix :</strong> Apixaban ou Rivaroxaban d'emblée (dose de charge intégrée, <em>pas d'héparine préalable nécessaire</em>)
-    </div>
-
-    <div class="u-e4e804">
-      <table style="table-layout:fixed;width:100%;"><colgroup><col style="width:12%"><col style="width:44%"><col style="width:44%"></colgroup>
-        <thead><tr><th>Option</th><th>Schéma</th><th>Commentaires</th></tr></thead>
-        <tbody>
-          <tr class="r-blue"><td><strong>Apixaban 1er choix</strong></td><td>10 mg BID × 7j → 5 mg BID → 2,5 mg BID après 6 mois</td><td>Pas de HBPM initiale. Moins hémorragies GI. Favorisé chez personnes âgées.</td></tr>
-          <tr class="r-blue"><td><strong>Rivaroxaban 1er choix</strong></td><td>15 mg BID × 21j → 20 mg DIE (avec repas)</td><td>Pas de HBPM initiale. DIE = commodité. Prendre avec repas.</td></tr>
-          <tr><td><strong>HBPM → Warfarine</strong></td><td>HBPM × 5–10j + warfarine (chevaucher jusqu'à INR &gt;2 × 2 jours consécutifs)</td><td>Ancien standard. Encore valide si AOD contre-indiqué.</td></tr>
-          <tr class="r-gray"><td><strong>HBPM seule</strong></td><td>Daltéparine 200 UI/kg DIE × 6 mois</td><td>2e choix si cancer actif (premiers 6 mois) — AOD de plus en plus acceptés</td></tr>
-          <tr><td><strong>Dabigatran</strong></td><td>HBPM × 5–10j → 150 mg BID</td><td>Nécessite HBPM initiale (pas de dose de charge). Antidote disponible RAMQ.</td></tr>
-        </tbody>
-      </table>
-    </div>
-        <div class="u-adf69c" style="margin-top:14px;">OPTIONS D’ANTICOAGULATION INITIALE (THROMBOSE CANADA, FIGURE 1)</div>
+            <div class="u-adf69c" style="margin-top:14px;">OPTIONS D’ANTICOAGULATION INITIALE (THROMBOSE CANADA, FIGURE 1)</div>
         <div class="u-300634" style="overflow-x:auto;"><figure style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0 0;"><div style="font-weight:700;font-size:13px;margin-bottom:8px;">Figure 1 — Options d’anticoagulation initiale pour le traitement de la TVP</div><div style="max-width:960px;margin:0 auto;min-width:520px;"><svg data-fit viewBox="60 525 700 600" role="img" aria-label="Options d’anticoagulation initiale pour le traitement de la TVP" style="width:100%;height:auto;display:block;font-family:Geist,'SF Pro Display',system-ui,sans-serif;"><defs><marker id="tvpB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4F81BD"/></marker><marker id="tvpA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A1A1A"/></marker></defs><text x="78" y="558" font-size="22" font-weight="700" fill="#1F2A33">1. Apixaban ou rivaroxaban</text><circle cx="96" cy="600" r="5" fill="#4F81BD"/><path d="M96,600 L492,600" stroke="#4F81BD" stroke-width="3" fill="none" marker-end="url(#tvpB)"/><rect x="149" y="576" width="140" height="61" fill="#4F81BD"/><text x="219.0" y="601.5" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Apixaban ou</text><text x="219.0" y="623.5" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">rivaroxaban</text><path d="M76,640 L736,640" stroke="#4F81BD" stroke-width="1.2"/><text x="78" y="677" font-size="22" font-weight="700" fill="#1F2A33">2. HBPM (énoxaparine, daltéparine ou tinzaparine)</text><circle cx="100" cy="718" r="5" fill="#4F81BD"/><path d="M100,718 L497,718" stroke="#4F81BD" stroke-width="3" fill="none" marker-end="url(#tvpB)"/><rect x="154" y="696" width="140" height="35" fill="#4F81BD"/><text x="224.0" y="719.5" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">HBPM</text><path d="M76,758 L736,758" stroke="#4F81BD" stroke-width="1.2"/><text x="78" y="803" font-size="22" font-weight="700" fill="#1F2A33">3. Édoxaban ou dabigatran</text><circle cx="100" cy="845" r="5" fill="#4F81BD"/><path d="M100,845 L345,845" stroke="#4F81BD" stroke-width="3" fill="none"/><circle cx="345" cy="845" r="5" fill="#4F81BD"/><rect x="158" y="826" width="136" height="36" fill="#4F81BD"/><text x="226.0" y="850.0" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">HBPM</text><circle cx="345" cy="903" r="5" fill="#4F81BD"/><path d="M345,903 L740,903" stroke="#4F81BD" stroke-width="3" fill="none" marker-end="url(#tvpB)"/><rect x="402" y="882" width="136" height="61" fill="#4F81BD"/><text x="470.0" y="907.5" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Édoxaban ou</text><text x="470.0" y="929.5" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">dabigatran</text><path d="M76,968 L736,968" stroke="#4F81BD" stroke-width="1.2"/><text x="78" y="1007" font-size="22" font-weight="700" fill="#1F2A33">4. Warfarine</text><circle cx="100" cy="1048" r="5" fill="#4F81BD"/><path d="M100,1048 L345,1048" stroke="#4F81BD" stroke-width="3" fill="none"/><circle cx="345" cy="1048" r="5" fill="#4F81BD"/><rect x="152" y="1026" width="142" height="37" fill="#4F81BD"/><text x="223.0" y="1050.5" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">HBPM</text><circle cx="100" cy="1106" r="5" fill="#4F81BD"/><path d="M100,1106 L497,1106" stroke="#4F81BD" stroke-width="3" fill="none" marker-end="url(#tvpB)"/><rect x="152" y="1085" width="142" height="36" fill="#4F81BD"/><text x="223.0" y="1109.0" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Warfarine</text></svg></div><figcaption style="font-size:11.5px;color:var(--muted,#6B6A66);margin-top:8px;line-height:1.5;">Recréée d’après Thrombose Canada, « Deep Vein Thrombosis (DVT): Treatment », figure 1. Les durées et les doses sont précisées ci-dessous.</figcaption></figure></div>
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Choix :</strong> AOD (apixaban, rivaroxaban) ou HBPM → AOD plutôt qu’AVK, <strong>sauf</strong> SAPL, interactions CYP3A4/P-gp, malabsorption, autre indication d’AVK (valve mécanique) · grossesse : HBPM seule (AOD contre-indiqués en grossesse et allaitement) · cancer : HBPM ou anti-Xa (apixaban, rivaroxaban, édoxaban) · <strong>au moins 3 mois</strong> pour tous.</p><p class="kf-p"><strong>Doses AOD :</strong> apixaban 10 mg BID × 7 j puis 5 mg BID (2,5 mg BID envisageable après 6 mois) · rivaroxaban 15 mg BID × 21 j puis 20 mg DIE (10 mg DIE envisageable après 6 mois; CI si cirrhose Child B/C) · édoxaban 60 mg DIE (30 mg si ClCr 15–50, ≤ 60 kg ou inhibiteur P-gp) · dabigatran 150 mg BID (CI si ClCr &lt; 30) · seul l’apixaban peut être envisagé en IR sévère.</p><p class="kf-p"><strong>HBPM (poids réel) :</strong> daltéparine 200 U/kg DIE (ou 100 U/kg BID si &gt; 100 kg) · énoxaparine 1,5 mg/kg DIE ou 1 mg/kg BID · tinzaparine 175 U/kg DIE · nadroparine 171 U/kg DIE ou 86 U/kg BID.</p><p class="kf-p"><strong>Ambulatoire</strong> préféré, sauf TVP menaçant le membre, risque hémorragique élevé ou autre motif d’hospitalisation · warfarine ou HNF seules ne conviennent pas comme traitement initial · si suspicion modérée à élevée et écho non rapidement disponible : anticoaguler avant la confirmation.</p></div>
+        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Choix :</strong> AOD (apixaban, rivaroxaban) ou HBPM → AOD plutôt qu’AVK, <strong>sauf</strong> SAPL, interactions CYP3A4/P-gp, malabsorption, autre indication d’AVK (valve mécanique) · grossesse : HBPM seule (AOD contre-indiqués en grossesse et allaitement) · cancer : HBPM ou anti-Xa (apixaban, rivaroxaban, édoxaban) · <strong>au moins 3 mois</strong> pour tous.</p><p class="kf-p"><strong>Doses AOD :</strong> ➜ section AOD, <em>Posologie AOD pour la TEV</em> (avec les précisions de Thrombose Canada).</p><p class="kf-p"><strong>HBPM (poids réel) :</strong> daltéparine 200 U/kg DIE (ou 100 U/kg BID si &gt; 100 kg) · énoxaparine 1,5 mg/kg DIE ou 1 mg/kg BID · tinzaparine 175 U/kg DIE · nadroparine 171 U/kg DIE ou 86 U/kg BID.</p><p class="kf-p"><strong>Ambulatoire</strong> préféré, sauf TVP menaçant le membre, risque hémorragique élevé ou autre motif d’hospitalisation · warfarine ou HNF seules ne conviennent pas comme traitement initial · si l’écho tarde ➜ encadré Écho (Stratégie diagnostique).</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
         
 
@@ -35094,36 +35033,18 @@ function goPap(i) {
           <tr class="r-yellow"><td>TVP proximale / EP <strong>non provoquée</strong></td><td><strong>Long terme</strong> (sauf risque hémorragique élevé → 3 mois)</td><td>Récidive ~4–5%/an = même logique que FA (AVC ~4%/an). Logique anticoagulation à vie.</td></tr>
           <tr><td>TEV avec <strong>cancer actif</strong></td><td><strong>Long terme</strong> (tant que cancer actif)</td><td>Récidive très élevée sous cancer</td></tr>
           <tr class="r-gray"><td>TVP distale isolée (sous le genou)</td><td>3 mois (ou surveillance si risque hémorragique élevé)</td><td>Risque EP plus faible — décision individualisée</td></tr>
+          <tr><td>MTEV <strong>récidivante</strong> non provoquée</td><td><strong>Long terme</strong> (indéfini)</td><td>—</td></tr>
+          <tr class="r-gray"><td><strong>SAPL</strong></td><td><strong>Long terme</strong> (warfarine, RNI 2–3)</td><td>AOD contre-indiqués (➜ AOD)</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- IR -->
     <div class="key-fact blue u-94cfd7">
-      <strong>Insuffisance rénale :</strong> DFGe &lt;30 → privilégier HNF (perfusion IV) plutôt qu'HBPM. Si HBPM utilisée → énoxaparine 1 mg/kg DIE selon la monographie; pas de dosage anti-Xa pour ajuster (Thrombose Canada). Tinzaparine OK jusqu'à 20 mL/min. AOD : apixaban le mieux toléré.
+      <strong>Insuffisance rénale :</strong> DFGe &lt;30 → privilégier HNF (perfusion IV) plutôt qu'HBPM. Si HBPM utilisée → énoxaparine 1 mg/kg DIE selon la monographie; pas de dosage anti-Xa pour ajuster (Thrombose Canada). Tinzaparine OK jusqu'à 20 mL/min. AOD en IR ➜ section AOD.
     </div>
 
-    <div class="key-fact green u-101bb9">
-      <strong>Traitement ambulatoire :</strong> Toutes les TVP non massives peuvent être traitées en ambulatoire. Hospitaliser seulement si TEV cliniquement importante, risque de saignement majeur, ou suspicion forte de cancer (accélérer biopsies).
-    </div>
-    <div class="u-19b365">
-      <strong class="u-32036f">Posologie AOD pour la TEV :</strong>
-      <div class="u-527b0e">
-        <table>
-          <thead><tr><th>Médicament</th><th>Traitement initial</th><th>Long terme (≥3 mois)</th><th>Prolongation &gt;6 mois </th></tr></thead>
-          <tbody>
-            <tr class="r-blue"><td><strong>Apixaban </strong></td><td>10 mg BID × 7 jours</td><td>5 mg BID</td><td><strong>2,5 mg BID</strong></td></tr>
-            <tr><td><strong>Rivaroxaban</strong></td><td>15 mg BID × 21 jours</td><td>20 mg DIE (avec repas)</td><td><strong>10 mg DIE</strong></td></tr>
-            <tr class="r-gray"><td><strong>Dabigatran</strong></td><td>HBPM × 5–10j d'abord</td><td>150 mg BID (110 mg non étudié en TEV — Thrombose Canada)</td><td>Idem</td></tr>
-            <tr><td><strong>Édoxaban</strong></td><td>HBPM × 5–10j d'abord</td><td>60 mg DIE (30 mg si DFGe 15–50, &lt;60 kg ou inh. P-gp)</td><td>Idem</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="key-fact green u-1f9ed8">
-        <strong>Réduction de dose après 6 mois (apixaban 2,5 mg BID / rivaroxaban 10 mg DIE) :</strong> aussi efficace que placebo ou AAS pour prévenir les récidives, avec MOINS de saignements. Unique aux anti-Xa — impossible avec warfarine.
-      </div>
-    </div>
-  
+          
         <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>TVP distale isolée :</strong> anticoaguler si symptômes sévères ou risque élevé d’extension (D-dimère positif, thrombus étendu ou proche des veines proximales, pas de facteur provoquant réversible, cancer, ATCD de TEV, immobilisation du MI, patient hospitalisé), sinon écho en série sur 1–2 semaines.</p></div>
         <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Hors lectures :</strong> lois hémodynamiques, classification des facteurs de risque transitoires majeurs/mineurs, durées « ACCP 2022 » (voir le guide Thrombose Canada « VTE : Duration of Treatment », non fourni).</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Diagnosis (version 07 mai 2025) · Thrombose Canada, Clinical Guide : Deep Vein Thrombosis (DVT) — Treatment</em></div>
@@ -35160,11 +35081,8 @@ function goPap(i) {
             <tr class="r-blue"><td><strong>Dabigatran</strong></td><td>IIa (thrombine) direct</td><td>PO</td><td>TT ou dTT (rare)</td></tr>
           </tbody>
         </table>
-        <div class="key-fact green u-b29b60">
-          <span class="g g-ok">✓</span> <strong>AOD = 1er choix</strong> MTEV (sauf grossesse → HBPM, cancer → HBPM ou édoxaban/rivaroxaban, SAPL → warfarine INR 2–3 recommandée)
-        </div>
-        <div class="u-9c9104">
-          <strong>Thrombolyse :</strong> Altéplase IV (tPA) → active le plasminogène → plasmine → lyse fibrine. Réservée aux EP massives avec instabilité hémodynamique (CI relatives : chirurgie &lt; 10j, AVC &lt; 3 mois, saignement actif).
+                <div class="u-9c9104">
+          <strong>Thrombolyse :</strong> altéplase IV (tPA) → plasminogène → plasmine → lyse de la fibrine ; indications et contre-indications ➜ sections Thrombolyse thérapeutique et EP.
         </div>
       </div>
     </div>
@@ -35230,21 +35148,7 @@ function goPap(i) {
           </tbody>
         </table>
       </div>
-      <div>
-        <strong class="u-32036f">Durée d'anticoagulation :</strong>
-        <table class="u-1f9ed8">
-          <thead><tr><th>Situation</th><th>Durée</th></tr></thead>
-          <tbody>
-            <tr><td>TVP distale provoquée (FdR transitoire mineur)</td><td>3 mois</td></tr>
-            <tr class="r-gray"><td>TVP proximale / EP provoquée (FdR transitoire majeur)</td><td>3 mois</td></tr>
-            <tr><td>1re MTEV non provoquée</td><td>≥ 3 mois → réévaluer bénéfice/risque prolongation</td></tr>
-            <tr class="r-gray"><td>MTEV récidivante non provoquée</td><td>Long terme (indéfini)</td></tr>
-            <tr><td>MTEV + cancer actif</td><td>Long terme (HBPM ou AOD)</td></tr>
-            <tr class="r-gray"><td>SAPL</td><td>Long terme (warfarine INR 2–3)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </div>
     <div class="u-94cfd7">
       <strong class="u-32036f">Enseignement patient :</strong>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
@@ -35355,7 +35259,7 @@ function goPap(i) {
           <div>2. Obstruction artérielle → ↑ résistances vasculaires pulmonaires (RVP)</div>
           <div>3. Dilatation VD → compression et déviation du septum (D→G)</div>
           <div>4. ↓ précharge VG → ↓ DC → hypotension systémique</div>
-          <div>5. Ischémie sous-endocardique VD → dysfonction VD (troponine ↑)</div>
+          <div>5. Ischémie sous-endocardique VD (tension pariétale ↑↑, loi de Laplace) → dysfonction VD (troponine ↑) · cercle vicieux : tachycardie compensatrice → ↑ consommation d'O₂ du VD → ischémie → défaillance</div>
           <div>6. Libération BNP/NT-proBNP par surcharge pression VD</div>
         </div>
       </div>
@@ -35366,10 +35270,7 @@ function goPap(i) {
           <div>2. <strong>Effet shunt</strong> : redistribution du débit → zones mal ventilées mais perfusées → hypoxémie V/Q bas</div>
           <div>3. <strong>Foramen ovale perméable (FOP)</strong> : si P OD &gt; OG → shunt D→G → hypoxémie réfractaire</div>
         </div>
-        <div class="key-fact yellow u-b29b60">
-          <strong>Infarctus pulmonaire</strong> : seulement ~10% des EP (vascularisation double : pulmonaire + bronchique) → douleur pleurale + hémoptysie
-        </div>
-      </div>
+              </div>
     </div>
     <div class="u-94cfd7">
       <strong class="u-32036f">Zones de West &amp; Circulation pulmonaire :</strong>
@@ -35384,7 +35285,7 @@ function goPap(i) {
         </table>
       </div>
       <div class="key-fact blue u-b29b60">
-        HTP définie : PAP moy ≥ 25 mmHg. Seuil EP→HTP aiguë : obstruction &gt;30–50% de la vascularisation. HTP post-embolique chronique (HTAP-C) si &gt;3 mois persistante.
+        HTP définie : PAP moy ≥ 25 mmHg. Seuil EP→HTP aiguë : obstruction &gt;30–50% de la vascularisation. HTP post-embolique chronique ➜ Complications.
       </div>
     </div>
   
@@ -35420,26 +35321,7 @@ function goPap(i) {
   <!-- Score Genève révisé + PERC -->
   <div class="block clin u-19b365">
     <div class="block-title" id="ep3-1"><span class="tag">Score de Wells EP</span></div>
-    <div class="u-527b0e">
-      <table>
-        <thead><tr><th>Critère</th><th>Points</th></tr></thead>
-        <tbody>
-          <tr class="r-red"><td><strong>Signes / symptômes cliniques de TVP</strong></td><td><strong>+3</strong></td></tr>
-          <tr class="r-red"><td><strong>Aucun diagnostic alternatif plus probable que l'EP</strong></td><td><strong>+3</strong></td></tr>
-          <tr><td>ATCD de TVP ou EP</td><td>+1,5</td></tr>
-          <tr class="r-gray"><td>Immobilisation &gt; 3 jours ou chirurgie &lt; 4 semaines</td><td>+1,5</td></tr>
-          <tr><td>Fréquence cardiaque &gt; 100/min</td><td>+1,5</td></tr>
-          <tr class="r-gray"><td>Hémoptysie</td><td>+1</td></tr>
-          <tr><td>Néoplasie active</td><td>+1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <div style="background:#EDF3EC;border-radius:8px;padding:10px 14px;flex:1;min-width:120px;text-align:center;"><strong class="u-4ce112">0–1,5 = Faible</strong><br><small>D-dimères</small></div>
-      <div style="background:#FBF3DB;border-radius:8px;padding:10px 14px;flex:1;min-width:120px;text-align:center;"><strong class="u-4ce112">2–5,5 = Intermédiaire</strong><br><small>D-dimères → si positifs → Angio-TDM</small></div>
-      <div style="background:#FDEBEC;border-radius:8px;padding:10px 14px;flex:1;min-width:120px;text-align:center;"><strong style="color:#9F2F2D;">≥ 6 = Élevé</strong><br><small>Angio-TDM directement</small></div>
-    </div>
-  
+      
         <div class="u-adf69c" style="margin-top:14px;">TABLEAU 1 — SCORE DE WELLS POUR L’EP</div>
         <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Variable</th><th>Points</th></tr></thead><tbody><tr><td>Signes et symptômes cliniques de TVP</td><td>3</td></tr><tr><td>ATCD de TVP ou d’EP</td><td>1,5</td></tr><tr><td>Immobilisation &gt; 3 jours ou chirurgie dans les 4 semaines</td><td>1,5</td></tr><tr><td>FC &gt; 100/min</td><td>1,5</td></tr><tr><td>Hémoptysie</td><td>1</td></tr><tr><td>Cancer</td><td>1</td></tr><tr><td>Aucun diagnostic alternatif plus probable que l’EP</td><td>3</td></tr></tbody></table></div>
         <div class="u-708a45" style="margin-top:4px;">Total : EP peu probable &lt; 4,5 · probable &gt; 4,5 · probabilité faible &lt; 2 / modérée 2–6 / élevée &gt; 6.</div>
@@ -35453,33 +35335,9 @@ function goPap(i) {
         <div class="u-300634" style="overflow-x:auto;"><figure style="background:#FFFFFF;border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0 0;"><div style="font-weight:700;font-size:13px;margin-bottom:8px;">Figure 1 — Algorithme diagnostique suggéré en cas de suspicion d’EP (Thrombose Canada)</div><div style="max-width:890px;margin:0 auto;"><svg data-fit viewBox="0 0 890 378" role="img" aria-label="Thrombose Canada figure 1 : algorithme diagnostique de l’EP" style="width:100%;height:auto;display:block;font-family:Geist,'SF Pro Display',system-ui,sans-serif;"><defs><marker id="dbA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A1A1A"/></marker><pattern id="dbH" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#D9342B"/></pattern><pattern id="dbG" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#8BD15A"/></pattern></defs><rect x="310" y="5" width="260" height="30" rx="6" fill="#D93A3A"/><text x="440.0" y="24" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Suspicion d’EP</text><path d="M440,35 L440,45" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="180" y="45" width="520" height="30" rx="6" fill="#D93A3A"/><text x="440.0" y="64" text-anchor="middle" font-size="14" fill="#FFFFFF" xml:space="preserve">Évaluer la stabilité hémodynamique</text><path d="M200,75 L200,88" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M680,75 L680,88" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="160" y="88" width="80" height="26" rx="6" fill="#283B7A"/><text x="200.0" y="105" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">TAS ≥ 90</text><rect x="640" y="88" width="80" height="26" rx="6" fill="#283B7A"/><text x="680.0" y="105" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">TAS &lt; 90</text><path d="M200,114 L200,124" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="110" y="124" width="180" height="26" rx="6" fill="#283B7A"/><text x="200.0" y="141" text-anchor="middle" font-size="12" fill="#FFFFFF" xml:space="preserve">Évaluer la probabilité clinique</text><path d="M140,150 L140,162" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M260,150 L260,162" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="85" y="162" width="110" height="26" rx="6" fill="#283B7A"/><text x="140.0" y="179" text-anchor="middle" font-size="12" fill="#FFFFFF" xml:space="preserve">EP peu probable</text><rect x="205" y="162" width="110" height="26" rx="6" fill="#283B7A"/><text x="260.0" y="179" text-anchor="middle" font-size="12" fill="#FFFFFF" xml:space="preserve">EP probable</text><path d="M140,188 L140,198" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="70" y="198" width="140" height="26" rx="6" fill="#283B7A"/><text x="140.0" y="215" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">D-dimères</text><path d="M260,188 L260,198" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="205" y="198" width="120" height="26" rx="6" fill="#283B7A"/><text x="265.0" y="215" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Angio-TDM ou V/Q</text><path d="M100,224 L100,236" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M185,224 L185,236" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="45" y="236" width="90" height="26" rx="6" fill="#283B7A"/><text x="90.0" y="253" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Positifs</text><rect x="145" y="236" width="90" height="26" rx="6" fill="#283B7A"/><text x="190.0" y="253" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Négatifs</text><path d="M185,262 L185,282" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="135" y="284" width="110" height="26" rx="6" fill="#283B7A"/><text x="190.0" y="301" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">EP exclue ᵇ</text><path d="M90,262 L90,330" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M90,330 L240,330" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M240,330 L240,226" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M290,224 L290,236" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="255" y="236" width="80" height="26" rx="6" fill="#283B7A"/><text x="295.0" y="253" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Positive</text><path d="M225,224 L215,282" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M295,262 L295,284" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="255" y="284" width="110" height="56" rx="6" fill="#283B7A"/><text x="310.0" y="301" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" xml:space="preserve">EP confirmée</text><text x="310.0" y="316" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">Amorcer</text><text x="310.0" y="331" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">l’anticoagulation</text><path d="M680,114 L680,124" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="565" y="124" width="230" height="40" rx="6" fill="#4E79B8"/><text x="680.0" y="140" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">Angio-TDM disponible tout de suite</text><text x="680.0" y="156" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">et patient assez stable?</text><path d="M620,164 L620,174" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M745,164 L745,174" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="590" y="174" width="60" height="24" rx="6" fill="#4E79B8"/><text x="620.0" y="190" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Oui</text><rect x="715" y="174" width="60" height="24" rx="6" fill="#4E79B8"/><text x="745.0" y="190" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Non</text><path d="M620,198 L620,208" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="575" y="208" width="90" height="26" rx="6" fill="#4E79B8"/><text x="620.0" y="225" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Angio-TDM</text><path d="M745,198 L745,208" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="690" y="208" width="110" height="26" rx="6" fill="#4E79B8"/><text x="745.0" y="225" text-anchor="middle" font-size="12.5" fill="#FFFFFF" xml:space="preserve">Écho cardiaque</text><path d="M600,234 L600,246" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M650,234 L650,246" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="555" y="246" width="80" height="24" rx="6" fill="#4E79B8"/><text x="595.0" y="262" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">Positive</text><rect x="640" y="246" width="80" height="24" rx="6" fill="#4E79B8"/><text x="680.0" y="262" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">Négative</text><path d="M715,234 L715,246" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M785,234 L785,246" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="745" y="246" width="85" height="24" rx="6" fill="#4E79B8"/><text x="787.5" y="262" text-anchor="middle" font-size="11.5" fill="#FFFFFF" xml:space="preserve">Positive ᵃ</text><rect x="640" y="276" width="80" height="22" rx="6" fill="#4E79B8"/><text x="680.0" y="291" text-anchor="middle" font-size="11" fill="#FFFFFF" xml:space="preserve">EP exclue</text><path d="M680,270 L680,276" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><path d="M595,270 L595,312" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="540" y="314" width="110" height="56" rx="6" fill="#4E79B8"/><text x="595.0" y="332" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" xml:space="preserve">EP confirmée</text><text x="595.0" y="346" text-anchor="middle" font-size="11" fill="#FFFFFF" xml:space="preserve">Traiter; envisager</text><text x="595.0" y="360" text-anchor="middle" font-size="11" fill="#FFFFFF" xml:space="preserve">la thrombolyse</text><path d="M715,234 L715,312" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><path d="M680,298 L700,312" stroke="#1A1A1A" stroke-width="1.6" fill="none"/><rect x="660" y="314" width="110" height="56" rx="6" fill="#4E79B8"/><text x="715.0" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF" xml:space="preserve">Prob. faible/mod.</text><text x="715.0" y="346" text-anchor="middle" font-size="10.5" fill="#FFFFFF" xml:space="preserve">ou peu probable</text><text x="715.0" y="360" text-anchor="middle" font-size="10.5" fill="#FFFFFF" xml:space="preserve">Chercher une autre cause</text><path d="M785,270 L785,312" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#dbA)"/><rect x="775" y="314" width="105" height="56" rx="6" fill="#4E79B8"/><text x="827.5" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF" xml:space="preserve">Prob. élevée</text><text x="827.5" y="346" text-anchor="middle" font-size="10.5" fill="#FFFFFF" xml:space="preserve">ou probable</text><text x="827.5" y="360" text-anchor="middle" font-size="10.5" fill="#FFFFFF" xml:space="preserve">Traiter ± thrombolyse</text></svg></div><figcaption class="u-708a45" style="margin-top:8px;"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Diagnosis (version 11 juillet 2026) (redessiné et traduit)</em></figcaption></figure></div>
         <div class="u-708a45" style="margin-top:4px;">a. Écho évocatrice d’EP à haut risque : dysfonction VD sévère, VD &gt; VG, déplacement septal, embole VD/artère pulmonaire principale. b. Si la suspicion reste élevée malgré une angio-TDM négative : scintigraphie V/Q et/ou écho proximale des MI.</div>
         <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Diagnosis (version 11 juillet 2026) · Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Treatment</em></div>
-        <div style="font-family:monospace;background:#F7F6F3;border-radius:10px;padding:14px;font-size:13px;line-height:1.9;">
-      <div style="text-align:center;background:#E1F3FE;color:#111111;border-radius:8px;padding:8px;margin-bottom:8px;">Suspicion EP</div>
-      ↓<br>
-      Score de Wells EP + D-dimères (méthode sensible; seuil ajusté à l’âge recommandé : 500 µg/L si &lt; 50 ans, âge × 10 µg/L si ≥ 50 ans)<br>
-      ↓<br>
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <div style="flex:1;background:#EDF3EC;border-radius:8px;padding:10px;">
-          <strong>Wells faible + D-dim &lt;500</strong><br>
-          → EP exclue. Stopper l'anticoagulation si amorcée.
-        </div>
-        <div style="flex:1;background:#FDEBEC;border-radius:8px;padding:10px;">
-          <strong>Wells élevé OU D-dim ≥500</strong><br>
-          → <strong>Angio-TDM pulmonaire</strong> (1er choix)<br>
-          ou Scintigraphie V/Q (si IR, grossesse, allergie contraste, jeune femme)
-        </div>
-      </div>
-    </div>
-    <div class="u-b90649">
-      <strong>Bilan de base :</strong> FSC, créatinine, Na/K, AST/ALT, PT/INR, βhCG (femmes en âge de procréer), troponine, BNP/NT-proBNP, ECG, Rx thorax, écho cardiaque (si sous-massive).
-    </div>
-    <div class="key-fact yellow u-1f9ed8">
-      Amorcer le traitement <strong>dès la suspicion</strong>, sauf contre-indication (ex. cancer endomètre avec saignement actif → hépariniser et hospitaliser plutôt qu'AOD oral d'emblée).
-    </div>
-  
+                  
         <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>D-dimère :</strong> méthode hautement sensible · seuil ajusté à l’âge recommandé (500 µg/L si &lt; 50 ans; âge × 10 µg/L si ≥ 50 ans) · algorithmes YEARS (seuil 1000 si aucun des 3 critères : signes de TVP, hémoptysie, EP le diagnostic le plus probable) et PeGeD (1000 si probabilité faible, 500 si modérée) validés mais sans confirmation indépendante.</p><p class="kf-p"><strong>Imagerie :</strong> angio-TDM multidétecteurs (sensible, spécifique) · V/Q si IR sévère, grossesse, allergie au contraste, jeune avec radiographie normale; perfusion normale = EP exclue; V/Q non diagnostique → écho des MI en série · angio-TDM et V/Q sécuritaires en grossesse · instable : écho cardiaque; dysfonction VD seule ne confirme pas l’EP.</p><p class="kf-p"><strong>Délai :</strong> si les tests prennent &gt; 4 h, anticoaguler les patients à probabilité modérée ou élevée · le traitement peut attendre si l’imagerie se fait dans les 4 h (probabilité intermédiaire) ou 24 h (faible).</p></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Corrigé :</strong> stabilité définie par TAS ≥ 90 (avant : ≥ 100); seuil de D-dimère ajusté à l’âge (avant : 500 fixe).</p></div>
-        <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Diagnosis (version 11 juillet 2026) · Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Treatment</em></div>
+                <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Diagnosis (version 11 juillet 2026) · Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Treatment</em></div>
         </div>
 
   <!-- Traitement EP -->
@@ -35508,27 +35366,7 @@ function goPap(i) {
           <div style="background:#FDEBEC;padding:6px 10px;border-radius:6px;"><strong style="color:#9F2F2D;">&gt;10 = Élevé</strong></div>
         </div>
       </div>
-      <div>
-        <strong class="u-32036f">Règle PERC (PE Rule-out Criteria) :</strong>
-        <div style="font-size:13px;margin-top:6px;background:#EDF3EC;border-radius:8px;padding:12px;line-height:1.9;">
-          <div class="u-ee659d">Si probabilité FAIBLE (Wells ≤1) → appliquer PERC :</div>
-          <div><span class="g g-ok">✓</span> Âge &lt; 50 ans</div>
-          <div><span class="g g-ok">✓</span> FC &lt; 100/min</div>
-          <div><span class="g g-ok">✓</span> SpO₂ ≥ 95%</div>
-          <div><span class="g g-ok">✓</span> Pas de TVP ou EP antérieure</div>
-          <div><span class="g g-ok">✓</span> Pas d'utilisation récente d'œstrogènes</div>
-          <div><span class="g g-ok">✓</span> Pas de trauma ou chirurgie &lt; 4 semaines</div>
-          <div><span class="g g-ok">✓</span> Pas d'hémoptysie</div>
-          <div><span class="g g-ok">✓</span> Pas de cancer actif ou traité &lt; 1 an</div>
-        </div>
-        <div class="key-fact green u-b29b60">
-          <span class="g g-ok">✓</span> <strong>Tous les critères PERC présents</strong> → EP exclue sans D-dim ni imagerie (risque &lt;2%)
-        </div>
-        <div class="key-fact yellow u-2cb66a">
-          <strong>N'utiliser PERC que si probabilité clinique faible</strong> (Wells EP ≤1 ou Genève &lt;3)
-        </div>
-      </div>
-    </div>
+          </div>
   
         <div class="u-adf69c" style="margin-top:14px;">TABLEAU 2 — CRITÈRES PERC (PROBABILITÉ PRÉTEST FAIBLE)</div>
         <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Caractéristique clinique</th><th>Remplit le critère</th><th>Ne le remplit pas</th></tr></thead><tbody><tr><td>Âge &lt; 50 ans</td><td>0</td><td>1</td></tr><tr><td>FC initiale &lt; 100/min</td><td>0</td><td>1</td></tr><tr><td>SaO₂ initiale &gt; 94 % à l’air ambiant</td><td>0</td><td>1</td></tr><tr><td>Pas d’œdème unilatéral d’un MI</td><td>0</td><td>1</td></tr><tr><td>Pas d’hémoptysie</td><td>0</td><td>1</td></tr><tr><td>Pas de chirurgie ou trauma ≤ 4 semaines</td><td>0</td><td>1</td></tr><tr><td>Pas d’ATCD de TEV</td><td>0</td><td>1</td></tr><tr><td>Pas d’œstrogènes</td><td>0</td><td>1</td></tr></tbody></table></div>
@@ -35555,7 +35393,7 @@ function goPap(i) {
           </tr>
           <tr class="r-green">
             <td><strong class="u-4ce112"><span class="m-dot g">●</span> Faible risque</strong></td>
-            <td>sPESI = 0 : stable, pas de cancer, pas de cardiopathie, FC &lt;110, O₂ sat ≥90%, TAS ≥100</td>
+            <td>sPESI = 0 (➜ score ci-dessous) ou critères HESTIA</td>
             <td>Anticoagulation ambulatoire (AOD). Pas d'hospitalisation requise.</td>
           </tr>
         </tbody>
@@ -35606,7 +35444,7 @@ function goPap(i) {
       <table>
         <thead><tr><th>Test</th><th>Sensibilité</th><th>Spécificité</th><th>Interprétation IPS</th></tr></thead>
         <tbody>
-          <tr class="r-blue"><td><strong>Angio-TDM (CTPA)</strong></td><td><strong>95%</strong></td><td><strong>98%</strong></td><td>Test de référence. Contre-indiqué si allergie contraste/IR sévère/grossesse.</td></tr>
+          <tr class="r-blue"><td><strong>Angio-TDM (CTPA)</strong></td><td><strong>95%</strong></td><td><strong>98%</strong></td><td>Test de référence. V/Q si IR sévère ou allergie au contraste ; angio-TDM et V/Q sécuritaires en grossesse (Thrombose Canada).</td></tr>
           <tr><td><strong>Écho Doppler veineux (CUS)</strong></td><td>90–95%</td><td>95%</td><td>1er choix TVP proximale. Opérateur-dépendant pour distale.</td></tr>
           <tr class="r-gray"><td><strong>Scintigraphie V/Q</strong></td><td>98%</td><td>~50%</td><td>Haute Se mais souvent non diagnostique (probabilité intermédiaire). Préférer si IR, grossesse.</td></tr>
           <tr><td><strong>ECG</strong></td><td>~60%</td><td>Variable</td><td>S1Q3T3 (peu sensible), BBD, tachycardie sinusale (le plus fréquent). Ischémie sous-endocardique VD.</td></tr>
@@ -35618,7 +35456,7 @@ function goPap(i) {
       </table>
     </div>
     <div class="key-fact blue u-101bb9">
-      <strong>Bilan minimal EP :</strong> FSC · Créat · Na/K · AST/ALT · INR · βhCG (femmes) · Troponine · BNP/NT-proBNP · ECG · Rx thorax · Saturation O₂
+      <strong>Bilan minimal EP :</strong> FSC · Créat · Na/K · AST/ALT · INR · βhCG (femmes en âge de procréer) · Troponine · BNP/NT-proBNP · ECG · Rx thorax · Saturation O₂ · écho cardiaque si sous-massive
     </div>
   </div>
 
@@ -35626,47 +35464,10 @@ function goPap(i) {
   <div class="block rx u-19b365">
     <div class="block-title" id="ep3-4"><span class="tag">Traitement anticoagulant — EP</span></div>
 
-    <div class="key-fact green u-d8f31d">
-      <span class="g g-ok">✓</span> <strong>AOD d'emblée (1er choix) :</strong> Apixaban ou Rivaroxaban — dose de charge intégrée, <em>pas d'HBPM initiale nécessaire</em>. Débuter dès que le diagnostic est confirmé ou très probable.
-    </div>
-
-    <div class="u-e4e804">
-      <table>
-        <thead><tr><th>Médicament</th><th>Traitement initial</th><th>Long terme (≥3 mois)</th><th>Prolongation &gt;6 mois </th></tr></thead>
-        <tbody>
-          <tr class="r-blue"><td><strong>Apixaban </strong></td><td>10 mg BID × 7 jours</td><td>5 mg BID</td><td><strong>2,5 mg BID</strong></td></tr>
-          <tr><td><strong>Rivaroxaban</strong></td><td>15 mg BID × 21 jours</td><td>20 mg DIE (avec repas)</td><td><strong>10 mg DIE</strong></td></tr>
-          <tr class="r-gray"><td><strong>Dabigatran</strong></td><td>HBPM × 5–10j d'abord</td><td>150 mg BID (110 mg si ≥80 ans)</td><td>Idem</td></tr>
-          <tr><td><strong>Édoxaban</strong></td><td>HBPM × 5–10j d'abord</td><td>60 mg DIE (30 mg si DFGe 15–50, &lt;60 kg ou inh. P-gp)</td><td>Idem</td></tr>
-          <tr class="r-yellow"><td><strong>HBPM → Warfarine</strong></td><td>HBPM × 5–10j + warfarine (chevaucher jusqu'à INR &gt;2 × 2j)</td><td>Warfarine (cible INR 2–3)</td><td>Idem</td></tr>
-          <tr class="r-red"><td><strong>HBPM seule</strong></td><td colspan="3">Daltéparine 200 UI/kg DIE — préféré si <strong>cancer actif</strong> (6 premiers mois); AOD de plus en plus acceptés</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="u-300634">
-      <strong class="u-32036f">Durée d'anticoagulation :</strong>
-      <table class="u-1f9ed8">
-        <thead><tr><th>Situation</th><th>Durée</th></tr></thead>
-        <tbody>
-          <tr class="r-blue"><td>EP <strong>provoquée</strong> (chirurgie, facteur transitoire)</td><td><strong>3 mois</strong></td></tr>
-          <tr class="r-yellow"><td>EP <strong>non provoquée</strong></td><td><strong>Long terme</strong> (sauf risque hémorragique élevé → 3 mois)</td></tr>
-          <tr><td>EP + <strong>cancer actif</strong></td><td><strong>Long terme</strong> (tant que cancer actif)</td></tr>
-          <tr class="r-gray"><td>EP + <strong>syndrome des antiphospholipides</strong></td><td>Long terme — warfarine préférée aux AOD</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="key-fact blue u-101bb9">
-      <strong>Réduction de dose après 6 mois :</strong> Apixaban 2,5 mg BID ou Rivaroxaban 10 mg DIE — aussi efficace que placebo/AAS, moins de saignements. Unique aux anti-Xa (impossible avec warfarine).
-    </div>
-    <div class="key-fact u-1f9ed8">
-      <strong>Ambulatoire :</strong> EP faible risque (sPESI = 0, Hestia négatif) — traitement à domicile. Hospitaliser si EP massive/sous-massive, instabilité hémodynamique, comorbidités, isolement social ou cancer suspecté.
-    </div>
-  
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Traitement :</strong> AOD préférés à HBPM → warfarine · l’étendue du caillot n’influence pas le choix, sauf si thrombolyse envisagée (HNF IV) · ≥ 3 mois pour tous · apixaban 10 mg BID × 7 j puis 5 mg BID (prudence ClCr 15–29) · rivaroxaban 15 mg BID × 21 j puis 20 mg DIE · dabigatran 150 mg BID après 5–10 j d’HBPM (110 mg BID envisageable si ≥ 80 ans ou risque hémorragique) · édoxaban 60 mg DIE (30 mg selon poids, ClCr, P-gp) · après 6 mois : rivaroxaban 10 mg DIE ou apixaban 2,5 mg BID envisageables · AOD à éviter en grossesse, allaitement, IR ou IH significatives, SAPL à haut risque.</p></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Note :</strong> pour l’EP, Thrombose Canada accepte de réduire le dabigatran à 110 mg BID après 80 ans (non étudié), alors que son guide TVP indique que la réduction n’a pas été étudiée.</p></div>
-        <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Diagnosis (version 11 juillet 2026) · Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Treatment</em></div>
+    
+          
+        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Traitement :</strong> AOD préférés à HBPM → warfarine · l’étendue du caillot n’influence pas le choix, sauf si thrombolyse envisagée (HNF IV) · ≥ 3 mois pour tous · doses, ajustements et réduction après 6 mois ➜ section AOD, <em>Posologie AOD pour la TEV</em> ; HBPM seule (cancer) et HBPM → warfarine ➜ TVP et Warfarine · durée ➜ TVP, <em>Durée d’anticoagulation</em> (mêmes règles pour l’EP) · AOD à éviter en grossesse, allaitement, IR ou IH significatives, SAPL à haut risque.</p></div>
+                <div class="u-708a45" style="margin-top:6px;"><em>Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Diagnosis (version 11 juillet 2026) · Thrombose Canada, Clinical Guide : Pulmonary Embolism (PE) — Treatment</em></div>
         </div>
 
   <!-- Physiopath EP -->
@@ -35677,9 +35478,7 @@ function goPap(i) {
         <strong style="color:#9F2F2D;">Choc obstructif</strong>
         <div class="u-cf04ad">
           <div><ul class="kf-list"><li>Obstruction &gt;50–75% vascularisation</li></ul></div>
-          <div><ul class="kf-list"><li>TAS &lt;90 mmHg · Tachycardie extrême</li></ul></div>
-          <div><ul class="kf-list"><li>Dysfonction VD aiguë → bas débit</li></ul></div>
-          <div><ul class="kf-list"><li>Traitement : thrombolyse systémique</li></ul></div>
+          <div><ul class="kf-list"><li>Définition et traitement ➜ Stratification (EP massive) ; mécanisme ➜ Physiopathologie</li></ul></div>
         </div>
       </div>
       <div class="u-f88cf5">
@@ -35710,10 +35509,7 @@ function goPap(i) {
         </div>
       </div>
     </div>
-    <div class="key-fact red u-101bb9">
-      <strong>Récidive MTEV :</strong> ~30% à 5 ans si EP non provoquée sans anticoagulation prolongée. Risque annuel : ~5–10%.
-    </div>
-  </div>
+      </div>
 
 
 
