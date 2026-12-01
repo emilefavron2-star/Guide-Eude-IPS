@@ -22467,13 +22467,13 @@ function dkRenal(view) {
     <div class="section" id="sec-pneumo-gazo">
       <div class="section-header">
         <div class="section-accent u-e548d7"></div>
-        <div class="section-title"><h1>Gazométrie & Anomalies Acide-Base</h1><div class="breadcrumb">Pneumologie <span class="breadcrumb-sep">·</span> Valeurs normales <span class="breadcrumb-sep">·</span> Algorithme interprétation <span class="breadcrumb-sep">·</span> 4 Désordres acide-base</div></div>
+        <div class="section-title"><h1>Gazométrie & Anomalies Acide-Base</h1><div class="breadcrumb">Pneumologie <span class="breadcrumb-sep">·</span> Valeurs normales <span class="breadcrumb-sep">·</span> 4 Désordres acide-base <span class="breadcrumb-sep">·</span> Gazométrie en 5 étapes</div></div>
       </div>
       <div class="m-navbar">
         <button class="m-nav" onclick="goToBlock('gazo-1')">Valeurs normales</button>
-        <button class="m-nav" onclick="goToBlock('gazo-2')">Algorithme interprétation</button>
+        <button class="m-nav" onclick="goToBlock('gazo-2')">Mnémo TA</button>
         <button class="m-nav" onclick="goToBlock('gazo-3')">4 Désordres acide-base</button>
-        <button class="m-nav" onclick="goToBlock('gazo-4')">Formules compensations</button>
+        <button class="m-nav" onclick="goToBlock('gazo-4')">Delta/delta</button>
         <button class="m-nav" onclick="goToBlock('gazo-woods')">MdQ 2007</button>
       </div>
 
@@ -22486,7 +22486,7 @@ function dkRenal(view) {
           <tbody>
             <tr><td><strong>pH</strong></td><td>7,35 – 7,45</td><td>7,30 – 7,38</td><td>Équilibre acido-basique</td></tr>
             <tr><td><strong>PaCO₂</strong></td><td>35 – 45 mmHg</td><td>45 – 55 mmHg (PvCO₂)</td><td>Composante respiratoire</td></tr>
-            <tr><td><strong>HCO₃⁻</strong></td><td>22 – 26 mEq/L</td><td>24 – 28 mEq/L</td><td>Composante métabolique</td></tr>
+            <tr><td><strong>HCO₃⁻</strong></td><td>22 – 28 mEq/L</td><td>24 – 28 mEq/L</td><td>Composante métabolique</td></tr>
             <tr><td><strong>PaO₂</strong></td><td>80 – 100 mmHg</td><td>35 – 45 mmHg (PvO₂)</td><td>Oxygénation (GAS uniquement)</td></tr>
             <tr><td><strong>SaO₂</strong></td><td>95 – 100 %</td><td>60 – 80 % (SvO₂)</td><td>Saturation Hb</td></tr>
             <tr><td><strong>BE (base excess)</strong></td><td>−2 à +2 mEq/L</td><td>−2 à +3 mEq/L</td><td>Surplus/déficit base — évalue composante métabolique</td></tr>
@@ -22499,19 +22499,10 @@ function dkRenal(view) {
       </div>
 
       <div class="block para" style="margin-top:14px;border-left-color:var(--#1F6C9F);">
-        <div class="block-title" id="gazo-2"><span class="tag">Algorithme d'interprétation — 4 étapes</span></div>
-        <ol class="alg u-94cfd7"><li class="alg-step act"><div class="alg-num" aria-hidden="true">1</div><div class="alg-node"><div class="alg-title" role="heading" aria-level="4"><span><strong>pH</strong></span></div><p>pH &lt; 7,35 &rarr; <strong>Acidose</strong><br>
-            pH &gt; 7,45 &rarr; <strong>Alcalose</strong><br>
-            pH 7,35–7,45 &rarr; Normal <em>(mais désordre mixte possible !)</em></p></div></li><li class="alg-step act"><div class="alg-num" aria-hidden="true">2</div><div class="alg-node"><div class="alg-title" role="heading" aria-level="4"><span><strong>Composante primaire</strong></span></div><p>PaCO₂ anormal ? &rarr; Trouble <strong>respiratoire</strong><br>
-            HCO₃⁻ anormal ? &rarr; Trouble <strong>métabolique</strong><br>
-            Si pH et PaCO₂ vont dans la même direction &rarr; trouble métabolique primaire</p></div></li><li class="alg-step act"><div class="alg-num" aria-hidden="true">3</div><div class="alg-node"><div class="alg-title" role="heading" aria-level="4"><span><strong>Compensation attendue</strong></span></div><p>Voir tableau formules (gazo-4)<br>
-            Compensation adéquate ? &rarr; Désordre simple<br>
-            Compensation inadéquate ? &rarr; Désordre mixte</p></div></li><li class="alg-step act"><div class="alg-num" aria-hidden="true">4</div><div class="alg-node"><div class="alg-title" role="heading" aria-level="4"><span><strong>Trou anionique (si acidose métabolique)</strong></span></div><p>TA = Na&sup1; &minus; (Cl&sup1; + HCO₃⁻) · Normal 8–12 mEq/L<br>
-            TA élevé (&gt;12) : KUSMALE<br>
-            TA normal : hyperchlorémique (pertes HCO₃⁻)</p></div></li></ol>
+        <div class="block-title" id="gazo-2"><span class="tag">Trou anionique élevé — mnémo</span></div>
+        <div class="u-708a45" style="margin-top:4px;">Démarche complète : voir « La gazométrie en 5 étapes » (Le Médecin du Québec) plus bas. Trou anionique : Na⁺ − (Cl⁻ + HCO₃⁻) ; s'il est normal, l'acidose est hyperchlorémique (perte de HCO₃⁻).</div>
         <div class="key-fact u-101bb9">
-          <strong>Mnémo TA élevé (KUSMALE) :</strong> <em>K</em>étoacidose · <em>U</em>rémie · <em>S</em>alicylés · <em>M</em>éthanol/Métformine · <em>A</em>ldéhyde (éthylène glycol) · <em>L</em>actique acidose · <em>E</em>thanol<br>
-          <strong>Trou osmolaire :</strong> Osm mesurée − Osm calculée [2Na + glucose/18 + BUN/2,8] · &gt;10 → toxiques (méthanol, éthylène glycol, éthanol)
+          <strong>Mnémo TA élevé (KUSMALE) :</strong> <em>K</em>étoacidose · <em>U</em>rémie · <em>S</em>alicylés · <em>M</em>éthanol/Métformine · <em>A</em>ldéhyde (éthylène glycol) · <em>L</em>actique acidose · <em>E</em>thanol
         </div>
       </div>
 
@@ -22557,16 +22548,11 @@ function dkRenal(view) {
       </div>
 
       <div class="block rx u-19b365">
-        <div class="block-title" id="gazo-4"><span class="tag">Formules de Compensation</span></div>
+        <div class="block-title" id="gazo-4"><span class="tag">Rapport delta/delta</span></div>
+        <div class="u-708a45" style="margin-top:4px;">Compensations attendues : voir le tableau IV du Médecin du Québec plus bas.</div>
         <table class="u-7d15ea">
           <thead><tr><th>Désordre</th><th>Compensation attendue</th><th>Si hors limites</th></tr></thead>
           <tbody>
-            <tr><td><strong>Acidose respiratoire aiguë</strong></td><td>↑ HCO₃⁻ de 1 mEq/L par ↑ 10 mmHg PaCO₂</td><td>Désordre mixte</td></tr>
-            <tr><td><strong>Acidose respiratoire chronique</strong></td><td>↑ HCO₃⁻ de 3,5 mEq/L par ↑ 10 mmHg PaCO₂</td><td>Désordre mixte</td></tr>
-            <tr><td><strong>Alcalose respiratoire aiguë</strong></td><td>↓ HCO₃⁻ de 2 mEq/L par ↓ 10 mmHg PaCO₂</td><td>Désordre mixte</td></tr>
-            <tr><td><strong>Alcalose respiratoire chronique</strong></td><td>↓ HCO₃⁻ de 5 mEq/L par ↓ 10 mmHg PaCO₂</td><td>Désordre mixte</td></tr>
-            <tr><td><strong>Acidose métabolique</strong></td><td>PaCO₂ = 1,5 × HCO₃⁻ + 8 ± 2 (formule de Winter)</td><td>Si PaCO₂ &gt; prédit → acidose resp. concomitante · Si &lt; → alcalose resp. concomitante</td></tr>
-            <tr><td><strong>Alcalose métabolique</strong></td><td>↑ PaCO₂ de 0,7 mmHg par ↑ 1 mEq/L HCO₃⁻ (max ~55 mmHg)</td><td>Désordre mixte</td></tr>
             <tr><td><strong>Rapport delta/delta (TA élevé)</strong></td><td>(TA − 12) / (24 − HCO₃⁻) — si &gt;2 : alcalose métab. concomitante · si &lt;1 : acidose hyperchlorémique concomitante</td><td>Révèle désordre caché</td></tr>
           </tbody>
         </table>
@@ -22583,7 +22569,6 @@ function dkRenal(view) {
         <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Trouble</th><th>Compensation attendue</th></tr></thead><tbody><tr><td>Acidose métabolique</td><td>↓ HCO₃⁻ de 10 → ↓ pCO₂ de 10–13 (Winter : pCO₂ = 1,5 × HCO₃⁻ + 8 ± 2)</td></tr><tr><td>Alcalose métabolique</td><td>↑ HCO₃⁻ de 10 → ↑ pCO₂ de 6–7</td></tr><tr><td>Acidose respiratoire aiguë / chronique</td><td>↑ pCO₂ de 10 → ↑ HCO₃⁻ de 1 / de 3</td></tr><tr><td>Alcalose respiratoire aiguë / chronique</td><td>↓ pCO₂ de 10 → ↓ HCO₃⁻ de 2 / de 5–6</td></tr></tbody></table></div>
         <div class="u-708a45" style="margin-top:4px;">Winter : pCO₂ réelle &lt; prévue → alcalose respiratoire primaire associée; &gt; prévue → acidose respiratoire primaire associée.</div>
         <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Trou anionique :</strong> Na⁺ − (Cl⁻ + HCO₃⁻), normale ≈ 8 (sans le K⁺) · incontournable : révèle une acidose métabolique insoupçonnée · <strong>trou osmolaire :</strong> osmolarité mesurée − calculée [2 Na⁺ + glucose + urée (+ éthanol), en mmol/L], normale ≈ 10 → si élevé avec acidose à TA ↑ : penser aux alcools toxiques (méthanol, éthylène glycol).</p><p class="kf-p"><strong>Delta-delta :</strong> dans une acidose à TA ↑ pure, la hausse du TA ≈ la baisse des HCO₃⁻ (1 pour 1) · HCO₃⁻ corrigés = HCO₃⁻ mesurés + (TA − 12) : &gt; 24 → alcalose métabolique surajoutée; &lt; 24 → acidose à TA normal surajoutée.</p><p class="kf-p"><strong>Gaz veineux :</strong> si l’hémodynamie est stable, bonne corrélation pour pH, pCO₂, HCO₃⁻ (veineux : pH ↓ 0,03–0,04, pCO₂ ↑ 5–7 mmHg, HCO₃⁻ ↓ 0,5–1,5) · en état de choc, la corrélation est perdue · pO₂ capillaire ≈ 20–30 mmHg sous l’artérielle; veineuse ≈ 50 mmHg sous.</p><p class="kf-p"><strong>pH normal ≠ absence de trouble :</strong> suspecter un trouble mixte quand pCO₂ ou HCO₃⁻ sont anormaux avec un pH normal.</p></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Divergences avec le tableau plus haut :</strong> HCO₃⁻ normal 22–28 (article) vs 22–26 · acidose respiratoire chronique +3 (article) vs +3,5 · alcalose respiratoire chronique −5 à −6 vs −5.</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Woods P, L’interprétation de la gazométrie sanguine : la fin du casse-tête !, Le Médecin du Québec 2007;42(6):31-35</em></div>
       </div>
     
