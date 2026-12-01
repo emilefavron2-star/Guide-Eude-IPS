@@ -32178,7 +32178,6 @@ function goPap(i) {
     <button class="m-nav" onclick="goToBlock('thr-2')">Contre-indications</button>
     <button class="m-nav" onclick="goToBlock('thr-compl')">Complications</button>
     <button class="m-nav" onclick="goToBlock('thr-flags')">Signaux d'alarme</button>
-    <button class="m-nav" onclick="goToBlock('thromb-tn')">Toronto Notes</button>
       </div>
 
   <div class="key-fact yellow">
@@ -32226,16 +32225,12 @@ function goPap(i) {
 
   <div class="block para u-19b365">
     <div class="block-title" id="thr-2"><span class="tag">Contre-indications à la thrombolyse</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;">
-      <div class="u-f243ae">
-        <strong style="color:#9F2F2D;"><span class="g g-no">✕</span> Absolues</strong>
-        <div class="u-256397">Antécédent d'<strong>hémorragie intracrânienne</strong><br>AVC ischémique &lt; 3 mois<br>Néoplasie intracrânienne ou malformation artério-veineuse<br>Traumatisme crânien ou chirurgie majeure &lt; 3 semaines<br><strong>Hémorragie interne active</strong> (menstruations exclues)<br><strong>Dissection aortique</strong> suspectée</div>
-      </div>
-      <div class="u-791e69">
-        <strong class="u-4ce112">Relatives</strong>
-        <div class="u-256397">HTA sévère non contrôlée (&gt; 180/110)<br>Grossesse<br>Ponction vasculaire non compressible récente<br>Anticoagulation en cours (INR &gt; 1,7)<br>RCP prolongée (&gt; 10 min) avec traumatisme thoracique<br>Chirurgie mineure ou biopsie récente</div>
-      </div>
-    </div>
+    <div class="u-adf69c" style="margin-top:4px;">TABLEAU 10 — CONTRE-INDICATIONS À LA THROMBOLYSE DANS LE STEMI</div>
+    <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Absolues</th><th>Relatives</th></tr></thead><tbody><tr><td>Hémorragie intracrânienne antérieure</td><td>HTA chronique, sévère, mal contrôlée</td></tr><tr><td>Lésion vasculaire cérébrale structurelle connue</td><td>HTA non contrôlée (PAS &gt; 180, PAD &gt; 110)</td></tr><tr><td>Néoplasie intracrânienne maligne connue</td><td>Anticoagulation en cours</td></tr><tr><td>Trauma crânien fermé ou facial important (≤ 3 mois)</td><td>Ponctions vasculaires non compressibles</td></tr><tr><td>AVC ischémique (≤ 3 mois)</td><td>AVC ischémique (&gt; 3 mois)</td></tr><tr><td>Saignement actif</td><td>Saignement interne récent (≤ 2–4 semaines)</td></tr><tr><td>Dissection aortique suspectée</td><td>RCR prolongée ou chirurgie majeure (≤ 3 semaines)</td></tr><tr><td></td><td>Grossesse</td></tr><tr><td></td><td>Ulcère peptique actif</td></tr></tbody></table></div>
+    <div class="u-adf69c" style="margin-top:14px;">AVC — CRITÈRES D’EXCLUSION DU tPA</div>
+    <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Absolus</th><th>Relatifs</th></tr></thead><tbody><tr><td>Suspicion d’hémorragie sous-arachnoïdienne</td><td>Symptômes mineurs ou en amélioration rapide</td></tr><tr><td>Hémorragie intracrânienne antérieure</td><td>Grossesse</td></tr><tr><td>Infarctus cérébral ou trauma crânien sévère dans les 3 mois</td><td>Hémorragie GI ou urinaire dans les 21 jours</td></tr><tr><td>PAS &gt; 185 ou PAD &gt; 110 mmHg</td><td>Convulsion au début avec déficit postcritique</td></tr><tr><td>Diathèse hémorragique</td><td></td></tr><tr><td>TP &gt; 15 s ou RNI &gt; 1,7</td><td></td></tr><tr><td>Plaquettes &lt; 100 000</td><td></td></tr><tr><td>Héparine reçue dans les 48 h</td><td></td></tr><tr><td>Inhibiteurs de la thrombine ou du Xa en cours</td><td></td></tr><tr><td>Glycémie &lt; 2,8 mmol/L</td><td></td></tr><tr><td>Hémorragie intracrânienne ou infarctus étendu à la TDM</td><td></td></tr></tbody></table></div>
+    <div class="u-708a45" style="margin-top:4px;">Candidat : déficit neurologique invalidant &gt; 60 min, sans résolution, dans les 4,5 h → évaluation brève et TDM cérébrale STAT.</div>
+    <div class="u-708a45" style="margin-top:6px;"><em>Toronto Notes 2022, Cardiologie C34 (tableau 10, Contraindications for Thrombolysis in STEMI) et Médecine d’urgence ER39 (Exclusion Criteria for tPA)</em></div>
     <div class="key-fact yellow u-101bb9"><strong>Une contre-indication relative n'est pas un refus automatique.</strong> Elle impose une mise en balance explicite entre le risque hémorragique et la gravité de l'événement — un choc sur EP massive ou un STEMI étendu peut justifier de passer outre. La décision est multidisciplinaire et doit être documentée.</div>
   </div>
 
@@ -32281,16 +32276,7 @@ function goPap(i) {
   </div>
 
 
-<div class="block flag" id="thromb-tn" style="margin-top:14px;">
-        <div class="block-title"><span class="tag">Contre-indications selon le contexte<span class="tag-sub"><span class="tag-dash"> — </span>Toronto Notes</span></span></div>
-        <div class="u-adf69c" style="margin-top:4px;">TABLEAU 10 — CONTRE-INDICATIONS À LA THROMBOLYSE DANS LE STEMI</div>
-        <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Absolues</th><th>Relatives</th></tr></thead><tbody><tr><td>Hémorragie intracrânienne antérieure</td><td>HTA chronique, sévère, mal contrôlée</td></tr><tr><td>Lésion vasculaire cérébrale structurelle connue</td><td>HTA non contrôlée (PAS &gt; 180, PAD &gt; 110)</td></tr><tr><td>Néoplasie intracrânienne maligne connue</td><td>Anticoagulation en cours</td></tr><tr><td>Trauma crânien fermé ou facial important (≤ 3 mois)</td><td>Ponctions vasculaires non compressibles</td></tr><tr><td>AVC ischémique (≤ 3 mois)</td><td>AVC ischémique (&gt; 3 mois)</td></tr><tr><td>Saignement actif</td><td>Saignement interne récent (≤ 2–4 semaines)</td></tr><tr><td>Dissection aortique suspectée</td><td>RCR prolongée ou chirurgie majeure (≤ 3 semaines)</td></tr><tr><td></td><td>Grossesse</td></tr><tr><td></td><td>Ulcère peptique actif</td></tr></tbody></table></div>
-        <div class="u-adf69c" style="margin-top:14px;">AVC — CRITÈRES D’EXCLUSION DU tPA</div>
-        <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Absolus</th><th>Relatifs</th></tr></thead><tbody><tr><td>Suspicion d’hémorragie sous-arachnoïdienne</td><td>Symptômes mineurs ou en amélioration rapide</td></tr><tr><td>Hémorragie intracrânienne antérieure</td><td>Grossesse</td></tr><tr><td>Infarctus cérébral ou trauma crânien sévère dans les 3 mois</td><td>Hémorragie GI ou urinaire dans les 21 jours</td></tr><tr><td>PAS &gt; 185 ou PAD &gt; 110 mmHg</td><td>Convulsion au début avec déficit postcritique</td></tr><tr><td>Diathèse hémorragique</td><td></td></tr><tr><td>TP &gt; 15 s ou RNI &gt; 1,7</td><td></td></tr><tr><td>Plaquettes &lt; 100 000</td><td></td></tr><tr><td>Héparine reçue dans les 48 h</td><td></td></tr><tr><td>Inhibiteurs de la thrombine ou du Xa en cours</td><td></td></tr><tr><td>Glycémie &lt; 2,8 mmol/L</td><td></td></tr><tr><td>Hémorragie intracrânienne ou infarctus étendu à la TDM</td><td></td></tr></tbody></table></div>
-        <div class="u-708a45" style="margin-top:4px;">Candidat : déficit neurologique invalidant &gt; 60 min, sans résolution, dans les 4,5 h → évaluation brève et TDM cérébrale STAT.</div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>À harmoniser avec la liste plus haut :</strong> Toronto Notes classe le trauma crânien ou facial important ≤ <strong>3 mois</strong> en CI absolue (la liste indique « &lt; 3 semaines ») et la chirurgie majeure ou la RCR prolongée ≤ 3 semaines en CI <strong>relative</strong> · les seuils diffèrent selon le contexte (TA &gt; 180/110 dans le STEMI, &gt; 185/110 dans l’AVC).</p></div>
-        <div class="u-708a45" style="margin-top:6px;"><em>Toronto Notes 2022, Cardiologie C34 (tableau 10, Contraindications for Thrombolysis in STEMI) et Médecine d’urgence ER39 (Exclusion Criteria for tPA)</em></div>
-      </div>
+
     
     
     
