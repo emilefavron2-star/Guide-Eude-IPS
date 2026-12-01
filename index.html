@@ -24407,13 +24407,8 @@ function dkRenal(view) {
           <div class="stat-card yellow"><div class="stat-num">&lt; 40 ans</div><div class="stat-label">ATCD d'asthme diagnostiqué → argument pour l'ACO</div></div>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px;">
-          <button id="acotxtab0" data-panel="acotxp0" onclick="showPanel('acotxp','acotxp0',3)" style="background:#346538;color:#FFFFFF;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:12px;">Schéma pharmacologique</button>
-          <button id="acotxtab1" data-panel="acotxp1" onclick="showPanel('acotxp','acotxp1',3)" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:12px;">Pourquoi départager</button>
-          <button id="acotxtab2" data-panel="acotxp2" onclick="showPanel('acotxp','acotxp2',3)" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:12px;">Non-pharmaco &amp; suivi</button>
-        </div>
-
-        <div id="acotxp0">
+        
+        <div id="acotxp0"><div class="u-adf69c">SCHÉMA PHARMACOLOGIQUE</div>
           <div class="u-e4e804">
             <table class="u-7d15ea">
               <thead><tr><th>Étape</th><th>Traitement</th><th>Rationnel</th></tr></thead>
@@ -24438,21 +24433,10 @@ function dkRenal(view) {
           </div>
         </div>
 
-        <div id="acotxp1" style="display:none;">
+        <div id="acotxp1" style=""><div class="u-adf69c">POURQUOI DÉPARTAGER</div>
           <div class="key-fact blue u-881b0e">Départager asthme / MPOC / ACO n'est pas un exercice académique — cela <strong>change le traitement, le risque iatrogène et le pronostic</strong>.</div>
           <div class="u-8400c5">
-            <table class="u-7d15ea">
-              <thead><tr><th>&nbsp;</th><th class="u-e548d7">Asthme pur</th><th class="u-e548d7">MPOC pure</th><th class="u-e548d7">ACO (chevauchement)</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Traitement de base</strong></td><td class="u-e548d7">CSI ± BALA</td><td class="u-e548d7">BALA + AMLA ± CSI</td><td class="u-e548d7"><strong>CSI + BALA ± AMLA</strong></td></tr>
-                <tr class="r-gray"><td><strong>Rôle du CSI</strong></td><td class="u-e548d7">Pierre angulaire</td><td class="u-e548d7">Optionnel — si éos ≥ 0,1–0,3 ×10⁹/L ou exacerbations fréquentes</td><td class="u-e548d7"><strong>Obligatoire</strong></td></tr>
-                <tr><td><strong>Réponse aux CSI</strong></td><td class="u-e548d7">+++</td><td class="u-e548d7">± (si éosinophiles ↑)</td><td class="u-e548d7">+++</td></tr>
-                <tr class="r-gray"><td><strong>Éosinophiles</strong></td><td class="u-e548d7">↑↑</td><td class="u-e548d7">Normaux (sauf sous CSI)</td><td class="u-e548d7">↑</td></tr>
-                <tr><td><strong>Obstruction</strong></td><td class="u-e548d7">Réversible</td><td class="u-e548d7">Fixe</td><td class="u-e548d7">Partiellement réversible</td></tr>
-                <tr class="r-gray"><td><strong>DLCO</strong></td><td class="u-e548d7">Normale</td><td class="u-e548d7">↓↓ (emphysème)</td><td class="u-e548d7">Variable</td></tr>
-                <tr><td><strong>Pronostic</strong></td><td class="u-e548d7">Bon si traité</td><td class="u-e548d7">Progressif</td><td class="u-e548d7"><span class="drug-badge ci">Pire que chacun seul</span></td></tr>
-              </tbody>
-            </table>
+            <div class="u-708a45" style="margin-top:4px;">Comparaison asthme / MPOC / ACO : voir le tableau de la définition (CTS 2017).</div>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px;">
@@ -24471,7 +24455,7 @@ function dkRenal(view) {
           </div>
         </div>
 
-        <div id="acotxp2" style="display:none;">
+        <div id="acotxp2" style=""><div class="u-adf69c">NON-PHARMACO & SUIVI</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
             <div class="u-7144e">
               <strong style="color:#9F2F2D;">Cessation tabagique</strong>
@@ -24481,10 +24465,7 @@ function dkRenal(view) {
               <strong class="u-4ce112">Éviction des déclencheurs</strong>
               <div class="u-cf04ad">Éviction <strong>allergénique</strong> (composante asthmatique) · Irritants professionnels et domestiques · Pollution</div>
             </div>
-            <div class="u-e44c74">
-              <strong class="u-4ce112">Vaccination</strong>
-              <div class="u-cf04ad">Influenza annuelle · Pneumocoque · COVID-19 selon les recommandations en vigueur</div>
-            </div>
+            
             <div class="u-e44c74">
               <strong class="u-8f0efd">Réadaptation pulmonaire</strong>
               <div class="u-cf04ad">Mêmes indications qu'en MPOC · Améliore la capacité fonctionnelle et la qualité de vie</div>
@@ -24588,37 +24569,7 @@ function dkRenal(view) {
       </div>
 
       <!-- TRINITÉ OBSTRUCTIVE — tableau comparatif rapide -->
-      <div class="block def" style="margin-top:14px;margin-top:16px;">
-        <div class="block-title"><span class="tag">La Trinité Obstructive<span class="tag-sub"><span class="tag-dash"> &mdash; </span>Tableau comparatif rapide (Asthme / MPOC / ACO)</span></span></div>
-        <div class="u-e4e804">
-          <table class="u-7d15ea">
-            <thead>
-              <tr>
-                <th style="min-width:140px;">Caractéristique</th>
-                <th style="background:#E1F3FE;color:#1F6C9F;">Asthme</th>
-                <th style="background:#EDF3EC;color:#346538;">MPOC</th>
-                <th style="background:#E1F3FE;color:#2F3437;">ACO</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Âge typique</strong></td><td>Enfance / jeune adulte (tout âge)</td><td>&gt; 40 ans, tabagique</td><td>&gt; 40 ans + histoire d&apos;asthme</td></tr>
-              <tr class="r-gray"><td><strong>Type d&apos;inflammation</strong></td><td>&Eacute;osinophiles + mastocytes (Th2)</td><td>Neutrophiles + macrophages (Th1/17)</td><td>Mixte : éosinophiles + neutrophiles</td></tr>
-              <tr><td><strong>Spirométrie</strong></td><td>VEMS/CVF variable; normalise entre Sx</td><td>VEMS/CVF &lt; 0,70 fixe post-bronchodilatateur</td><td>VEMS/CVF &lt; 0,70 persistant, variabilité partielle</td></tr>
-              <tr class="r-gray"><td><strong>Réversibilité</strong></td><td>Complète (&#8805;12% &amp; 200 mL)</td><td>Partielle (&lt;12%) ou nulle</td><td>Partielle mais significative</td></tr>
-              <tr><td><strong>Déclencheurs</strong></td><td>Allergènes, effort, froid, AINS</td><td>Effort, infections, fumée</td><td>Allergènes + tabac + infections</td></tr>
-              <tr class="r-gray"><td><strong>CSI seul</strong></td><td><span class="g g-ok">✓</span> Efficace &mdash; traitement de base</td><td><span class="g g-no">✕</span> Contre-indiqué en monothérapie (GOLD 2026)</td><td><span class="g g-ok">✓</span> Obligatoire (ICS toujours inclus)</td></tr>
-              <tr><td><strong>BDLA (LABA/LAMA)</strong></td><td>Ajout si non contrôlé sous CSI</td><td><span class="g g-ok">✓</span> Pilier du traitement &mdash; LAMA ± LABA</td><td><span class="g g-ok">✓</span> Triple thérapie fréquente</td></tr>
-              <tr class="r-gray"><td><strong>Marqueur clé</strong></td><td>&Eacute;osinophiles sanguins · FeNO &gt;25 ppb</td><td>Score GOLD A/B/E · Tabagisme paquets-années</td><td>&Eacute;osinophiles &#8805;300 + obstruction fixe</td></tr>
-              <tr><td><strong>SABA PRN</strong></td><td>Palier 1 : SABA + ICS (GINA 2026). Éviter SABA seul</td><td>SABA pour exacerbations seulement</td><td>SABA pour exacerbations</td></tr>
-              <tr class="r-gray"><td><strong>Biothérapies</strong></td><td>Mépolizumab, dupilumab (asthme sévère éosinophilique)</td><td>Non indiqués actuellement</td><td>Mépolizumab si éosinophile élevé</td></tr>
-              <tr><td><strong>Pronostic</strong></td><td>Réversible si bien contrôlé</td><td>Progressif, irréversible</td><td>Progression plus rapide qu&apos;asthme seul</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="key-fact u-94cfd7">
-          <strong>Règle pratique IPS :</strong> Si obstruction fixe (VEMS/CVF &lt;0,70 post-BD) + histoire tabagique &#8594; MPOC. Si éosinophiles &gt;300 + Sx variables + atopie &#8594; asthme. Si les deux &#8594; ACO. <strong>Ne jamais prescrire CSI seul dans la MPOC</strong> (risque pneumonie &#8593; sans bénéfice prouvé en monothérapie).
-        </div>
-      </div>
+      
     
     
     
