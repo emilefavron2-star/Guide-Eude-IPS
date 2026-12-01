@@ -28967,7 +28967,6 @@ function goPap(i) {
         <button class="m-nav" onclick="goToBlock('htp-2')">Physiopathologie</button>
         <button class="m-nav" onclick="goToBlock('htp-3')">Manifestations & Éval.</button>
         <button class="m-nav" onclick="goToBlock('htp-4')">Traitement & Pronostic</button>
-        <button class="m-nav" onclick="goToBlock('htp-tn')">Toronto Notes</button>
       </div>
 
   <!-- Stat-cards -->
@@ -28979,16 +28978,10 @@ function goPap(i) {
           <strong>HTP pré-capillaire :</strong> PAP moy &gt; 20 mmHg + PAPO ≤ 15 mmHg + RVP &gt; 2 unités Wood (groupes 1, 3, 4, 5)<br>
           <strong>HTP post-capillaire :</strong> PAP moy &gt; 20 mmHg + PAPO &gt; 15 mmHg (groupe 2 = cardiopathie gauche)
         </div>
-        <table class="u-878d02">
-          <thead><tr><th>Groupe OMS</th><th>Catégorie</th><th>Exemples</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Groupe 1</strong></td><td>HTAP (artérielle pulmonaire)</td><td>Idiopathique, héritable (BMPR2), connectivites (ScS, LED), VIH, HTPortale, médicaments (anorexigènes)</td></tr>
-            <tr><td><strong>Groupe 2</strong></td><td>HTP post-capillaire (cardiopathie gauche)</td><td>ICFEr, ICFEp, valvulopathie mitrale/aortique — le plus fréquent!</td></tr>
-            <tr><td><strong>Groupe 3</strong></td><td>HTP par maladie pulmonaire/hypoxie</td><td>MPOC, fibrose pulm., ApnéeAS, SOH, altitude chronique</td></tr>
-            <tr><td><strong>Groupe 4</strong></td><td>HTP thromboembolique chronique (HTPTEC)</td><td>Post-EP non résolu → obstruction chronique artères pulm.</td></tr>
-            <tr><td><strong>Groupe 5</strong></td><td>HTP mécanismes multifactoriels</td><td>Sarcoïdose, LAM, maladies métaboliques, maladies systémiques</td></tr>
-          </tbody>
-        </table>
+        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Définition (TN 2022, d’après le symposium mondial 2019) :</strong> PAP moyenne &gt; 20 mmHg avec RVP ≥ 3 unités Wood au cathétérisme droit, couché, au repos · la définition ESC 2022 citée plus haut abaisse la RVP à &gt; 2 UW.</p></div>
+        <div class="u-adf69c" style="margin-top:14px;">TABLEAU 19 — CLASSIFICATION OMS ET TRAITEMENTS</div>
+        <div class="u-300634"><table class="u-7d15ea" style="min-width:820px;"><thead><tr><th>Groupe</th><th>Quelques causes</th><th>Options de traitement</th></tr></thead><tbody><tr><td>I. HTAP</td><td>Idiopathique · mutations héréditaires · connectivites (sclérodermie, LED, PR) · cardiopathie congénitale (Eisenmenger) · HTP persistante du nouveau-né · portopulmonaire · VIH · médicaments et toxines (anorexigènes) · schistosomiase · hémangiomatose capillaire · maladie veino-occlusive</td><td>BCC si vasoréactivité · thérapie avancée seule ou combinée : prostanoïdes, antagonistes des récepteurs de l’endothéline, inhibiteurs de la PDE5 · greffe pulmonaire si réfractaire · traiter la cause s’il y a lieu</td></tr><tr><td>II. Cardiopathie gauche</td><td>ICFEp ou ICFEr · valvulopathie gauche (sténose aortique, sténose mitrale) · obstruction congénitale ou acquise de la voie d’entrée/sortie gauche, cardiomyopathies congénitales</td><td>Traiter la cardiopathie · les traitements du groupe I ne s’appliquent pas</td></tr><tr><td>III. Maladie pulmonaire et/ou hypoxie</td><td>Obstructive (MPOC) · restrictive (FPI) · mixte (lymphangioléiomyomatose) · hypoxie alvéolaire chronique (altitude, hypoventilation, troubles respiratoires du sommeil)</td><td>Traiter la maladie pulmonaire ou la cause de l’hypoxie et corriger par l’O₂ (bénéfice prouvé sur la mortalité) · les traitements du groupe I ne s’appliquent pas</td></tr><tr><td>IV. Thromboembolique chronique (HTPTEC)</td><td>EP chronique, autre obstruction artérielle pulmonaire (tumeurs, parasites, sténose congénitale) · obstruction proximale</td><td>Anticoagulation · thromboendartériectomie pulmonaire · riociguat</td></tr><tr><td>V. Mécanismes multifactoriels</td><td>Hématologiques (drépanocytose) · systémiques (sarcoïdose) · métaboliques · compression extrinsèque des veines pulmonaires (tumeur, adénopathie, médiastinite fibrosante) · HTP segmentaire</td><td>Traiter la cause</td></tr></tbody></table></div>
+        <div class="u-708a45" style="margin-top:6px;"><em>Toronto Notes 2022, Respirologie R18–R19 (Pulmonary Hypertension; tableaux 19 et 20) — adapté de Simonneau et al., Eur Respir J 2019</em></div>
       </div>
 
       <div class="block para" style="margin-top:14px;border-left-color:#2F3437;">
@@ -29018,40 +29011,17 @@ function goPap(i) {
 
       <div class="block clin u-19b365">
         <div class="block-title" id="htp-3"><span class="tag">Manifestations Cliniques & Évaluation Diagnostique</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-bottom:10px;">
-          <div><p class="kf-p">
-            <strong>Symptômes (souvent tardifs, insidieux) :</strong></p><ul class="kf-list"><li>Dyspnée d'effort progressif (symptôme no.1)</li><li>Fatigue, intolérance à l'effort</li><li>Syncopes/pré-syncopes à l'effort (↓ débit VD)</li><li>Douleur thoracique (ischémie VD)</li><li>Hémoptysie (HTAP avancée)</li><li>Palpitations, arythmies (dilatation AD/VD)
-          </li></ul></div>
-          <div><p class="kf-p">
-            <strong>Signes physiques :</strong></p><ul class="kf-list"><li>B2 éclat (bruit de fermeture valve pulm.)</li><li>Souffle diastolique Graham-Steell (régurgitation pulmonaire)</li><li>Signe de Carvallo (souffle IT s'intensifie à l'inspiration)</li><li>↑ PVJ, ondes A géantes</li><li>Hépatomégalie, reflux hépato-jugulaire</li><li>Œdèmes périphériques bilatéraux</li><li>Cyanose périphérique
-          </li></ul></div>
-        </div>
-        <p style="font-size:13px;margin-bottom:6px;"><strong>Évaluation diagnostique</strong></p>
-        <table class="u-7d15ea">
-          <thead><tr><th>Examen</th><th>Résultats attendus HTP</th></tr></thead>
-          <tbody>
-            <tr><td><strong>ECG</strong></td><td>Axe droit (RAD) · Onde R dominante V1 · Onde P pulmonale (≥ 2,5 mm, P pointue en II) · BBD incomplet · Bloc fasciculaire antérieur gauche</td></tr>
-            <tr><td><strong>Rx thorax</strong></td><td>Artères pulmonaires dilatées (signe de la crosse) · ↑ index cardiaque droit · Élagage vasculaire périphérique · Cardiomégalie (VD)</td></tr>
-            <tr><td><strong>Écho-cardiogramme</strong></td><td>PAPS (pression systolique VD) estimée via jet IT · Hypertrophie/dilatation VD · Bombement septum IVS (aplatissement septum — D-shape) · TAPSE &lt; 18 mm (dysfonction VD)</td></tr>
-            <tr><td><strong>TFR + DLCO</strong></td><td>DLCO ↓ isolée (groupe 1 HTAP) · Pattern obstructif (groupe 3 MPOC) · Pattern restrictif (groupe 3 fibrose)</td></tr>
-            <tr><td><strong>Scintigraphie V/Q</strong></td><td>Défauts de perfusion segmentaires sans anomalie ventilatoire → HTPTEC (groupe 4)</td></tr>
-            <tr><td><strong>Cathétérisme cardiaque droit</strong></td><td><strong>Gold standard</strong> : PAP moy, PAPO, débit cardiaque (Fick/thermodilution), RVP. Confirme groupe et évalue sévérité. Test vasoréactivité (NO, époprosténol) pour groupe 1 HTAP</td></tr>
-          </tbody>
-        </table>
+        <div class="u-adf69c" style="margin-top:14px;">TABLEAU 20 — SYMPTÔMES ET SIGNES</div>
+        <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Symptômes</th><th>Signes</th></tr></thead><tbody><tr><td>Dyspnée</td><td>P2 fort, palpable</td></tr><tr><td>Fatigue</td><td>Soulèvement VD</td></tr><tr><td>Douleur rétrosternale</td><td>B4 droit (HVD)</td></tr><tr><td>Syncope</td><td>Souffle systolique (insuffisance tricuspidienne)</td></tr><tr><td>Œdème périphérique · palpitations</td><td>IC droite : B3 droit, TVJ ↑, reflux hépato-jugulaire, œdème, IT</td></tr><tr><td>Symptômes de la maladie sous-jacente</td><td>Signes de la maladie sous-jacente (examen parfois normal au début)</td></tr></tbody></table></div>
+        <div class="u-300634"><table class="u-7d15ea" style="min-width:680px;"><thead><tr><th>Investigation</th><th>Ce qu’on cherche</th></tr></thead><tbody><tr><td>RX pulmonaire</td><td>Artères pulmonaires centrales dilatées · comblement de l’espace clair rétrosternal (VD)</td></tr><tr><td>ECG</td><td>HVD, surcharge droite</td></tr><tr><td>Échocardiographie Doppler</td><td>Pression systolique du VD</td></tr><tr><td>Cathétérisme droit</td><td>Confirme : PAP moyenne, PAPO, RVP, débit cardiaque · test de vasoréactivité (positif : ↓ PAP moyenne ≥ 10 mmHg jusqu’à ≤ 40 mmHg avec débit maintenu → essai de BCC)</td></tr><tr><td>EFR</td><td>DLCO souvent ↓, volumes et débits normaux</td></tr><tr><td>Angio-TDM · scintigraphie V/Q</td><td>Parenchyme, EP · exclure la maladie thromboembolique</td></tr><tr><td>Laboratoire</td><td>ANA (+ dans 30 % des HTAP idiopathiques) · biochimie, FSC, TSH, bilan hépatique, VIH possible</td></tr></tbody></table></div>
+        <div class="u-708a45" style="margin-top:4px;">Autres repères : souffle diastolique de Graham-Steell · signe de Carvallo · ondes A géantes · ECG : axe droit, R dominante en V1, P pulmonale, BBD incomplet · écho : TAPSE &lt; 18 mm, septum en « D » · scintigraphie V/Q : défauts segmentaires sans anomalie ventilatoire = HTPTEC.</div>
+        <div class="u-708a45" style="margin-top:6px;"><em>Toronto Notes 2022, Respirologie R18–R19 (Pulmonary Hypertension; tableaux 19 et 20) — adapté de Simonneau et al., Eur Respir J 2019</em></div>
       </div>
 
       <div class="block rx u-19b365">
         <div class="block-title" id="htp-4"><span class="tag">Approche Thérapeutique & pronostic</span></div>
-        <div style="font-weight:700;font-size:13px;margin-bottom:6px;color:#2F3437;">Traitement spécifique selon groupe OMS</div>
-        <table class="u-7d15ea">
-          <thead><tr><th>Groupe</th><th>Traitement principal</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Groupe 1 (HTAP)</strong></td><td><strong>Vasoréactivité + :</strong> Bloquants calcium (nifédipine, diltiazem, amlodipine) hautes doses<br><strong>Vasoréactivité − :</strong> Thérapies ciblées par voie (selon profil risque REVEAL) :<br>• <span class="drug-badge line1">Inhibiteurs PDE5</span> : sildénafil, tadalafil<br>• <span class="drug-badge line2">Antagonistes endothéline (ETA/B)</span> : ambrisentan, macitentan, bosentan<br>• <span class="drug-badge line1">Prostanoïdes</span> : époprosténol IV (sévère), treprostinil, iloprost inhalé<br>• <span class="drug-badge line1">Stimulateur GC</span> : riociguat<br>• Combinaisons : ambrisentan + tadalafil (AMBITION) · Macitentan + tadalafil<br>Transplantation pulmonaire si échec</td></tr>
-            <tr><td><strong>Groupe 2 (cardiopathie G)</strong></td><td>Traiter la cause (IC, valvulopathie) · Diurétiques · Thérapies HTAP contre-indiquées si PAPO &gt; 15 mmHg</td></tr>
-            <tr><td><strong>Groupe 3 (pulmonaire)</strong></td><td>O₂ à domicile (↓ vasoconstriction hypoxique) · Traiter la maladie sous-jacente (BD, CS, réhab) · Thérapies HTAP si HTP sévère disproportionnée</td></tr>
-            <tr><td><strong>Groupe 4 (HTPTEC)</strong></td><td>Anticoagulation à vie · Thromboendartériectomie pulmonaire (chirurgie curative si central) · Angioplastie pulmonaire par ballonnet (périphérique) · Riociguat si non opérable</td></tr>
-          </tbody>
-        </table>
+        <div class="u-708a45" style="margin-top:4px;">Groupe 1 — molécules (en plus du tableau 19) : inhibiteurs de la PDE5 (sildénafil, tadalafil) · antagonistes de l'endothéline (ambrisentan, macitentan, bosentan) · prostanoïdes (époprosténol IV, tréprostinil, iloprost inhalé) · riociguat · combinaisons (ambrisentan + tadalafil).</div>
+        <div class="key-fact green u-101bb9"><p class="kf-p"><strong>Pour TOUS les patients avec HTP :</strong> O₂ · exercice · envisager l’anticoagulation · vaccins influenza et pneumocoque · counseling sur les risques de grossesse · diurétiques si IC droite et rétention liquidienne.</p></div>
         <div style="background:#EDF3EC;border-radius:10px;border-left:2px solid #346538;padding:12px 16px;margin-top:10px;">
           <div class="u-ee659d">Traitement de support (tous groupes HTP)</div>
           <div style="font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -29060,174 +29030,164 @@ function goPap(i) {
             <div><strong>Anticoagulation :</strong> Systématique dans HTAP idiopathique/héritable + HTPTEC · AVK (INR 2–3) ou HBPM (HTPTEC)</div>
             <div><strong>Réadaptation cardiorespiratoire :</strong> Supervisée, progressive · &uarr; capacité fonctionnelle · CI si classe fonctionnelle OMS IV (attendre stabilisation)</div>
             <div><strong>Grossesse :</strong> Contre-indiquée (classes OMS III–IV) · Mortalité maternelle 30–56 % · Contraception efficace obligatoire (bosentan réduit efficacité contraceptifs oraux)</div>
-            <div><strong>Vaccination :</strong> Influenza + pneumocoque + COVID-19 · Prévention des infections respiratoires</div>
           </div>
         </div>
         <div class="key-fact red u-1f9ed8">
-          <strong>Pronostic HTAP :</strong> Sans traitement : survie médiane 2–3 ans (registre IPPH). Avec thérapies ciblées combinées : survie 5 ans ~50–70 %. Classe OMS IV : survie &lt; 6 mois sans escalade urgente. Facteurs pronostic défavorables : classe OMS III-IV · PAP moy élevée · ↓ TAPSE · IMVD · 6MWT &lt; 300 m · BNP/NT-proBNP élevé
+          <strong>Pronostic HTAP — facteurs défavorables :</strong> classe OMS III-IV · PAP moy élevée · ↓ TAPSE · IMVD · 6MWT &lt; 300 m · BNP/NT-proBNP élevé
         </div>
-      </div>
-    
-
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-      <div class="block rx" id="htp-tn" style="margin-top:14px;">
-        <div class="block-title"><span class="tag">Classification OMS et options de traitement<span class="tag-sub"><span class="tag-dash"> — </span>Toronto Notes</span></span></div>
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Définition (TN 2022, d’après le symposium mondial 2019) :</strong> PAP moyenne &gt; 20 mmHg avec RVP ≥ 3 unités Wood au cathétérisme droit, couché, au repos · la définition ESC 2022 citée plus haut abaisse la RVP à &gt; 2 UW.</p></div>
-        <div class="u-adf69c" style="margin-top:14px;">TABLEAU 19 — CLASSIFICATION OMS ET TRAITEMENTS</div>
-        <div class="u-300634"><table class="u-7d15ea" style="min-width:820px;"><thead><tr><th>Groupe</th><th>Quelques causes</th><th>Options de traitement</th></tr></thead><tbody><tr><td>I. HTAP</td><td>Idiopathique · mutations héréditaires · connectivites (sclérodermie, LED, PR) · cardiopathie congénitale (Eisenmenger) · HTP persistante du nouveau-né · portopulmonaire · VIH · médicaments et toxines (anorexigènes) · schistosomiase · hémangiomatose capillaire · maladie veino-occlusive</td><td>BCC si vasoréactivité · thérapie avancée seule ou combinée : prostanoïdes, antagonistes des récepteurs de l’endothéline, inhibiteurs de la PDE5 · greffe pulmonaire si réfractaire · traiter la cause s’il y a lieu</td></tr><tr><td>II. Cardiopathie gauche</td><td>ICFEp ou ICFEr · valvulopathie gauche (sténose aortique, sténose mitrale) · obstruction congénitale ou acquise de la voie d’entrée/sortie gauche, cardiomyopathies congénitales</td><td>Traiter la cardiopathie · les traitements du groupe I ne s’appliquent pas</td></tr><tr><td>III. Maladie pulmonaire et/ou hypoxie</td><td>Obstructive (MPOC) · restrictive (FPI) · mixte (lymphangioléiomyomatose) · hypoxie alvéolaire chronique (altitude, hypoventilation, troubles respiratoires du sommeil)</td><td>Traiter la maladie pulmonaire ou la cause de l’hypoxie et corriger par l’O₂ (bénéfice prouvé sur la mortalité) · les traitements du groupe I ne s’appliquent pas</td></tr><tr><td>IV. Thromboembolique chronique (HTPTEC)</td><td>EP chronique, autre obstruction artérielle pulmonaire (tumeurs, parasites, sténose congénitale) · obstruction proximale</td><td>Anticoagulation · thromboendartériectomie pulmonaire · riociguat</td></tr><tr><td>V. Mécanismes multifactoriels</td><td>Hématologiques (drépanocytose) · systémiques (sarcoïdose) · métaboliques · compression extrinsèque des veines pulmonaires (tumeur, adénopathie, médiastinite fibrosante) · HTP segmentaire</td><td>Traiter la cause</td></tr></tbody></table></div>
-        <div class="key-fact green u-101bb9"><p class="kf-p"><strong>Pour TOUS les patients avec HTP :</strong> O₂ · exercice · envisager l’anticoagulation · vaccins influenza et pneumocoque · counseling sur les risques de grossesse · diurétiques si IC droite et rétention liquidienne.</p></div>
-        <div class="u-adf69c" style="margin-top:14px;">TABLEAU 20 — SYMPTÔMES ET SIGNES</div>
-        <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Symptômes</th><th>Signes</th></tr></thead><tbody><tr><td>Dyspnée</td><td>P2 fort, palpable</td></tr><tr><td>Fatigue</td><td>Soulèvement VD</td></tr><tr><td>Douleur rétrosternale</td><td>B4 droit (HVD)</td></tr><tr><td>Syncope</td><td>Souffle systolique (insuffisance tricuspidienne)</td></tr><tr><td>Œdème périphérique · palpitations</td><td>IC droite : B3 droit, TVJ ↑, reflux hépato-jugulaire, œdème, IT</td></tr><tr><td>Symptômes de la maladie sous-jacente</td><td>Signes de la maladie sous-jacente (examen parfois normal au début)</td></tr></tbody></table></div>
-        <div class="u-300634"><table class="u-7d15ea" style="min-width:680px;"><thead><tr><th>Investigation</th><th>Ce qu’on cherche</th></tr></thead><tbody><tr><td>RX pulmonaire</td><td>Artères pulmonaires centrales dilatées · comblement de l’espace clair rétrosternal (VD)</td></tr><tr><td>ECG</td><td>HVD, surcharge droite</td></tr><tr><td>Échocardiographie Doppler</td><td>Pression systolique du VD</td></tr><tr><td>Cathétérisme droit</td><td>Confirme : PAP moyenne, PAPO, RVP, débit cardiaque · test de vasoréactivité (positif : ↓ PAP moyenne ≥ 10 mmHg jusqu’à ≤ 40 mmHg avec débit maintenu → essai de BCC)</td></tr><tr><td>EFR</td><td>DLCO souvent ↓, volumes et débits normaux</td></tr><tr><td>Angio-TDM · scintigraphie V/Q</td><td>Parenchyme, EP · exclure la maladie thromboembolique</td></tr><tr><td>Laboratoire</td><td>ANA (+ dans 30 % des HTAP idiopathiques) · biochimie, FSC, TSH, bilan hépatique, VIH possible</td></tr></tbody></table></div>
         <div class="u-708a45" style="margin-top:4px;">Pronostic : survie ≈ 1 an si HTP sévère (progression rapide, syncopes fréquentes, classe fonctionnelle OMS avancée) ou IC droite.</div>
         <div class="u-708a45" style="margin-top:6px;"><em>Toronto Notes 2022, Respirologie R18–R19 (Pulmonary Hypertension; tableaux 19 et 20) — adapté de Simonneau et al., Eur Respir J 2019</em></div>
       </div>
+    
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+      
     
     
     
