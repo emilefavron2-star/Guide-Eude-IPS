@@ -16457,7 +16457,7 @@ function showABR(n){
         <button class="m-nav" onclick="goToBlock('dk-hyper')">Hyperkaliémie</button>
         <button class="m-nav" onclick="goToBlock('dk-hypo')">Hypokaliémie</button>
         <button class="m-nav" onclick="goToBlock('dk-bilan')">Bilan &amp; suivi</button>
-        <button class="m-nav" onclick="goToBlock('dk-red')">Signaux d'alarme &amp; ECG</button>
+        <button class="m-nav" onclick="goToBlock('dk-red')">Signaux d'alarme</button>
       </div>
 
       <!-- Définition -->
@@ -16646,7 +16646,6 @@ function showABR(n){
                 <div class="flag-item"><span class="flag-dot red"></span><span><strong>Cardiaque :</strong> ↑ conductance K+ (IK1, IKr) → repolarisation accélérée → PA ventriculaire raccourci → onde T peaked, QT court → puis conduction nodale ralentie (PR long, QRS élargi) → dispersion de la repolarisation → FV/asystolie</span></div>
                 <div class="flag-item"><span class="flag-dot yellow"></span><span><strong>Effet rénal paradoxal :</strong> hyperK+ stimule aldostérone → ↑ excrétion K+ (mécanisme compensatoire)</span></div>
               </div>
-              <div class="key-fact yellow u-1f9ed8"><strong>Progression ECG selon sévérité :</strong> 5,5–6,5 (onde T en tente) → 6,5–7,5 (PR long, QRS large) → 7,5–8,5 (aspect sinusoïdal) → &gt; 8,5 (FV / asystolie)</div>
             
         </div>
         <div id="ap10031"><div class="u-adf69c" style="margin-top:16px;">Manifestations cliniques — HyperK+</div>
@@ -16717,11 +16716,9 @@ function showABR(n){
               <div class="flag-list">
                 <div class="flag-item"><span class="flag-dot red"></span><span>Cesser tout apport de K+ (diète, soluté)</span></div>
                 <div class="flag-item"><span class="flag-dot red"></span><span>Cesser médicaments hyperkaliémiants (IECA/ARA, AINS, ARM, triméthoprime)</span></div>
-                <div class="flag-item"><span class="flag-dot yellow"></span><span><strong>Prévention chronique :</strong> Identifier patients à risque (DM + IRC) · Diète pauvre en K+ (attention aliments transformés riches en KCl comme substitut NaCl) · Éviter jeûne prolongé et constipation · Surveillance Rx et kaliémie régulière</span></div>
               </div>
             
         
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Hyperkaliémie discrète (&lt; 6 mmol/L, ECG normal) :</strong> réduire l’apport, arrêter les médicaments hyperkaliémiants · un diurétique de l’anse favorise l’excrétion.</p><p class="kf-p"><strong>Modérée :</strong> polystyrène sulfonate de sodium, patiromère ou cyclosilicate de sodium et de zirconium.</p><p class="kf-p"><strong>Sévère :</strong> calcium IV (temporisation, peut être répété) · insuline IV avec glucose · ± β2-agoniste inhalé (albutérol 10–20 mg sur 10 min, ↓ K⁺ de 0,5–1,5 mmol/L) · habituellement hémodialyse.</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Manuel Merck, éd. professionnelle (fr-ca) : Hyperkaliémie et Hypokaliémie (consultés le 15/11/2025) · contenu principal de la section : résumé « Dyskaliémie » (SOI 62721)</em></div>
         </div>
 
@@ -16806,7 +16803,7 @@ function showABR(n){
               <div class="key-fact yellow"><strong>Mesures associées essentielles :</strong> Toujours rechercher et corriger une hypomagnésémie (sinon hypoK réfractaire) · Identifier et traiter la cause sous-jacente · Cesser médicaments aggravants (diurétiques non épargneurs, laxatifs)</div>
             
         
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Hypokaliémie, KCl IV :</strong> ≤ 10 mmol/h en perfusion standard · ≤ 40 mmol/L en veine périphérique · rarement &gt; 100–120 mmol/24 h · arythmie : plus rapide, voie centrale.</p></div>
+        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Merck ajoute — KCl IV :</strong> rarement &gt; 100–120 mmol/24 h · en cas d'arythmie : débit plus rapide par voie centrale.</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Manuel Merck, éd. professionnelle (fr-ca) : Hyperkaliémie et Hypokaliémie (consultés le 15/11/2025) · contenu principal de la section : résumé « Dyskaliémie » (SOI 62721)</em></div>
         </div>
 
@@ -16830,7 +16827,6 @@ function showABR(n){
           </tbody>
         </table>
         <div class="key-fact blue"><strong>Approche structurée HypoK+ :</strong> K+ urinaire → si &gt; 20 mmol/L → pertes rénales → mesurer TA : TA ↑ + rénine/aldo → orienter vers Conn, Cushing, maladie rénovasculaire · TA normale + pH → acidose → ATR / acéto-DB · TA normale + alcalose → Cl- urinaire → Bartter/Gitelman vs vomissements</div>
-        <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Bilan si mécanisme non évident :</strong> K⁺ urinaire des 24 h et magnésium sérique.</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Manuel Merck, éd. professionnelle (fr-ca) : Hyperkaliémie et Hypokaliémie (consultés le 15/11/2025) · contenu principal de la section : résumé « Dyskaliémie » (SOI 62721)</em></div>
         
       <div class="u-adf69c" style="margin-top:22px;">Traitement non-pharmacologique &amp; Suivi</div>
@@ -16846,14 +16842,7 @@ function showABR(n){
             <tr><td><strong>Consultation spécialisée</strong></td><td>Nutrition si dyskalémie chronique · Néphrologie si K+ réfractaire ou IRC avancée</td><td>Nutrition si dyskalémie chronique · Endocrinologie si Conn/Cushing/ATR</td></tr>
           </tbody>
         </table>
-        <div class="key-fact blue u-a0291f"><strong>Messages clés :</strong><br>
-          · Le K+ est principalement intracellulaire — la kaliémie ne reflète que 2 % du pool total<br>
-          · Rein (néphron distal) = organe principal de régulation via aldostérone et concentration plasmatique de K+<br>
-          · HyperK+ avec anomalies ECG = urgence cardiaque → 4 étapes (Ca IV → insuline/glucose → élimination → cause)<br>
-          · Les 2 premières étapes (Ca2+ IV, insuline/glucose) sont temporaires — l&apos;élimination est le but ultime<br>
-          · Toujours rechercher une hypomagnésémie devant toute hypokaliémie (hypoK réfractaire sinon)<br>
-          · HypoK+ nécessite toujours investigation étiologique structurée (K+ urinaire + bilan acido-basique + TA)
-        </div>
+        
       </div>
 
       <!-- ═══ TRAITEMENT NON-PHARMA & SUIVI ═══ -->
@@ -16861,25 +16850,15 @@ function showABR(n){
 
       <!-- ═══ RED FLAGS ═══ -->
       <div class="block flag" id="dk-red" style="margin-top:14px;">
-        <div class="block-title"><span class="tag">Signaux d'alarme &amp; Corrélations ECG</span></div>
+        <div class="block-title"><span class="tag">Signaux d'alarme</span></div>
         <div class="flag-list u-d15bc1">
           <div class="flag-item"><span class="fi-icon"><span class="m-dot r">●</span></span><span><strong>ECG anormal (ondes T pointues, QRS élargi, disparition onde P)</strong> → urgence vitale → Gluconate Ca2+ IV STAT</span></div>
           <div class="flag-item"><span class="fi-icon"><span class="m-dot r">●</span></span><span><strong>K+ ≥ 6,5 mmol/L</strong> → traitement urgent (insuline/glucose + Ca2+ IV) · Dialyse si oligo-anurie ou IRC sévère</span></div>
           <div class="flag-item"><span class="fi-icon"><span class="m-dot r">●</span></span><span><strong>Onde sinusoïdale à l&apos;ECG</strong> → risque FV imminente → dialyse d&apos;urgence + gluconate Ca IV répété</span></div>
           <div class="flag-item"><span class="fi-icon"><span class="m-dot r">●</span></span><span><strong>HypoK+ sévère (K+ &lt; 2,5) + rhabdomyolyse ou arythmie</strong> → KCl IV sous monitoring continu</span></div>
-          <div class="flag-item"><span class="fi-icon"><span class="m-dot y">●</span></span><span><strong>Hypomagnésémie</strong> → corriger systématiquement pour éviter dyskalémie réfractaire (coexistence hypoK + hypoMg : 42 %)</span></div>
           <div class="flag-item"><span class="fi-icon"><span class="m-dot y">●</span></span><span><strong>Intoxication digitalique + hyperK+</strong> → éviter Ca IV → DigiFab® (anticorps anti-digoxine) en priorité</span></div>
-          <div class="flag-item"><span class="fi-icon"><span class="m-dot y">●</span></span><span><strong>IRC + diabète sous IECA/ARM</strong> → surveiller kaliémie régulièrement · Diète pauvre en K+ · Lokelma® ou Veltassa® si hyperK chronique</span></div>
         </div>
-        <table>
-          <thead><tr><th>K+ (mmol/L)</th><th>HyperK+ — Signes ECG</th><th>HypoK+ — Signes ECG</th></tr></thead>
-          <tbody>
-            <tr><td>5,5 – 6,5 / 3,0 – 3,5</td><td>Ondes T pointues et symétriques</td><td>Onde T aplatie</td></tr>
-            <tr><td>6,5 – 7,5 / 2,5 – 3,0</td><td>Disparition onde P · ↑ PR · BAV</td><td><strong>Onde U proéminente</strong> (signe caractéristique)</td></tr>
-            <tr><td>&gt; 8,0 / &lt; 2,0</td><td>Onde sinusoïdale → FV / asystolie</td><td>Torsades de pointes (si hypoMg2+ associée)</td></tr>
-          </tbody>
-        </table>
-        <div class="note u-1f9ed8">La corrélation entre kaliémie et ECG est imprécise — des anomalies peuvent survenir à des valeurs moindres si IRC, acidose, hypocalcémie ou digitaliques associés.</div>
+        
       </div>
       
     
