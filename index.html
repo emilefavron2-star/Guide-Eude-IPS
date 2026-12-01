@@ -18559,15 +18559,8 @@ function dkRenal(view) {
       <div class="block def u-19b365">
         <div class="block-title" id="abt-1"><span class="tag">Microbiologie 101<span class="tag-sub"><span class="tag-dash"> — </span>Classification &amp; Fondements</span></span></div>
 
-        <div class="u-486708">
-          <button onclick="showPanel('micro101','micro1010',5)" data-panel="micro1010" style="background:#346538;color:#FFFFFF;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Types de pathogènes</button>
-          <button onclick="showPanel('micro101','micro1011',5)" data-panel="micro1011" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;"><span class="m-dot r">●</span><span class="m-dot b">●</span> Gram+ vs Gram−</button>
-          <button onclick="showPanel('micro101','micro1012',5)" data-panel="micro1012" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Aérobie vs Anaérobie</button>
-          <button onclick="showPanel('micro101','micro1013',5)" data-panel="micro1013" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Organismes par catégorie</button>
-          <button onclick="showPanel('micro101','micro1014',5)" data-panel="micro1014" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Approche traitement</button>
-        </div>
-
-        <div id="micro1010" style="display:block;">
+        
+        <div id="micro1010" style=""><div class="u-adf69c">TYPES DE PATHOGÈNES</div>
           <table class="u-a0291f">
             <thead><tr><th>Type de pathogène</th><th>Caractéristiques</th><th>Exemples</th><th>Traitement</th></tr></thead>
             <tbody>
@@ -18580,7 +18573,7 @@ function dkRenal(view) {
           <div class="key-fact yellow"><strong>Nomenclature bactérienne :</strong> Genre (majuscule) + espèce (minuscule), italique — ex : <em>Staphylococcus aureus</em>, <em>Escherichia coli</em> · «spp.» = plusieurs espèces du même genre</div>
         </div>
 
-        <div id="micro1011" style="display:none;">
+        <div id="micro1011" style=""><div class="u-adf69c">GRAM+ VS GRAM−</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">
             <div style="background:#F7F6F3;border-radius:8px;padding:12px;border-left:2px solid #2F3437;">
               <div style="font-weight:700;color:#2F3437;margin-bottom:6px;"><span class="m-dot b">●</span> GRAM POSITIF (violet)</div>
@@ -18596,7 +18589,7 @@ function dkRenal(view) {
           Bactéries <strong>invisibles au Gram</strong> : <em>Mycoplasma pneumoniae</em> · <em>Chlamydia trachomatis</em> · <em>Treponema pallidum</em> (pas de paroi classique)</div>
         </div>
 
-        <div id="micro1012" style="display:none;">
+        <div id="micro1012" style=""><div class="u-adf69c">AÉROBIE VS ANAÉROBIE</div>
           <table class="u-a0291f">
             <thead><tr><th>Type</th><th>Définition</th><th>Exemples</th><th>Implications ATB</th></tr></thead>
             <tbody>
@@ -18609,7 +18602,7 @@ function dkRenal(view) {
           <div class="key-fact yellow"><strong>Rappel clinique :</strong> Infections anaérobies à suspecter si : abcès · infection profonde · tissu nécrotique · fistule · mauvaise odeur (fetidité) · infection perinéale/pelvienne/abdominale · gaz dans les tissus</div>
         </div>
 
-        <div id="micro1013" style="display:none;">
+        <div id="micro1013" style=""><div class="u-adf69c">ORGANISMES PAR CATÉGORIE</div>
           <table class="u-7d15ea">
             <thead><tr><th>Catégorie</th><th>Forme</th><th>Organismes principaux</th></tr></thead>
             <tbody>
@@ -18624,20 +18617,12 @@ function dkRenal(view) {
           </table>
         </div>
 
-        <div id="micro1014" style="display:none;">
+        <div id="micro1014" style=""><div class="u-adf69c">APPROCHE TRAITEMENT</div>
           <div class="key-fact blue u-a0291f"><strong>Éléments à considérer avant de prescrire un ATB :</strong><br>
           <strong>Hôte :</strong> Âge · Fonction rénale/hépatique · Grossesse · Immunosuppression · Allergies antérieures<br>
           <strong>Microorganisme :</strong> Spectre de l'ATB · Résistances connues localement (données locales INESSS)<br>
           <strong>Site d'infection :</strong> Organismes probables · Distribution de l'ATB (barrière HM, urine, os) · Corps étranger</div>
-          <table class="u-a0291f">
-            <thead><tr><th>Étape</th><th>Action</th><th>Détail clinique</th></tr></thead>
-            <tbody>
-              <tr class="r-green"><td><strong>1. Bon diagnostic</strong></td><td>Est-ce vraiment bactérien ? Besoin d'ATB ?</td><td>FSC · Créatinine · Bilan hépatique PRN · Imagerie PRN · Cultures avant ATB · Sérologie · PCR · Gram</td></tr>
-              <tr><td><strong>2. Traitement empirique</strong></td><td>Avant résultats de cultures · Basé sur sévérité + organismes probables + données locales</td><td>Lignes directrices INESSS · Prélever cultures AVANT ATB</td></tr>
-              <tr class="r-green"><td><strong>3. Traitement dirigé</strong></td><td>Une fois pathogène + antibiogramme connus</td><td>Stop si non infectieux · Réduction de spectre (déescalade) · IV → PO dès que possible</td></tr>
-              <tr><td><strong>4. Durée minimale</strong></td><td>Campagne "Shorter is Better"</td><td>Traitements courts aussi efficaces · ↓ effets indésirables · ↓ résistance · ↓ C. difficile</td></tr>
-            </tbody>
-          </table>
+          <div class="u-708a45">Les 4 moments clés de l'antibiogouvernance : voir le bloc « Antibiogouvernance — 4 moments clés ».</div>
           <div class="flag-list">
             <div class="flag-item"><span class="flag-dot red"></span><span><strong>Bronchite ≠ ATB</strong> · Rhino-pharyngite ≠ ATB · Bactériurie asymptomatique = Ne PAS traiter (sauf enceinte/procédure urologique)</span></div>
             <div class="flag-item"><span class="flag-dot yellow"></span><span><strong>Antibiogouvernance :</strong> Éviter quinolones en 1re intention · Cultures avant ATB · IV → PO dès possible · Déescalade selon antibiogramme</span></div>
