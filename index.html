@@ -58785,7 +58785,6 @@ Revoir rapidement si nouvelle Sx ou changement de dose<br>
         <button class="m-nav" onclick="goToBlock('sm-role')">Rôle IPSSA</button>
         <button class="m-nav" onclick="goToBlock('sm-classes-ad')">Classes &amp; Doses</button>
         <button class="m-nav" onclick="goToBlock('ad-cours')">Doses (cours)</button>
-        <button class="m-nav" onclick="goToBlock('sm-choix-ad')">Algorithme choix AD</button>
         <button class="m-nav" onclick="goToBlock('sm-imao')"><span class="m-dot r">●</span> IMAO &amp; ATC</button>
         <button class="m-nav" onclick="goToBlock('sm-cyp')">Interactions CYP</button>
         <button class="m-nav" onclick="goToBlock('sm-risque-sui')">Risque suicidaire</button>
@@ -58809,23 +58808,23 @@ Revoir rapidement si nouvelle Sx ou changement de dose<br>
       <div class="block clin" id="sm-classes-ad" style="margin-top:14px;">
         <div class="block-title"><span class="tag">Classes d&apos;antidépresseurs — Doses &amp; EI</span></div>
         <table>
-          <thead><tr><th>Classe / Molécule</th><th>Dose départ</th><th>Dose cible</th><th>Dose max</th><th>EI clés &amp; Particularités</th></tr></thead>
+          <thead><tr><th>Classe / Molécule</th><th>Dose départ</th><th>EI clés &amp; Particularités</th></tr></thead>
           <tbody>
             <tr><td colspan="5" style="background:#E1F3FE;font-weight:700;color:#1F6C9F;">ISRS — Inhibiteurs sélectifs de la recapture de la sérotonine</td></tr>
-            <tr><td><strong>Escitalopram</strong> (Cipralex)</td><td>5–10 mg/j</td><td>10–20 mg/j</td><td>20 mg/j (10 mg si &gt; 60 ans)</td><td>Meilleure tolérabité · Nausées · Insomnie · Dysfonction sexuelle</td></tr>
-            <tr><td><strong>Sertraline</strong> (Zoloft)</td><td>25–50 mg/j</td><td>100–200 mg/j</td><td>200 mg/j</td><td>MCAS (profil sécuritaire documenté) · Nausées · Diarrhée</td></tr>
-            <tr><td><strong>Fluoxétine</strong> (Prozac)</td><td>10–20 mg/j</td><td>20–60 mg/j</td><td>60 mg/j (cours)</td><td>Longue ½ vie → utile inobservance · Sevrage facile · Inhibiteur CYP2D6</td></tr>
-            <tr><td><strong>Citalopram</strong> (Celexa)</td><td>10–20 mg/j</td><td>20–40 mg/j</td><td>40 mg/j</td><td>Prolongation QTc à dose élevée · Max 20 mg si &gt; 60 ans</td></tr>
-            <tr><td><strong>Paroxétine</strong> (Paxil)</td><td>10 mg/j</td><td>20–40 mg/j</td><td>50 mg/j (cours)</td><td>Sédatif · Prise de poids · Courte ½ vie → sevrage difficile · Tératogène</td></tr>
+            <tr><td><strong>Escitalopram</strong> (Cipralex)</td><td>5–10 mg/j</td><td>Meilleure tolérabité · Nausées · Insomnie · Dysfonction sexuelle</td></tr>
+            <tr><td><strong>Sertraline</strong> (Zoloft)</td><td>25–50 mg/j</td><td>MCAS (profil sécuritaire documenté) · Nausées · Diarrhée</td></tr>
+            <tr><td><strong>Fluoxétine</strong> (Prozac)</td><td>10–20 mg/j</td><td>Longue ½ vie → utile inobservance · Sevrage facile · Inhibiteur CYP2D6</td></tr>
+            <tr><td><strong>Citalopram</strong> (Celexa)</td><td>10–20 mg/j</td><td>Prolongation QTc à dose élevée · Max 20 mg si &gt; 60 ans</td></tr>
+            <tr><td><strong>Paroxétine</strong> (Paxil)</td><td>10 mg/j</td><td>Sédatif · Prise de poids · Courte ½ vie → sevrage difficile · Tératogène</td></tr>
             <tr><td colspan="5" style="background:#F7F6F3;font-weight:700;color:#2F3437;">IRSN — Inhibiteurs de la recapture de la sérotonine et de la noradrénaline</td></tr>
-            <tr><td><strong>Venlafaxine XR</strong> (Effexor)</td><td>37,5–75 mg/j</td><td>75–225 mg/j</td><td>225 mg/j</td><td>Douleur · HTA dose-dépendante · Sevrage difficile · Anxiété · Nausées</td></tr>
-            <tr><td><strong>Duloxétine</strong> (Cymbalta)</td><td>30 mg/j</td><td>60 mg/j</td><td>120 mg/j</td><td>Douleur chronique · Neuropathie · HTA · Nausées · Interaction alcool (hépatotox.)</td></tr>
-            <tr><td><strong>Desvenlafaxine</strong> (Pristiq)</td><td>50 mg/j</td><td>50 mg/j</td><td>100 mg/j</td><td>Dysfonction sexuelle ↓ vs venlafaxine · Dose fixe pratique</td></tr>
+            <tr><td><strong>Venlafaxine XR</strong> (Effexor)</td><td>37,5–75 mg/j</td><td>Douleur · HTA dose-dépendante · Sevrage difficile · Anxiété · Nausées</td></tr>
+            <tr><td><strong>Duloxétine</strong> (Cymbalta)</td><td>30 mg/j</td><td>Douleur chronique · Neuropathie · HTA · Nausées · Interaction alcool (hépatotox.)</td></tr>
+            <tr><td><strong>Desvenlafaxine</strong> (Pristiq)</td><td>50 mg/j</td><td>Dysfonction sexuelle ↓ vs venlafaxine · Dose fixe pratique</td></tr>
             <tr><td colspan="5" style="background:#FBF3DB;font-weight:700;color:#956400;">Autres classes</td></tr>
-            <tr><td><strong>Bupropion XL</strong> (Wellbutrin)</td><td>150 mg/j</td><td>150–300 mg/j</td><td>300 mg/j (cours)</td><td>Surpoids · Tabagisme · Fatigue · Pas de dysfonction sexuelle · CI: épilepsie, TCA</td></tr>
-            <tr><td><strong>Mirtazapine</strong> (Remeron)</td><td>15 mg HS</td><td>15–45 mg HS</td><td>45 mg/j</td><td>≤ 15 mg = sédatif · Appétit ↑ · Prise de poids · Faible risque dysfonction sexuelle</td></tr>
-            <tr><td><strong>Vortioxétine</strong> (Trintellix)</td><td>10 mg/j</td><td>10–20 mg/j</td><td>20 mg/j</td><td>Dysfonction cognitive · Dysfonction sexuelle ↓ · Nausées fréquentes en début</td></tr>
-            <tr><td><strong>Amitriptyline</strong> (ATC)</td><td>25 mg HS</td><td>75–150 mg HS</td><td>300 mg/j</td><td>Douleur chronique · Insomnie · CI: post-IM, glaucome · Toxicité cardiaque (surdose)</td></tr>
+            <tr><td><strong>Bupropion XL</strong> (Wellbutrin)</td><td>150 mg/j</td><td>Surpoids · Tabagisme · Fatigue · Pas de dysfonction sexuelle · CI: épilepsie, TCA</td></tr>
+            <tr><td><strong>Mirtazapine</strong> (Remeron)</td><td>15 mg HS</td><td>≤ 15 mg = sédatif · Appétit ↑ · Prise de poids · Faible risque dysfonction sexuelle</td></tr>
+            <tr><td><strong>Vortioxétine</strong> (Trintellix)</td><td>10 mg/j</td><td>Dysfonction cognitive · Dysfonction sexuelle ↓ · Nausées fréquentes en début</td></tr>
+            <tr><td><strong>Amitriptyline</strong> (ATC)</td><td>25 mg HS</td><td>Douleur chronique · Insomnie · CI: post-IM, glaucome · Toxicité cardiaque (surdose)</td></tr>
           </tbody>
         </table>
       </div>
@@ -58840,58 +58839,12 @@ Revoir rapidement si nouvelle Sx ou changement de dose<br>
         <div class="u-300634"><table class="u-7d15ea"><thead><tr><th>Médicament</th><th>Dose min</th><th>Dose max</th><th>Horaire</th></tr></thead><tbody><tr><td>Bupropion SR</td><td>150 mg</td><td>300 mg</td><td>die ou BID (BID si &gt; 150 mg/j)</td></tr><tr><td>Bupropion XL</td><td>150 mg</td><td>300 mg</td><td>die</td></tr><tr><td>Mirtazapine (Remeron)</td><td>15 mg</td><td>45 mg</td><td>die (HS)</td></tr><tr><td>Vilazodone (Viibryd)*</td><td>20 mg</td><td>40 mg</td><td>die AM (en mangeant)</td></tr><tr><td>Vortioxétine (Trintellix)</td><td>10 mg</td><td>20 mg</td><td>die</td></tr></tbody></table></div>
         <div class="u-708a45" style="margin-top:4px;">* Vilazodone, desvenlafaxine et lévomilnacipran : non remboursés par la RAMQ.</div>
         <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>ISRS — EI :</strong> GI, céphalées, somnolence ou insomnie, gain de poids 0,5–2,5 kg, dysfonctions sexuelles, <strong>hyponatrémie</strong> (âgés, diurétiques → électrolytes 2–4 sem après le début), ↓ agrégation plaquettaire (AINS/AAS → envisager IPP) · CI : IMAO, QT long (citalopram, escitalopram).</p><p class="kf-p"><strong>IRSN :</strong> + constipation, bouche sèche, transpiration, ↑ TA · CI : HTA ou tachyarythmie non contrôlée.</p><p class="kf-p"><strong>Bupropion :</strong> ↓ seuil convulsif · CI : anorexie ou boulimie (actuelle ou ATCD), trouble convulsif.</p><p class="kf-p"><strong>ATC :</strong> dosage plasmatique 12 h post-dose · ECG si &gt; 40 ans · CI : glaucome à angle fermé, rétention urinaire, QTc long, Brugada.</p></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Corrigé selon le cours :</strong> doses maximales de fluoxétine (60 mg), paroxétine (50 mg), bupropion (300 mg) et escitalopram après 60 ans (10 mg).</p><p class="kf-p"><strong>Hors cours :</strong> doses de départ du tableau principal et algorithme interactif de choix.</p></div>
+        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Hors cours :</strong> les doses de départ du tableau « Classes d'antidépresseurs ». Les doses efficaces minimales et maximales sont celles de ce tableau du cours.</p></div>
         <div class="u-708a45" style="margin-top:6px;"><em>Cours « Psychopharmacologie » (PHL6075, K. Arvisais, pharmacienne, hiver 2026)</em></div>
       </div>
 
       <!-- DROPDOWN ALGO CHOIX AD -->
-      <div class="block para" id="sm-choix-ad" style="margin-top:14px;">
-        <div class="block-title"><span class="tag">Algorithme — choix de l&apos;antidépresseur</span></div>
-        <div style="background:#F7F6F3;border:2px solid #EAEAEA;border-radius:10px;padding:16px;margin-bottom:12px;">
-          <p style="font-weight:700;color:#2F3437;margin-bottom:12px;">Sélectionnez les paramètres cliniques :</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
-            <div>
-              <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">1. Diagnostic principal</label>
-              <select id="ad-diagnostic" onchange="choixAD()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-                <option value="">-- Diagnostic --</option>
-                <option value="tdc">Dépression (TDC)</option>
-                <option value="tag">Anxiété généralisée (TAG)</option>
-                <option value="panique">Trouble panique</option>
-                <option value="sociale">Phobie sociale</option>
-                <option value="toc">TOC</option>
-                <option value="sspt">SSPT</option>
-                <option value="bipolaire">MAB — dépression bipolaire</option>
-                <option value="douleur">Douleur chronique / neuropathie</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">2. Symptômes / EI à éviter</label>
-              <select id="ad-eviter" onchange="choixAD()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-                <option value="">-- Aucun en particulier --</option>
-                <option value="poids">Prise de poids</option>
-                <option value="insomnie">Insomnie</option>
-                <option value="sedation">Sédation diurne</option>
-                <option value="sexuel">Dysfonction sexuelle</option>
-                <option value="gi">Nausées / EI gastro-intestinaux</option>
-                <option value="ht">Hypertension (HTA)</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">3. Comorbidité / CI</label>
-              <select id="ad-comorbidite" onchange="choixAD()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-                <option value="">-- Aucune --</option>
-                <option value="epilepsie">Épilepsie</option>
-                <option value="grossesse">Grossesse / allaitement</option>
-                <option value="hepatique">Insuffisance hépatique</option>
-                <option value="renale">Insuffisance rénale</option>
-                <option value="mcas">MCAS / cardiopathie</option>
-                <option value="tabagisme">Tabagisme actif</option>
-              </select>
-            </div>
-          </div>
-          <div id="ad-output" style="background:#FFFFFF;border-left:2px solid #2F3437;border-radius:0 8px 8px 0;padding:12px;min-height:40px;display:none;"></div>
-        </div>
-      </div>
+      
 
       <!-- IMAO & ATC -->
       <div class="block flag" id="sm-imao" style="margin-top:14px;">
@@ -78434,69 +78387,7 @@ function tdcTab(tab) {
 
 <script>
 // ─── Choix Antidépresseur (3 dropdowns) ───────────────────────────────────
-function choixAD() {
-  var dx   = document.getElementById("ad-diagnostic").value;
-  var ev   = document.getElementById("ad-eviter").value;
-  var co   = document.getElementById("ad-comorbidite").value;
-  var out  = document.getElementById("ad-output");
-  if (!dx) { out.style.display = "none"; return; }
 
-  // Base recommendations per diagnosis
-  var base = {
-    "tdc":      { mol: "Escitalopram <strong>ou</strong> Sertraline (1re intention CANMAT)", dose: "Escitalopram: 5–10 mg/j → 10–20 mg/j | Sertraline: 25–50 mg/j → 100–200 mg/j", note: "1re intention TDC. Évaluation 4 sem (réponse précoce?), 8 sem (réponse), 12–16 sem (rémission)." },
-    "tag":      { mol: "Escitalopram <strong>ou</strong> Venlafaxine XR", dose: "Escitalopram: 5 mg/j → 10–20 mg/j | Venlafaxine XR: 37,5 mg/j → 75–225 mg/j", note: "Débuter à dose faible — exacerbation anxiété transitoire possible. Délai d'action: 4–16 sem." },
-    "panique":  { mol: "Escitalopram <strong>ou</strong> Paroxétine CR", dose: "Escitalopram: 5 mg/j → 10–20 mg/j | Paroxétine CR: 12,5 mg/j → 25–62,5 mg/j", note: "Prévenir le patient d'une possible ↑ anxiété initiale. BZD court terme si sévère." },
-    "sociale":  { mol: "Escitalopram <strong>ou</strong> Sertraline <strong>ou</strong> Venlafaxine XR", dose: "Escitalopram: 10–20 mg/j | Sertraline: 50–200 mg/j | Venlafaxine XR: 75–225 mg/j", note: "TCC (exposition) à associer pour meilleure réponse à long terme." },
-    "toc":      { mol: "Sertraline <strong>ou</strong> Escitalopram (doses élevées)", dose: "Sertraline: 50 mg/j → 100–200 mg/j | Escitalopram: 10 mg/j → 20–40 mg/j", note: "Doses plus élevées que pour TDC. Délai de réponse: 8–12 semaines minimum." },
-    "sspt":     { mol: "Sertraline <strong>ou</strong> Paroxétine CR", dose: "Sertraline: 25–50 mg/j → 50–200 mg/j | Paroxétine CR: 12,5 mg/j → 25–62,5 mg/j", note: "TCC centrée sur le trauma (EMDR) = traitement de choix. BZD non recommandées dans le SSPT." },
-    "bipolaire":{ mol: "Lamotrigine <strong>ou</strong> Lurasidone (+ stabilisateur humeur)", dose: "Lamotrigine: titration lente (risque Stevens-Johnson) | Lurasidone: 20–120 mg/j avec nourriture", note: "⚠️ TOUJOURS associer à un stabilisateur de l'humeur (lithium/valproate). Risque virage maniaque avec ISRS seul." },
-    "douleur":  { mol: "Duloxétine (1re ligne) <strong>ou</strong> Venlafaxine XR <strong>ou</strong> Amitriptyline", dose: "Duloxétine: 30 mg/j → 60 mg/j (max 120 mg) | Venlafaxine XR: 75–225 mg/j | Amitriptyline: 25–75 mg HS", note: "Duloxétine approuvée: neuropathie diabétique, fibromyalgie, lombalgie chronique. Amitriptyline: surveiller ECG." }
-  };
-
-  // EI modifiers — adjust recommendation based on what to avoid
-  var modif = {
-    "poids":   { eviter: "Mirtazapine · Paroxétine · ATC", preferer: "Bupropion XL (neutre) <strong>ou</strong> Vortioxétine", dosemod: "Bupropion XL: 150 mg/j → 300 mg/j | Vortioxétine: 10–20 mg/j" },
-    "insomnie":{ eviter: "Bupropion · Fluoxétine (AM activateurs)", preferer: "Mirtazapine <strong>ou</strong> Prendre l'AD le matin", dosemod: "Mirtazapine: 15 mg HS (sédatif à cette dose)" },
-    "sedation":{ eviter: "Mirtazapine · Paroxétine", preferer: "Escitalopram · Sertraline · Vortioxétine", dosemod: "Vortioxétine: 10–20 mg/j (cognition + moins sédatif)" },
-    "sexuel":  { eviter: "ISRS en général (surtout paroxétine) · IRSN", preferer: "Bupropion XL <strong>ou</strong> Mirtazapine <strong>ou</strong> Vortioxétine", dosemod: "Bupropion XL: 150–300 mg/j | Mirtazapine: 15–45 mg HS" },
-    "gi":      { eviter: "ISRS (nausées fréquentes) · Vortioxétine en début", preferer: "Mirtazapine (↓ nausées) — prendre les AD avec nourriture", dosemod: "Mirtazapine: 15 mg HS (antagoniste 5-HT3 → antinauséeux)" },
-    "ht":      { eviter: "Venlafaxine · Duloxétine (IRSN → ↑ TA)", preferer: "ISRS (escitalopram, sertraline)", dosemod: "Escitalopram: 5–10 mg/j → 10–20 mg/j" }
-  };
-
-  // CI modifiers
-  var cimod = {
-    "epilepsie": "⚠️ <strong>CI: Bupropion</strong> (↓ seuil épileptique) · Préférer ISRS ou IRSN",
-    "grossesse": "⚠️ Éviter paroxétine (malformations cardiaques). Privilégier sertraline ou escitalopram. Risque syndrome de sevrage néonatal si prise fin grossesse.",
-    "hepatique": "⚠️ Prudence: duloxétine (hépatotoxique) · Éviter ATC · Préférer sertraline ou citalopram à dose réduite",
-    "renale":    "⚠️ Prudence: desvenlafaxine · venlafaxine (élimination rénale) · Sertraline ou escitalopram préférés en IR",
-    "mcas":      "✅ Sertraline = agent de 1re intention post-IDM (étude SADHART) · Éviter ATC (cardiotoxique) · Citalopram/escitalopram: max 20 mg si QTc allongé",
-    "tabagisme": "💡 Bupropion XL = double indication dépression + sevrage tabagique · Débuter 1–2 semaines avant arrêt tabac · Durée sevrage: 7–12 semaines"
-  };
-
-  var b = base[dx];
-  var html = "<strong style='color:#7b3fa0'>📋 Diagnostic: " + document.getElementById("ad-diagnostic").options[document.getElementById("ad-diagnostic").selectedIndex].text + "</strong>";
-  html += "<br><strong>💊 Recommandation: </strong>" + b.mol;
-  html += "<br><span style='font-size:12px;color:#475569;margin-top:4px;display:block'><strong>Doses: </strong>" + b.dose + "</span>";
-
-  if (ev && modif[ev]) {
-    var m = modif[ev];
-    html += "<div style='margin-top:8px;padding:8px;background:#fef3c7;border-radius:6px;font-size:12px'>";
-    html += "⚠️ <strong>EI à éviter — " + document.getElementById("ad-eviter").options[document.getElementById("ad-eviter").selectedIndex].text + ":</strong><br>";
-    html += "Éviter: " + m.eviter + "<br>Préférer: " + m.preferer;
-    if (m.dosemod) html += "<br><em>Doses: " + m.dosemod + "</em>";
-    html += "</div>";
-  }
-
-  if (co && cimod[co]) {
-    html += "<div style='margin-top:8px;padding:8px;background:#fef2f2;border-radius:6px;font-size:12px;color:#b91c1c'>";
-    html += "🔴 <strong>Comorbidité / CI:</strong> " + cimod[co] + "</div>";
-  }
-
-  html += "<div style='margin-top:8px;padding:6px;background:#f1f5f9;border-radius:4px;font-size:12px;color:#475569'>💡 " + b.note + "</div>";
-
-  out.style.display = "block";
-  out.innerHTML = html;
-}
 
 // ─── Choix Hypnotique ──────────────────────────────────────────────────────
 function choixHypno() {
