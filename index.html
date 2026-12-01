@@ -39378,15 +39378,12 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
 
   <div class="m-navbar">
     <button class="m-nav" onclick="goToBlock('doul-info')">Infos &amp; Physio</button>
-    <button class="m-nav" onclick="goToBlock('doul-algo')">Algorithme interactif</button>
     <button class="m-nav" onclick="goToBlock('doul-fibres')">Fibres nociceptives</button>
     <button class="m-nav" onclick="goToBlock('doul-oms')">Échelle OMS</button>
-    <button class="m-nav" onclick="goToBlock('doul-tableau')">Tableau comparatif</button>
     <button class="m-nav" onclick="goToBlock('doul-nonopioid')">Non-opioïdes</button>
     <button class="m-nav" onclick="goToBlock('doul-opioids')">Opioïdes</button>
     <button class="m-nav" onclick="goToBlock('doul-multimod')">Analgésie multimodale</button>
     <button class="m-nav" onclick="goToBlock('doul-cours')">Conversion (cours)</button>
-        <button class="m-nav" onclick="goToBlock('doul-conversion')">Conversion opioïdes</button>
     <button class="m-nav" onclick="goToBlock('doul-hospit')">Guide intra-hospitalier</button>
     <button class="m-nav" onclick="goToBlock('doul-surdosage')">Surdosage &amp; Naloxone</button>
     <button class="m-nav" onclick="goToBlock('doul-variab')">Variabilité interindividuelle</button>
@@ -39420,56 +39417,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
   </div>
 
   <!-- FIBRES NOCICEPTIVES -->
-  <div class="block para" id="doul-algo" style="margin-top:14px;">
-    <div class="block-title"><span class="tag">Algorithme Interactif<span class="tag-sub"><span class="tag-dash"> — </span>Gestion Douleur Aiguë Adulte (Guide Intra-Hospitalier)</span></span></div>
-    <div style="background:#F7F6F3;border:2px solid #EAEAEA;border-radius:10px;padding:16px;margin-bottom:12px;">
-      <p style="font-weight:700;color:#956400;margin-bottom:12px;">Paramètres cliniques du patient :</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px;">
-        <div>
-          <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">1. Intensité (NRS 0–10)</label>
-          <select id="doul-nrs" onchange="algoDouleur()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-            <option value="">-- NRS --</option>
-            <option value="leger">1–3 (légère)</option>
-            <option value="modere">4–6 (modérée)</option>
-            <option value="severe">7–10 (sévère)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">2. Type de douleur</label>
-          <select id="doul-type" onchange="algoDouleur()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-            <option value="">-- Type --</option>
-            <option value="aigue">Aiguë nociceptive (post-op / trauma)</option>
-            <option value="inflamm">Inflammatoire / musculo-squelettique</option>
-            <option value="neuropa">Neuropathique</option>
-            <option value="visceral">Viscérale (colique / crise)</option>
-            <option value="cancer">Oncologique (cancer)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">3. Comorbidités / CI</label>
-          <select id="doul-comorbid" onchange="algoDouleur()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-            <option value="aucune">Aucune particulière</option>
-            <option value="irc">IRC (DFG &lt; 30)</option>
-            <option value="gi">Ulcère GI / risque hémorragique</option>
-            <option value="cv">Risque cardiovasculaire élevé</option>
-            <option value="epilepsie">Épilepsie</option>
-            <option value="age">Personne âgée &gt; 65 ans</option>
-            <option value="grossesse">Grossesse</option>
-            <option value="depressrespi">Insuffisance respiratoire / MPOC sévère</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:600;color:#1F6C9F;display:block;margin-bottom:4px;">4. Contexte</label>
-          <select id="doul-contexte" onchange="algoDouleur()" style="width:100%;padding:8px;border:1px solid #EAEAEA;border-radius:6px;font-size:13px;">
-            <option value="hospit">Intra-hospitalier</option>
-            <option value="ambulatoire">Ambulatoire / domicile</option>
-            <option value="urgence">Urgence</option>
-          </select>
-        </div>
-      </div>
-      <div id="doul-algo-output" style="background:#FFFFFF;border-left:2px solid #956400;border-radius:0 8px 8px 0;padding:14px;min-height:60px;display:none;"></div>
-    </div>
-  </div>
+  
 
 
   <!-- INFOS VARIÉES -->
@@ -39533,32 +39481,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
   </div>
 
   <!-- TABLEAU COMPARATIF -->
-  <div class="block flag" id="doul-tableau" style="margin-top:14px;">
-    <div class="block-title"><span class="tag">Tableau Comparatif<span class="tag-sub"><span class="tag-dash"> — </span>Toutes les Molécules Analgésiques</span></span></div>
-    <div class="u-e4e804">
-    <table class="u-7d15ea">
-      <thead><tr><th>Molécule</th><th>Classe</th><th>Mécanisme clé</th><th>Posologie PO adulte</th><th>Palier OMS</th><th>EI majeurs</th><th>CI absolues</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Acétaminophène</strong></td><td>Analgésique central</td><td>Inhibition COX centrale + voie sérotoninergique descendante</td><td>325–1000 mg q4–6h · Max 4 g/j (3 g/j si fragilisé)</td><td>1</td><td>Hépatotoxicité (surdose)</td><td>IH sévère · Alcoolisme actif</td></tr>
-        <tr><td><strong>Ibuprofène</strong></td><td>AINS</td><td>Inhibition COX-1 et COX-2 non sélective → ↓ PG</td><td>200–800 mg q6–8h · Max 3200 mg/j</td><td>1</td><td>GI · Rénal · CV · Plaquettes ↓ (réversible)</td><td>IRC sévère · Ulcère actif · Grossesse T3 · IC</td></tr>
-        <tr><td><strong>Naproxène</strong></td><td>AINS</td><td>Inhibition COX-1 et COX-2 (longue demi-vie)</td><td>250–500 mg BID · Max 1500 mg/j</td><td>1</td><td>Idem ibuprofène · Longue demi-vie → ↑ risque cumulatif</td><td>Idem ibuprofène</td></tr>
-        <tr><td><strong>Kétorolac</strong></td><td>AINS (IV/IM)</td><td>Inhibition COX-1 et COX-2 (puissant)</td><td>15–30 mg IV/IM q6h · Max 5 jours · 10 mg PO q4–6h</td><td>1</td><td>GI +++ · Rénal · CI si saignement · Max 5 jours</td><td>Idem + hémorragie active · Chirurgie récente</td></tr>
-        <tr><td><strong>Célécoxib</strong></td><td>Inhibiteur COX-2</td><td>Inhibition sélective COX-2 → ↓ PG sans ↓ TXA2 plaquettaire</td><td>100–200 mg DIE–BID · 400 mg dose unique (douleur aiguë)</td><td>1</td><td>CV ++ (↑ risque TCA) · Rénal · Moins GI vs AINS</td><td>Sulfonamides · IRC sévère · ATCD cardiovasculaire ++ </td></tr>
-        <tr><td><strong>Tramadol</strong></td><td>Opioïde faible + IRSN</td><td>Agoniste μ faible + inhibition recapture 5-HT/NA</td><td>50–100 mg q4–6h · Max 400 mg/j (300 mg si &gt;75 ans)</td><td>2</td><td>Nausées ++ · Convulsions · S. sérotoninergique · Dépendance</td><td>Épilepsie · IMAO · IRC sévère · Grossesse</td></tr>
-        <tr><td><strong>Tramadol-acéta</strong></td><td>Tramadol 37,5 mg + acéta 325 mg</td><td>Synergique : opioïde faible + analgésique central</td><td>1–2 co q4–6h · Max 8 co/j</td><td>2</td><td>Idem tramadol + hépatotoxicité (acéta)</td><td>Idem tramadol + IH sévère</td></tr>
-        <tr><td><strong>Codéine</strong></td><td>Opioïde faible (promédicament)</td><td>Converti en morphine par CYP2D6 (10%)</td><td>15–60 mg q4–6h · Max 240–360 mg/j</td><td>2</td><td>Constipation · Nausées · Sédation · Risque UM</td><td>Enfants &lt; 12 ans · Allaitement · UM identifiés · Adénoïdectomie</td></tr>
-        <tr><td><strong>Morphine</strong></td><td>Opioïde fort (référence)</td><td>Agoniste μ puissant (voie descendante inhibitrice)</td><td>5–15 mg q4h (IR) · 15–30 mg q8–12h (LA)</td><td>3</td><td>Constipation · Sédation · Dépression respi. · Nausées · Prurit</td><td>IRC sévère (accumulation M6G) · Iléus</td></tr>
-        <tr><td><strong>Hydromorphone</strong></td><td>Opioïde fort (5–10× morphine)</td><td>Agoniste μ (plus puissant, moins de métabolites actifs)</td><td>1–2 mg q3–4h (IR) · 3–12 mg q12h (LA)</td><td>3</td><td>Idem morphine (moins de métabolites actifs → préféré si IRC légère-modérée)</td><td>IRC sévère</td></tr>
-        <tr><td><strong>Oxycodone</strong></td><td>Opioïde fort (1,5× morphine PO)</td><td>Agoniste μ + κ · Métabolisme CYP3A4 + 2D6</td><td>5–10 mg q4–6h (IR) · 10–40 mg q12h (LA)</td><td>3</td><td>Constipation · Sédation · Dépression respi. · ↑ Risque dépendance/abus</td><td>IRC/IH sévère · Iléus</td></tr>
-        <tr><td><strong>Fentanyl</strong></td><td>Opioïde fort (100× morphine IV)</td><td>Agoniste μ très puissant · Très lipophile</td><td>Patch: 25–100 µg/h q72h (douleur chronique stable) · IV/SC: titration</td><td>3</td><td>Idem morphine · Bradycardie · Pas de métabolites toxiques → OK si IRC</td><td>Douleur aiguë non contrôlée (patch) · Fièvre (↑ absorption patch)</td></tr>
-        <tr><td><strong>Buprénorphine</strong></td><td>Opioïde agoniste partiel μ / antagoniste κ</td><td>Agoniste partiel μ → plafond EI respiratoires · Longue demi-vie</td><td>Patch: 5–70 µg/h q7j · TSO: 2–24 mg SL/j</td><td>3</td><td>Nausées · Céphalées · Peut précipiter sevrage si opioïde complet récent</td><td>Ne pas combiner avec opioïdes complets (compétition)</td></tr>
-        <tr><td><strong>Méthadone</strong></td><td>Opioïde fort + antagoniste NMDA</td><td>Agoniste μ + antagoniste NMDA (kétamine-like) · Longue demi-vie variable (24–36 h)</td><td>Usage spécialisé · Titration très prudente · QTc à surveiller</td><td>3</td><td>Prolongation QTc (TdP) · Accumulation imprévisible · Interactions CYP3A4 +++</td><td>QTc &gt; 500 ms · Prudence IH sévère</td></tr>
-        <tr><td><strong>Mépéridine (péthidine)</strong></td><td>Opioïde fort (éviter en pratique)</td><td>Agoniste μ · Métabolite norméperidine: neurotoxique</td><td>25–100 mg q3–4h · Max 72h · Éviter +++</td><td>3</td><td>Neurotoxicité (norméperidine: convulsions, myoclonies) · Interactions IMAO mortelles</td><td>IRC · IMAO · Épilepsie · Personnes âgées (&gt;65 ans)</td></tr>
-        <tr><td><strong>Tapentadol</strong></td><td>Opioïde + inhibition recapture NA</td><td>Agoniste μ + inhibition recapture NA (sans 5-HT) → moins EI GI</td><td>50–100 mg q4–6h (IR) · 50–250 mg q12h (LA) · Max 600 mg/j</td><td>3</td><td>Nausées · Céphalées · Constipation (moins qu'opioïdes purs) · Convulsions</td><td>IMAO · Épilepsie · IRC/IH sévère</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
+  
 
   <!-- NON-OPIOÏDES PÉRI-OP -->
   <div class="block clin" id="doul-nonopioid" style="margin-top:14px;">
@@ -39623,19 +39546,8 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
     <div class="block-title"><span class="tag">Opioïdes — détails par Molécule</span></div>
     <div class="key-fact yellow u-d8f31d"><strong>EI communs à tous les opioïdes :</strong> Constipation (100% — tolérance ne se développe pas) · Nausées/vomissements · Sédation · Dépression respiratoire · Rétention urinaire · Prurit · Myosis · Dépendance physique/psychologique<br><strong>Prévenir constipation systématiquement :</strong> PEG 3350 (Lax-A-Day) · Séné · Lactulose — commencer dès le début du traitement opioïde</div>
 
-    <div class="u-486708">
-      <button onclick="showPanel('opdc','opdc0',9)" data-panel="opdc0" style="background:#1F6C9F;color:#FFFFFF;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Codéine</button>
-      <button onclick="showPanel('opdc','opdc1',9)" data-panel="opdc1" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Morphine</button>
-      <button onclick="showPanel('opdc','opdc2',9)" data-panel="opdc2" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Hydromorphone</button>
-      <button onclick="showPanel('opdc','opdc3',9)" data-panel="opdc3" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Oxycodone</button>
-      <button onclick="showPanel('opdc','opdc4',9)" data-panel="opdc4" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Fentanyl</button>
-      <button onclick="showPanel('opdc','opdc5',9)" data-panel="opdc5" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Buprénorphine</button>
-      <button onclick="showPanel('opdc','opdc6',9)" data-panel="opdc6" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Mépéridine</button>
-      <button onclick="showPanel('opdc','opdc7',9)" data-panel="opdc7" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Méthadone</button>
-      <button onclick="showPanel('opdc','opdc8',9)" data-panel="opdc8" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Tapentadol</button>
-    </div>
-
-    <div id="opdc0" style="display:block;">
+    
+    <div id="opdc0" style=""><div class="u-adf69c">CODÉINE</div>
       <table><thead><tr><th colspan="2" style="background:#E1F3FE;color:#1F6C9F;">Codéine — Opioïde faible (promédicament)</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Promédicament: converti en morphine (10%) par CYP2D6 · L'effet analgésique est entièrement dû à la morphine produite</td></tr>
         <tr><td><strong>Posologie</strong></td><td>15–60 mg q4–6h PO · Max 240–360 mg/j · Souvent combiné à acétaminophène (Tylenol avec codéine)</td></tr>
@@ -39646,7 +39558,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>Nourrisson allaité par mère UM → décès rapportés · Sédation excessive = urgence (naloxone)</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc1" style="display:none;">
+    <div id="opdc1" style=""><div class="u-adf69c">MORPHINE</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Morphine — Opioïde fort de référence</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ puissant · Active inhibition descendante (PAG → RVM → corne dorsale) · Ratio PO/IV = 3:1 (30 mg PO ≈ 10 mg IV)</td></tr>
         <tr><td><strong>Posologie</strong></td><td>Douleur aiguë: 5–15 mg q4h PO (IR) · Titration IV: 2–4 mg q15–30 min PRN · LA: 15–30 mg q12h</td></tr>
@@ -39656,7 +39568,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>FR &lt; 12/min + myosis + sédation → surdosage → naloxone 0,4 mg IV/SC · M6G accumulation en IRC → sédation retardée j3–7</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc2" style="display:none;">
+    <div id="opdc2" style=""><div class="u-adf69c">HYDROMORPHONE</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Hydromorphone (Dilaudid) — 5–10× morphine</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ puissant · Moins de métabolites actifs que morphine → préféré si IRC légère-modérée</td></tr>
         <tr><td><strong>Posologie</strong></td><td>PO: 1–4 mg q4–6h (IR) · 3–12 mg q12h (LA) · IV/SC: 0,2–0,5 mg q3–4h</td></tr>
@@ -39666,7 +39578,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>Neurotoxicité à haute dose (H3G): myoclonies, hyperalgésie paradoxale, convulsions → rotation opioïde</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc3" style="display:none;">
+    <div id="opdc3" style=""><div class="u-adf69c">OXYCODONE</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Oxycodone (Percocet IR / OxyContin LA) — 1,5× morphine PO</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ + k · Métabolisme CYP3A4 (noroxycodone inactive) + CYP2D6 (oxymorphone active, &lt;10%)</td></tr>
         <tr><td><strong>Posologie</strong></td><td>IR: 5–10 mg q4–6h (avec acétaminophène = Percocet) · LA: 10–40 mg q12h (OxyContin — avaler entier !)</td></tr>
@@ -39676,7 +39588,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>OxyContin écrasé = surdosage massif immédiat · Interaction CYP3A4: clarithromycine, kétoconazole → concentrations x2–3</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc4" style="display:none;">
+    <div id="opdc4" style=""><div class="u-adf69c">FENTANYL</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Fentanyl — 100× morphine IV · Très lipophile</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ très puissant · Très lipophile → franchit rapidement BHE · Pas de métabolites actifs toxiques → OK si IRC</td></tr>
         <tr><td><strong>Posologie</strong></td><td>Patch TD: 25–100 µg/h q72h (douleur chronique stable) · IV: 25–100 µg bolus PRN · SL/buccal: douleur irruptive</td></tr>
@@ -39686,7 +39598,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>Fièvre sous patch → ↑ soudaine fentanyl → surdosage · Ne jamais chauffer le patch (bain chaud, coussin chauffant)</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc5" style="display:none;">
+    <div id="opdc5" style=""><div class="u-adf69c">BUPRÉNORPHINE</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Buprénorphine (Suboxone/Subutex TSO · Butrans patch douleur)</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste partiel µ (activité intrinsèque ~50–70%) + Antagoniste k · Haute affinité µ → peut déplacer opioïdes complets · Plafond pour dépression respiratoire</td></tr>
         <tr><td><strong>Posologie</strong></td><td>TSO: Suboxone (bupré/naloxone) 2–24 mg SL/j · Douleur: Butrans patch 5–70 µg/h q7j · Belbuca (buccal)</td></tr>
@@ -39696,7 +39608,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>Peut PRÉCIPITER le sevrage si opioïde complet récent · Haute affinité = déplace morphine/oxycodone</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc6" style="display:none;">
+    <div id="opdc6" style=""><div class="u-adf69c">MÉPÉRIDINE</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#111111;">Mépéridine/Péthidine (Demerol) — À ÉVITER en pratique courante</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ · Métabolite actif norméperidine (stimulant SNC — convulsivant, neurotoxique · demi-vie 14–21h)</td></tr>
         <tr><td><strong>Posologie</strong></td><td>25–100 mg IM/IV q3–4h · Limiter à &lt; 48–72h maximum · Éviter chez &gt; 65 ans et IRC</td></tr>
@@ -39706,7 +39618,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>JAMAIS avec IMAO · Tremblements/myoclonies → neurotoxicité → arrêt immédiat · ÉVITER chez personnes âgées</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc7" style="display:none;">
+    <div id="opdc7" style=""><div class="u-adf69c">MÉTHADONE</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Méthadone — Usage spécialisé seulement</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ puissant + Antagoniste NMDA (anti-hyperalgésique unique) + Inhibition recapture 5-HT/NA · Demi-vie très variable (24–36h, parfois &gt; 100h)</td></tr>
         <tr><td><strong>Posologie</strong></td><td>TSO: 20–120 mg PO/j (supervisé) · Douleur: 2,5–10 mg q8–12h initialement · TITRATION TRÈS LENTE (risque accumulation)</td></tr>
@@ -39716,7 +39628,7 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <tr><td><strong>Signal d'alarme</strong></td><td>NE PAS initier sans expertise · Jamais de conversion standardisée depuis morphine (ratio 4:1 à 20:1 selon dose) · Sédation progressive j3–7 = accumulation</td></tr>
       </tbody></table>
     </div>
-    <div id="opdc8" style="display:none;">
+    <div id="opdc8" style=""><div class="u-adf69c">TAPENTADOL</div>
       <table><thead><tr><th colspan="2" style="background:#FDEBEC;color:#9F2F2D;">Tapentadol (Nucynta) — Opioïde + inhibition recapture NA</th></tr></thead><tbody>
         <tr><td style="width:160px;"><strong>Mécanisme</strong></td><td>Agoniste µ + Inhibition sélective recapture NA (sans 5-HT) → moins de risque sérotoninergique vs tramadol · Double action utile douleur mixte</td></tr>
         <tr><td><strong>Posologie</strong></td><td>IR: 50–100 mg q4–6h · LA: 50–250 mg q12h · Max 600 mg/j (IR)</td></tr>
@@ -39779,53 +39691,17 @@ Journal des céphalées : fréquence, intensité, facteurs déclenchants</div>
         <div class="key-fact blue u-101bb9"><p class="kf-p"><strong>Facteurs cardio-rénaux (AINS/COXIB) :</strong> HTA non contrôlée · IC · lésion endothéliale récente ≤ 1 an (AVC, ICT, IM) · IR sévère (Cl ≤ 30 mL/min) · hypovolémie.</p><p class="kf-p"><strong>Facteurs GI :</strong> âge &gt; 70 ans · anticoagulants · corticostéroïdes · ATCD d’hémorragie GI (risque même après 5 jours d’AINS).</p><p class="kf-p"><strong>Comorbidités (opioïdes) :</strong> personnes âgées · apnée du sommeil · obésité morbide (IMC &gt; 35) · maladies pulmonaires · polypharmacie · maladies neuromusculaires · IR ou IH.</p></div>
         <div class="u-adf69c" style="margin-top:14px;">DOSE D’OPIOÏDE PO SELON LE POIDS</div>
         <div class="u-300634"><table class="u-7d15ea" style="min-width:760px;"><thead><tr><th>Poids</th><th>Morphine — sans comorbidité</th><th>Morphine — avec comorbidité</th><th>Hydromorphone (gériatrique/IR) — sans</th><th>Hydromorphone — avec</th></tr></thead><tbody><tr><td>30–39 kg</td><td>5 mg</td><td>2,5 mg</td><td>1 mg</td><td>0,5 mg</td></tr><tr><td>40–59 kg</td><td>7,5–10 mg</td><td>2,5–5 mg</td><td>1,5–2 mg</td><td>1 mg</td></tr><tr><td>60–89 kg</td><td>10–15 mg</td><td>5–7,5 mg</td><td>2–4 mg (60–100+ kg)</td><td>1–2 mg (60–100+ kg)</td></tr><tr><td>90–100+ kg</td><td>17,5–20 mg</td><td>7,5–10 mg</td><td></td><td></td></tr></tbody></table></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Corrigé selon le cours :</strong> conversion PO → IV/SC = ÷ 2 (avant : ÷ 3).</p><p class="kf-p"><strong>Divergences avec le tableau d’équianalgésie ci-dessous (ancienne version, hors cours) :</strong> codéine 200 mg = morphine 30 mg (cours : codéine ×10 → 300 mg), oxycodone ×1,5 (cours : ×2), réduction de 25–33 % (cours : 75 % de la dose convertie). Suivre le cours.</p></div>
+        <div class="key-fact red u-101bb9"><p class="kf-p"><strong>Règles de sécurité :</strong> ① tolérance croisée incomplète → donner 75 % de la dose convertie, puis titrer · ② méthadone : jamais de conversion standardisée sans spécialiste · ③ timbre de fentanyl seulement si la douleur est stable sous opioïde PO (jamais pour amorcer) · ④ toujours prévoir une dose de secours de 10–15 % de la dose totale quotidienne.</p></div>
+        <div class="u-708a45" style="margin-top:4px;">Hors cours : timbre de fentanyl 25 µg/h ≈ morphine PO 60 mg/j · timbre de buprénorphine 35 µg/h ≈ morphine PO 60 mg/j · méthadone : ratio variable de 4:1 à 20:1.</div>
         <div class="u-708a45" style="margin-top:6px;"><em>Cours « Pharmacologie de la douleur aiguë » (PHL6075, Dre Anh Nguyen, anesthésiologie HMR, avril 2026)</em></div>
       </div>
-<div class="block para" id="doul-conversion" style="margin-top:14px;">
-    <div class="block-title"><span class="tag">Conversion des Opioïdes — table d'Équi-analgésie</span></div>
-    <div class="key-fact yellow u-d8f31d"><strong>La conversion est une ESTIMATION</strong> — tolérance croisée incomplète → réduire la dose calculée de 25–33% lors d'une rotation + réévaluer fréquemment</div>
-    <div class="u-e4e804">
-    <table class="u-d8f31d">
-      <thead><tr><th>Opioïde</th><th>Voie</th><th>Dose équi-analgésique</th><th>Ratio vs Morphine PO</th></tr></thead>
-      <tbody>
-        <tr class="r-red"><td><strong>Morphine</strong> (référence)</td><td>PO</td><td><strong>30 mg</strong></td><td>1:1 (référence)</td></tr>
-        <tr><td><strong>Morphine</strong></td><td>IV/SC</td><td>10 mg</td><td>3:1 (PO:IV)</td></tr>
-        <tr><td><strong>Codéine</strong></td><td>PO</td><td>200 mg</td><td>0,15:1 (6,67× moins puissant)</td></tr>
-        <tr><td><strong>Tramadol</strong></td><td>PO</td><td>150–300 mg</td><td>~0,1:1 (environ 10× moins puissant)</td></tr>
-        <tr><td><strong>Oxycodone</strong></td><td>PO</td><td>20 mg</td><td>1,5:1 (1,5× plus puissant)</td></tr>
-        <tr><td><strong>Oxycodone</strong></td><td>IV</td><td>10 mg</td><td>3:1 (PO morphine)</td></tr>
-        <tr><td><strong>Hydromorphone</strong></td><td>PO</td><td>6–7,5 mg</td><td>4–5:1 (4–5× plus puissant)</td></tr>
-        <tr><td><strong>Hydromorphone</strong></td><td>IV/SC</td><td>1,5–2 mg</td><td>15–20:1 vs morphine PO</td></tr>
-        <tr><td><strong>Fentanyl</strong></td><td>IV</td><td>100 µg (0,1 mg)</td><td>300:1 (300× plus puissant IV)</td></tr>
-        <tr><td><strong>Fentanyl patch</strong></td><td>TD</td><td>25 µg/h q72h</td><td>≈ morphine PO 60 mg/j</td></tr>
-        <tr><td><strong>Buprénorphine patch</strong></td><td>TD</td><td>35 µg/h q7j</td><td>≈ morphine PO 60 mg/j</td></tr>
-        <tr><td><strong>Tapentadol</strong></td><td>PO</td><td>100–150 mg</td><td>~0,4:1 (moins puissant, ratio approximatif)</td></tr>
-        <tr class="r-yellow"><td><strong>Méthadone</strong></td><td>PO</td><td>Variable !</td><td>RATIO VARIABLE: 4:1 à 20:1 selon dose morphine — Ne jamais calculer seul</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="key-fact blue u-a0291f"><strong>Conversion PO → injectable (même molécule, cours) :</strong> diviser par 2 pour la dose SC ou IV équivalente · ex. morphine 10 mg PO → 5 mg SC/IV</div>
-    <div class="key-fact red"><strong>Règles de sécurité :</strong><br>
-    1. Tolérance croisée incomplète → ↓ 25–33% dose calculée + titrer<br>
-    2. Méthadone: JAMAIS de conversion standardisée sans spécialiste douleur/palliative<br>
-    3. Fentanyl patch: utiliser SEULEMENT si douleur stable sous opioïde PO (NON pour initiation)<br>
-    4. Conversion PO → SC: même dose que IV (morphine SC = morphine IV en efficacité)<br>
-    5. Toujours prévoir dose de secours: 10–15% de la dose totale journalière</div>
-  </div>
+
 
   <!-- GUIDE INTRA-HOSPITALIER -->
   <div class="block clin" id="doul-hospit" style="margin-top:14px;">
     <div class="block-title"><span class="tag">Guide de Traitement de la Douleur Aiguë Intra-hospitalier</span></div>
     <div class="key-fact blue u-d8f31d"><strong>Évaluation :</strong> NRS 0–10 à chaque visite · Réévaluer 30–60 min après administration d'un analgésique · Documenter la réponse · Objectif: NRS ≤ 3 au repos, ≤ 5 à l'effort</div>
-    <table class="u-d8f31d">
-      <thead><tr><th>NRS</th><th>Niveau douleur</th><th>1re ligne</th><th>2e ligne si insuffisant</th><th>3e ligne / Escalade</th></tr></thead>
-      <tbody>
-        <tr><td class="u-99d19e"><strong>0–3</strong></td><td>Légère</td><td>Acétaminophène 650–1000 mg q4–6h + ± AINS (ibuprofène 400 mg q6–8h si pas CI) + Mesures non-pharmaco</td><td>Kétorolac 15–30 mg IV si AINS PO insuffisant</td><td>Tramadol 50 mg q6h</td></tr>
-        <tr><td class="u-515747"><strong>4–6</strong></td><td>Modérée</td><td>Acétaminophène régulier + AINS ou COX-2 + Tramadol 50–100 mg q6h</td><td>Codéine 30–60 mg q4h si tramadol CI · ± Kétorolac IV</td><td>Morphine 2,5–5 mg SC q4h PRN + réévaluation doses régulières</td></tr>
-        <tr><td class="u-8b0eb9"><strong>7–10</strong></td><td>Sévère</td><td>Acétaminophène régulier + Morphine IV titré 2–4 mg q15 min jusqu'à NRS ≤ 4 · ± Kétorolac IV (si pas CI)</td><td>Hydromorphone 0,2–0,4 mg IV q15 min si morphine insuffisante · ± Kétamine low-dose (0,1–0,3 mg/kg)</td><td>PCA (analgésie contrôlée par patient) · Consultation anesthésie/douleur</td></tr>
-      </tbody>
-    </table>
+    <div class="u-708a45" style="margin-top:4px;">Choix selon l'intensité et le profil du patient : voir le guide intra-hospitalier HMR (cours) plus haut.</div>
     <table class="u-d8f31d">
       <thead><tr><th>Principe</th><th>Application clinique</th></tr></thead>
       <tbody>
@@ -79378,104 +79254,7 @@ function goToBlock(id) {
 })();
 </script>
 
-<script>
-/* ===== Douleur — Algorithme interactif (corrigé) ===== */
-function algoDouleur() {
-  var nrsEl = document.getElementById('doul-nrs');
-  var typeEl = document.getElementById('doul-type');
-  var comorbidEl = document.getElementById('doul-comorbid');
-  var contexteEl = document.getElementById('doul-contexte');
-  var out = document.getElementById('doul-algo-output');
-  if (!out) return;
 
-  var nrs = nrsEl ? nrsEl.value : '';
-  var type = typeEl ? typeEl.value : '';
-  var comorbid = comorbidEl ? comorbidEl.value : 'aucune';
-  var contexte = contexteEl ? contexteEl.value : 'hospit';
-
-  if (!nrs || !type) { out.style.display = 'none'; return; }
-  out.style.display = 'block';
-
-  var ains_ok = (comorbid !== 'gi' && comorbid !== 'irc' && comorbid !== 'grossesse' && comorbid !== 'depressrespi');
-  var opioid_ok = (comorbid !== 'depressrespi');
-
-  var ligne1 = '', ligne2 = '', ligne3 = '', warnings = '', suivi = '';
-  var aceta = 'Acétaminophène <strong>1g q6h PO/IV</strong> (régulier, pas seulement PRN)';
-
-  if (nrs === 'leger') {
-    ligne1 = aceta;
-    if (ains_ok) ligne1 += ' + <strong>Ibuprofène 400 mg q8h</strong> ou Naproxène 250 mg BID';
-    ligne2 = 'Mesures non-pharmacologiques (cryothérapie, positionnement, TENS)';
-    if (type === 'neuropa') ligne2 += ' + <strong>Prégabaline 75 mg BID</strong> ou Gabapentine 300 mg TID';
-    ligne3 = 'Réévaluation à 30–60 min &middot; Si insuffisant &rarr; Tramadol 50 mg q6h';
-
-  } else if (nrs === 'modere') {
-    ligne1 = aceta;
-    if (ains_ok) ligne1 += ' + <strong>Kétorolac 15–30 mg IV</strong> (si dispo) ou Ibuprofène 600 mg PO q6h';
-    if (type === 'neuropa') {
-      ligne2 = '<strong>Prégabaline 75–150 mg BID</strong> ou Gabapentine 300–600 mg TID + Duloxétine 60 mg/j (si chronique)';
-    } else {
-      ligne2 = '<strong>Tramadol 50–100 mg q6h</strong> PO';
-      if (comorbid === 'epilepsie') ligne2 = '⚠️ Tramadol CI (épilepsie) &rarr; <strong>Codéine 30–60 mg q4–6h</strong>';
-    }
-    if (opioid_ok && contexte !== 'urgence') ligne3 = 'Si NRS &ge; 6 ou insuffisant &rarr; <strong>Morphine 2,5–5 mg SC/IV q4h PRN</strong>';
-    if (contexte === 'urgence' && opioid_ok) ligne3 = '<strong>Morphine IV titrée 2–4 mg q15 min</strong> jusqu\'à NRS &le; 4 &middot; Réévaluation obligatoire à 30 min';
-
-  } else if (nrs === 'severe') {
-    ligne1 = aceta + (ains_ok ? ' + <strong>Kétorolac 30 mg IV</strong>' : '');
-    if (opioid_ok) {
-      if (comorbid === 'irc') {
-        ligne2 = '<strong>Hydromorphone 0,2–0,4 mg IV q15 min</strong> (préféré IRC — moins M6G)';
-      } else {
-        ligne2 = '<strong>Morphine IV titrée 2–4 mg q15 min</strong> jusqu\'à NRS &le; 4 (max 3 doses &rarr; réévaluer)';
-      }
-      ligne3 = 'Si insuffisant après 3 doses: <strong>Kétamine 0,1–0,3 mg/kg IV</strong> + avis anesthésie/douleur &middot; Envisager PCA';
-    } else {
-      ligne2 = '⚠️ Opioïdes avec extrême prudence (insuff. respiratoire) &rarr; <strong>avis spécialisé urgent</strong>';
-      ligne3 = 'Kétorolac IV si pas CI &middot; Bloc nerveux si applicable &middot; Kétamine faible dose avec surveillance';
-    }
-    if (type === 'neuropa') ligne3 += ' + <strong>Kétamine IV</strong> (anti-NMDA — excellent douleur neuropathique réfractaire)';
-  }
-
-  if (comorbid === 'irc') warnings += '<div style="background:#FDEBEC;border-radius:6px;padding:8px;margin-top:8px;font-size:12px;">⚠️ <strong>IRC :</strong> Éviter AINS &middot; Préférer hydromorphone ou fentanyl &middot; Doses réduites &middot; Intervalles espacés</div>';
-  if (comorbid === 'gi')  warnings += '<div style="background:#FDEBEC;border-radius:6px;padding:8px;margin-top:8px;font-size:12px;">⚠️ <strong>Risque GI :</strong> AINS évités &middot; COX-2 (célécoxib 200 mg) si nécessaire + IPP &middot; Éviter kétorolac</div>';
-  if (comorbid === 'cv')  warnings += '<div style="background:#FBF3DB;border-radius:6px;padding:8px;margin-top:8px;font-size:12px;">⚠️ <strong>Risque CV :</strong> Éviter COX-2 &middot; Naproxène = AINS le plus sûr CV &middot; Surveillance TA</div>';
-  if (comorbid === 'age') warnings += '<div style="background:#FBF3DB;border-radius:6px;padding:8px;margin-top:8px;font-size:12px;">⚠️ <strong>&gt; 65 ans :</strong> Doses opioïdes réduites 25–50% &middot; Éviter mépéridine &middot; Surveiller chutes/sédation &middot; Laxatif systématique si opioïde</div>';
-  if (comorbid === 'grossesse') warnings += '<div style="background:#FBF3DB;border-radius:6px;padding:8px;margin-top:8px;font-size:12px;">⚠️ <strong>Grossesse :</strong> Acéta 1re ligne &middot; AINS: éviter T3 (fermeture canal artériel) &middot; Opioïdes: court terme seulement</div>';
-
-  suivi = 'Réévaluer NRS à <strong>30–60 min</strong> après administration &middot; Objectif: NRS &le; 3 au repos &middot; Laxatif systématique si opioïde &middot; Déprescription dès NRS &le; 3 stable';
-  if (nrs === 'severe') suivi += ' &middot; <strong>Naloxone 0,4 mg IV/SL</strong> accessible si opioïde IV';
-
-  var nrsLabel = nrs === 'leger' ? 'NRS 1–3 (Légère)' : nrs === 'modere' ? 'NRS 4–6 (Modérée)' : 'NRS 7–10 (Sévère)';
-  var typeLabel = type === 'aigue' ? 'Aiguë nociceptive' : type === 'inflamm' ? 'Inflammatoire' : type === 'neuropa' ? 'Neuropathique' : type === 'visceral' ? 'Viscérale' : 'Oncologique';
-
-  var html = '<div style="font-size:13px;line-height:1.7;">';
-  html += '<div style="font-weight:700;color:#956400;margin-bottom:8px;">📋 ' + nrsLabel + ' &middot; ' + typeLabel + '</div>';
-  if (ligne1) html += '<div style="margin-bottom:6px;">🟢 <strong>1re ligne :</strong> ' + ligne1 + '</div>';
-  if (ligne2) html += '<div style="margin-bottom:6px;">🔵 <strong>2e ligne :</strong> ' + ligne2 + '</div>';
-  if (ligne3) html += '<div style="margin-bottom:6px;">🔴 <strong>3e ligne / Escalade :</strong> ' + ligne3 + '</div>';
-  html += warnings;
-  html += '<div style="background:#EDF3EC;border-radius:6px;padding:8px;margin-top:8px;font-size:12px;">✅ <strong>Suivi :</strong> ' + suivi + '</div>';
-  html += '</div>';
-  out.innerHTML = html;
-}
-
-  // Sync top mirror scrollbars with table scrollers
-  (function(){
-    document.addEventListener('DOMContentLoaded', function(){
-      document.querySelectorAll('.ab-scroll-mirror').forEach(function(mirror){
-        var id = mirror.dataset.for;
-        var main = document.getElementById(id);
-        if (!main) return;
-        // Set mirror inner width to match table
-        var tbl = main.querySelector('table');
-        if (tbl) mirror.querySelector('.ab-scroll-mirror-inner').style.width = tbl.scrollWidth + 'px';
-        mirror.addEventListener('scroll', function(){ main.scrollLeft = mirror.scrollLeft; });
-        main.addEventListener('scroll', function(){ mirror.scrollLeft = main.scrollLeft; });
-      });
-    });
-  })();
-</script>
 
 <script>
 /* Barres d'ancres : surligne l'onglet du bloc visible (toutes les sections) */
