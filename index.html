@@ -6964,7 +6964,6 @@ Dépistage DM2 annuel (HbA1c ou glycémie à jeun)</div>
         <button class="m-nav" onclick="goToBlock('mcas-fdr')">Facteurs de risque</button>
         <button class="m-nav" onclick="goToBlock('mcas-o2')">Physiopathologie</button>
         <button class="m-nav" onclick="goToBlock('mcas-anat')">Anatomie</button>
-        <button class="m-nav" onclick="goToBlock('mcas-electro')">Dominance</button>
         <button class="m-nav" onclick="goToBlock('mcas-diag')">Épreuves diagnostiques</button>
         <button class="m-nav" onclick="goToBlock('mcas-scores')">Scores TIMI/GRACE</button>
         <button class="m-nav" onclick="goToBlock('mcas-rx')">Traitement</button>
@@ -7024,11 +7023,7 @@ Dépistage DM2 annuel (HbA1c ou glycémie à jeun)</div>
         </div>
 
         <!-- TABLEAU RÉCAPITULATIF -->
-                <div class="u-486708">
-          <button onclick="showPanel('ap1000','ap10000',2)" data-panel="ap10000" style="background:#1F6C9F;color:#FFFFFF;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Tableau des territoires coronariens &amp; occlusions</button>
-          <button onclick="showPanel('ap1000','ap10001',2)" data-panel="ap10001" style="background:#E0E0E0;color:#2F3437;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600;transition:.15s;">Structures électriques &amp; dominance coronarienne</button>
-        </div>
-        <div id="ap10000" style="display:block;">
+                        <div id="ap10000" style=""><div class="u-adf69c">TABLEAU DES TERRITOIRES CORONARIENS &amp; OCCLUSIONS</div>
 
               <table>
                 <thead><tr><th>Artère</th><th>Territoire irrigué</th><th>ECG si occlusion</th><th>Complication typique</th></tr></thead>
@@ -7041,7 +7036,7 @@ Dépistage DM2 annuel (HbA1c ou glycémie à jeun)</div>
               </table>
             
         </div>
-        <div id="ap10001" style="display:none;">
+        <div id="ap10001" style=""><div class="u-adf69c">STRUCTURES ÉLECTRIQUES &amp; DOMINANCE CORONARIENNE</div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
@@ -7140,32 +7135,7 @@ Dépistage DM2 annuel (HbA1c ou glycémie à jeun)</div>
         </script>
       </div>
 
-      <div class="block def" id="mcas-electro" style="margin-top:14px;">
-        <div class="block-title"><span class="tag">Anatomie électrique &amp; Dominance coronarienne</span></div>
-        <div class="key-fact yellow u-101bb9"><p class="kf-p"><strong>Bloc conservé de l’ancienne version — hors cours, à valider</strong> (lectures APP 2 : UpToDate, Lilly ch. 6–7).</p></div>
-        <p class="u-28582e">Structures électriques et artères coronaires</p>
-        <table class="u-5c2773">
-          <thead><tr><th>Structure</th><th>Artère principale</th><th>Conséquence d'occlusion</th></tr></thead>
-          <tbody>
-            <tr><td><strong>N&#339;ud SA</strong></td><td>ACD (ou Cx si dominance gauche)</td><td>Bradycardie sinusale &middot; Arrêt sinusal</td></tr>
-            <tr><td><strong>N&#339;ud AV</strong></td><td>ACD (ou Cx &mdash; branche postérieure)</td><td>Bloc AV 1er, 2e, 3e degré</td></tr>
-            <tr><td><strong>Faisceau de His</strong></td><td>IVA (branches septales)</td><td>Bloc de branche &middot; Bloc AV complet</td></tr>
-            <tr><td><strong>Branche droite</strong></td><td>IVA proximal / ACD distal</td><td>Bloc de branche droit (BBD)</td></tr>
-            <tr><td><strong>Faisceau antérieur gauche</strong></td><td>IVA</td><td>Hémibloc antérieur gauche</td></tr>
-            <tr><td><strong>Faisceau postérieur gauche</strong></td><td>IVA + ACD</td><td>Hémibloc postérieur gauche (rare)</td></tr>
-          </tbody>
-        </table>
-        <p class="u-28582e">Dominance coronarienne &mdash; Origine de l'artère IVP</p>
-        <table>
-          <thead><tr><th>Type</th><th>Prévalence</th><th>Origine AIVP</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Dominance droite</strong></td><td>~85&nbsp;%</td><td>Provient de l'ACD</td></tr>
-            <tr><td><strong>Dominance gauche</strong></td><td>8&ndash;20&nbsp;%</td><td>Provient de la Cx (ACG)</td></tr>
-            <tr><td><strong>Codominance</strong></td><td>~5&nbsp;%</td><td>ACD + ACG (contribution partagée)</td></tr>
-          </tbody>
-        </table>
-        <div class="key-fact blue u-1f9ed8">La dominance coronarienne détermine quelle artère vascularise le n&#339;ud AV &mdash; importance pronostique lors d'un SCA inférieur.</div>
-      </div>
+      
 
       <div class="block clin" id="mcas-diag" style="margin-top:14px;">
         <div class="block-title"><span class="tag">Épreuves Diagnostiques MCAS<span class="tag-sub"><span class="tag-dash"> &mdash; </span>Algorithme selon probabilité pré-test</span></span></div>
