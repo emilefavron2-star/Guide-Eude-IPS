@@ -74905,8 +74905,257 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
 
       
       <div class="m-navbar">
+        <button class="m-nav" onclick="goToBlock('pg-outil')">Outil de prescription</button>
         <button class="m-nav" onclick="goToBlock('pg-rep')">Répertoire</button>
         <button class="m-nav" onclick="goToBlock('pg-idx')">Classes dans le guide</button>
+      </div>
+
+      <div class="block rx u-19b365">
+        <div class="block-title" id="pg-outil"><span class="tag">Outil de prescription<span class="tag-sub"><span class="tag-dash"> — </span>mécanisme, doses, ajustements, enseignement, surveillance</span></span></div>
+        <div class="content-text u-d15bc1">Cochez le profil du patient, puis inscrivez une ou plusieurs molécules (nom générique ou commercial; séparez-les par des virgules). Pour chaque molécule, l’outil affiche le contenu de sa fiche du <a href="repertoire_medicaments.html" target="_blank" rel="noopener">répertoire des médicaments</a> et met en évidence ce qui concerne le profil coché. Si plusieurs molécules sont choisies, il signale les interactions mentionnées entre elles. <em>Outil d’aide à la décision — ne remplace pas la monographie ni le jugement clinique.</em></div>
+<style>
+.rxt { font-family: var(--font); color: var(--ink2); font-size: 14px; }
+.rxt .rxt-step { background:#FFFFFF; border:1px solid var(--cream3); padding:16px 18px; margin-bottom:14px; border-radius:var(--radius); }
+.rxt h4.rxt-h { font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink3); margin:0 0 10px; font-weight:600; }
+.rxt .rxt-prof { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:6px 14px; }
+.rxt .rxt-prof label { display:flex; gap:8px; align-items:flex-start; font-size:13px; cursor:pointer; }
+.rxt .rxt-prof input { margin-top:3px; }
+.rxt .rxt-search { position:relative; max-width:620px; }
+.rxt .rxt-search input { width:100%; padding:9px 12px; border:1px solid var(--cream3); border-radius:var(--radius); font-size:14px; font-family:var(--font); box-sizing:border-box; background:#FFFFFF; color:var(--ink2); }
+.rxt .rxt-search input:focus { border-color:#2F3437; outline:none; }
+.rxt .rxt-sug { position:absolute; left:0; right:0; top:100%; z-index:20; background:#FFFFFF; border:1px solid var(--cream3); border-radius:var(--radius); max-height:280px; overflow-y:auto; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+.rxt .rxt-sug div { padding:7px 12px; cursor:pointer; font-size:13px; }
+.rxt .rxt-sug div:hover, .rxt .rxt-sug div.on { background:var(--cream2); }
+.rxt .rxt-sug small { color:var(--ink3); }
+.rxt .rxt-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.rxt .rxt-chip { background:#2F3437; color:#FFFFFF; border-radius:999px; padding:5px 10px 5px 14px; font-size:13px; display:inline-flex; gap:8px; align-items:center; }
+.rxt .rxt-chip button { background:none; border:none; color:#FFFFFF; cursor:pointer; font-size:14px; padding:0; }
+.rxt .rxt-msg { font-size:12.5px; color:var(--ink3); margin-top:8px; min-height:1em; }
+.rxt .rxt-card { border:1px solid var(--cream3); border-radius:var(--radius); margin-bottom:16px; background:#FFFFFF; overflow:hidden; }
+.rxt .rxt-card-h { background:#2F3437; color:#FFFFFF; padding:10px 16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.rxt .rxt-card-h b { font-size:15px; }
+.rxt .rxt-card-h span { font-size:12.5px; opacity:.8; }
+.rxt .rxt-sec { padding:12px 16px; border-top:1px solid var(--cream3); }
+.rxt .rxt-sec > .rxt-t { font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; color:#1F6C9F; }
+.rxt .rxt-sec.adj > .rxt-t { color:#9F2F2D; }
+.rxt .rxt-sec.ens > .rxt-t { color:#346538; }
+.rxt .rxt-sec.inter > .rxt-t { color:#956400; }
+.rxt ul.rxt-l { margin:0; padding-left:18px; line-height:1.55; font-size:13.5px; }
+.rxt ul.rxt-l li { margin:3px 0; }
+.rxt .rxt-tag { font-family:var(--mono); font-size:10.5px; color:var(--ink3); margin-left:6px; white-space:nowrap; }
+.rxt .rxt-dom { font-weight:700; font-size:13px; margin:8px 0 2px; }
+.rxt .rxt-none { color:var(--ink3); font-style:italic; font-size:13px; }
+.rxt details { margin-top:4px; }
+.rxt details summary { cursor:pointer; font-size:13px; color:#1F6C9F; font-weight:600; }
+.rxt .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.rxt .info-box { background:var(--cream); border-radius:var(--radius); padding:10px 12px; font-size:13px; line-height:1.5; }
+.rxt .info-box h4 { font-size:12px; margin:0 0 4px; text-transform:uppercase; letter-spacing:.04em; }
+.rxt .info-box ul { margin:0; padding-left:16px; }
+.rxt .info-box.red { background:#FDEBEC; } .rxt .info-box.blue { background:#E1F3FE; } .rxt .info-box.green { background:#EDF3EC; } .rxt .info-box.yellow, .rxt .info-box.orange { background:#FBF3DB; }
+.rxt table.conc-table, .rxt table.pk-table { width:100%; border-collapse:collapse; font-size:13px; }
+.rxt table.conc-table th, .rxt table.conc-table td, .rxt table.pk-table td { border-bottom:1px solid var(--cream3); padding:6px 8px; text-align:left; vertical-align:top; }
+.rxt table.conc-table th { background:var(--cream2); }
+.rxt .rxt-sec .key-fact, .rxt .rxt-sec .warn-box { background:#FBF3DB; border-radius:var(--radius); padding:8px 10px; margin-top:8px; font-size:13px; }
+.rxt .rxt-wrap { overflow-x:auto; }
+</style>
+        <div class="rxt" id="rxt">
+          <div class="rxt-step">
+            <h4 class="rxt-h">1 · Profil du patient</h4>
+            <div class="rxt-prof">
+              <label><input type="checkbox" value="rein"> Insuffisance rénale (ClCr ou DFG ↓, dialyse)</label>
+              <label><input type="checkbox" value="foie"> Insuffisance hépatique ou cirrhose</label>
+              <label><input type="checkbox" value="gross"> Grossesse ou projet de grossesse</label>
+              <label><input type="checkbox" value="allait"> Allaitement</label>
+              <label><input type="checkbox" value="age"> Personne âgée (≥ 65 ans), risque de chute</label>
+              <label><input type="checkbox" value="qt"> QT long ou autre Rx qui allonge le QT</label>
+              <label><input type="checkbox" value="sang"> Risque de saignement ou anticoagulant</label>
+              <label><input type="checkbox" value="pedia"> Enfant ou adolescent</label>
+            </div>
+          </div>
+          <div class="rxt-step">
+            <h4 class="rxt-h">2 · Ce que je veux prescrire</h4>
+            <div class="rxt-search">
+              <input type="text" id="rxt-in" placeholder="Ex. : apixaban, métoprolol, atorvastatine" autocomplete="off" aria-label="Molécules à prescrire">
+              <div class="rxt-sug" id="rxt-sug" hidden></div>
+            </div>
+            <div class="rxt-chips" id="rxt-chips"></div>
+            <div class="rxt-msg" id="rxt-msg">Chargement du répertoire…</div>
+          </div>
+          <div id="rxt-out"></div>
+        </div>
+        <div class="u-708a45" style="margin-top:6px;"><em>Contenu tiré des fiches du répertoire des médicaments du guide (sources propres à chaque fiche). La mise en évidence selon le profil repère les lignes de la fiche qui en parlent : si rien n’apparaît, la fiche ne le précise pas — vérifier la monographie.</em></div>
+<script>
+(function(){
+  var DB = [], CHOSEN = [];
+  var root = document.getElementById('rxt');
+  if (!root) return;
+  var inp = document.getElementById('rxt-in'), sug = document.getElementById('rxt-sug'),
+      chips = document.getElementById('rxt-chips'), msg = document.getElementById('rxt-msg'),
+      out = document.getElementById('rxt-out');
+  function norm(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[®™]/g,''); }
+  function esc(t){ return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var DOM = {
+    rein:  {n:'Fonction rénale', re:/r[ée]n(al|ale|aux|ales)\b|clcr|\bdfg|\birc\b|insuffisance r[ée]nale|dialys|n[ée]phrotox|cr[ée]atinine|kali[ée]mie|hyperkali/i},
+    foie:  {n:'Fonction hépatique', re:/h[ée]pat|cirrh|child|transaminase|\balt\b|\bast\b|\bfoie\b|ict[èe]re/i},
+    gross: {n:'Grossesse', re:/grossesse|enceinte|t[ée]ratog|trimestre|f[œo]e?t(us|al|ale)|contracept|embryo/i},
+    allait:{n:'Allaitement', re:/allait|lait maternel/i},
+    age:   {n:'Personne âgée', re:/personnes? [âa]g[ée]e|sujets? [âa]g[ée]|g[ée]riatr|beers|\b(65|70|75|80) ans|chutes?\b|d[ée]lirium|anticholinerg/i},
+    qt:    {n:'QT', re:/\bqtc?\b|torsade/i},
+    sang:  {n:'Saignement', re:/saignement|h[ée]morrag|anticoagul|antiplaquet|warfarine|\binr\b|thrombop[ée]nie/i},
+    pedia: {n:'Pédiatrie', re:/enfant|p[ée]diatr|adolescent|\bans?\b.{0,6}(< ?18|moins de 18)|< ?(12|16|18) ans/i}
+  };
+  var TEACH = /enseign|aviser|conseill|expliquer|informer|prendre (avec|[àa] jeun|au coucher|le matin|le soir|en mangeant)|ne pas (arr[êe]ter|[ée]craser|croquer|m[âa]cher|doubler|couper)|signes? d.(alerte|alarme)|consulter|se lever lentement|pamplemousse|alcool|photosensib|[ée]viter (le soleil|l.alcool|l.exposition)|observance|adh[ée]sion|technique d.inhalation|rincer la bouche|carte|bracelet/i;
+  var CLASSES = [
+    ['AINS', /\bains\b|anti-?inflammatoire non st[ée]ro/i], ['IECA', /\bieca\b|inhibiteur de l.enzyme de conversion/i],
+    ['ARA', /\bara\b|antagoniste des r[ée]cepteurs de l.angiotensine|sartan/i], ['bêta-bloquant', /b[êe]ta-?bloquant|β-?bloquant/i],
+    ['ISRS', /\bisrs\b/i], ['IRSN', /\birsn\b/i], ['statine', /statine/i], ['opioïde', /opio[ïi]de|opiac/i],
+    ['benzodiazépine', /benzodiaz[ée]pine/i], ['AOD', /\baod\b|anticoagulant oral direct/i], ['diurétique', /diur[ée]tique/i],
+    ['IPP', /\bipp\b|inhibiteur de la pompe/i], ['macrolide', /macrolide/i], ['fluoroquinolone', /fluoroquinolone/i],
+    ['antiplaquettaire', /antiplaquettaire/i], ['corticostéroïde', /corticost[ée]ro[ïi]de|cortico[ïi]de/i],
+    ['IMAO', /\bimao\b/i], ['triptan', /triptan/i], ['antipsychotique', /antipsychotique|neuroleptique/i],
+    ['sulfonylurée', /sulfonylur[ée]e/i], ['insuline', /insuline/i], ['BCC', /bloqueur des canaux calciques|\bbcc\b|inhibiteur calcique/i],
+    ['antiacide', /antiacide/i], ['lithium', /lithium/i]
+  ];
+  function parse(doc){
+    var cards = doc.querySelectorAll('.drug-card');
+    cards.forEach(function(c){
+      var id = c.id.replace(/^card-/,'');
+      var nameEl = c.querySelector('.drug-name'), clsEl = c.querySelector('.drug-pharmacol');
+      var tabs = {};
+      c.querySelectorAll('.tab-btn').forEach(function(b){
+        var m = (b.getAttribute('onclick')||'').match(/showTab\('[^']*','([^']+)'/);
+        if (m) tabs[m[1]] = b.textContent.trim();
+      });
+      var d = {id:id, name:nameEl?nameEl.textContent.trim():id, cls:clsEl?clsEl.textContent.trim():'',
+               search:norm((c.getAttribute('data-search')||'')+' '+(nameEl?nameEl.textContent:'')), card:c, tabs:tabs};
+      d.classes = CLASSES.filter(function(k){ return k[1].test(d.cls+' '+(c.getAttribute('data-search')||'')); }).map(function(k){return k[0];});
+      DB.push(d);
+    });
+  }
+  function panel(d, key){ return d.card.querySelector('#'+CSS.escape(d.id+'-'+key)); }
+  function panelByLabel(d, re){
+    for (var k in d.tabs) if (re.test(d.tabs[k])) { var p = panel(d,k); if (p) return p; }
+    return null;
+  }
+  function boxes(d, re){
+    var res = [];
+    d.card.querySelectorAll('.info-box').forEach(function(b){ var h = b.querySelector('h4'); if (h && re.test(h.textContent)) res.push(b); });
+    return res;
+  }
+  function tabOf(d, el){ var p = el.closest('.tab-panel'); if (!p) return ''; var k = p.id.slice(d.id.length+1); return d.tabs[k]||''; }
+  function lines(d, skipTabs){
+    var seen = {}, res = [];
+    d.card.querySelectorAll('.drug-panels li, .drug-panels tr, .drug-panels .key-fact, .drug-panels .warn-box, .drug-panels .info-box > p').forEach(function(el){
+      if (el.tagName === 'TR' && el.querySelector('th')) return;
+      if (el.closest('li') && el.tagName !== 'LI') return;
+      var p = el.closest('.tab-panel'); var k = p ? p.id.slice(d.id.length+1) : '';
+      if (skipTabs && skipTabs.indexOf(k) >= 0) return;
+      var t = el.textContent.replace(/\s+/g,' ').trim();
+      if (el.tagName === 'TR') t = Array.prototype.map.call(el.children, function(x){return x.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).join(' : ');
+      if (!t || seen[t]) return; seen[t] = 1;
+      var h = el.closest('.info-box') ? el.closest('.info-box').querySelector('h4') : null;
+      res.push({t:t, tab:d.tabs[k]||'', box:h?h.textContent.trim():''});
+    });
+    return res;
+  }
+  function liHTML(arr){ return '<ul class="rxt-l">'+arr.map(function(x){ return '<li>'+esc(x.t)+'<span class="rxt-tag">'+esc(x.tab+(x.box?' · '+x.box:''))+'</span></li>'; }).join('')+'</ul>'; }
+  function clone(el){ var c = el.cloneNode(true); c.removeAttribute('id'); c.classList.remove('tab-panel'); c.classList.remove('active'); return c.outerHTML; }
+  function sec(cls, title, body){ return '<div class="rxt-sec '+cls+'"><div class="rxt-t">'+title+'</div>'+body+'</div>'; }
+  function profile(){ return Array.prototype.map.call(root.querySelectorAll('.rxt-prof input:checked'), function(i){return i.value;}); }
+  function render(){
+    chips.innerHTML = CHOSEN.map(function(d,i){ return '<span class="rxt-chip">'+esc(d.name)+'<button type="button" data-i="'+i+'" aria-label="Retirer">×</button></span>'; }).join('');
+    if (!CHOSEN.length){ out.innerHTML = ''; return; }
+    var prof = profile(), html = '';
+    if (CHOSEN.length > 1){
+      var found = [];
+      CHOSEN.forEach(function(a){
+        var L = lines(a).filter(function(x){ return /interaction/i.test(x.box) || /interaction|autres infos|ei & interactions|ci & interactions/i.test(x.tab); });
+        CHOSEN.forEach(function(b){
+          if (a === b) return;
+          var keys = [norm(b.name.split(/[ (\/]/)[0])].filter(function(k){return k.length>=4;});
+          b.classes.forEach(function(c){ keys.push(norm(c)); });
+          L.forEach(function(x){
+            var nt = norm(x.t);
+            if (keys.some(function(k){ return new RegExp('(^|[^a-z])'+k.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&')).test(nt); }))
+              found.push({t:x.t, tab:'Fiche '+a.name+' → '+b.name, box:''});
+          });
+        });
+      });
+      html += '<div class="rxt-card">'+sec('inter','Interactions entre les molécules choisies', found.length ? liHTML(found) : '<div class="rxt-none">Aucune interaction entre ces molécules n’est mentionnée dans leurs fiches — vérifier un outil d’interactions (p. ex. Lexicomp, RxVigilance).</div>')+'</div>';
+    }
+    CHOSEN.forEach(function(d){
+      var h = '<div class="rxt-card"><div class="rxt-card-h"><b>'+esc(d.name)+'</b><span>'+esc(d.cls)+'</span></div>';
+      var mec = boxes(d, /m[ée]canisme/i), ind = boxes(d, /indication/i);
+      h += sec('', 'Mécanisme', mec.length ? mec.map(function(b){ return '<div class="info-box blue">'+b.innerHTML+'</div>'; }).join('') : '<div class="rxt-none">Non précisé dans la fiche.</div>');
+      h += sec('', 'Indications', ind.length ? '<div class="info-grid">'+ind.map(function(b){ return '<div class="info-box green">'+b.innerHTML+'</div>'; }).join('')+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
+      var dp = panel(d,'doses') || panelByLabel(d, /dose|posologie/i);
+      h += sec('', 'Doses et formes', dp ? '<div class="rxt-wrap">'+clone(dp)+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
+      var adj = '';
+      var all = lines(d);
+      if (prof.length){
+        prof.forEach(function(k){
+          var m = all.filter(function(x){ return DOM[k].re.test(x.t); });
+          adj += '<div class="rxt-dom">'+DOM[k].n+'</div>' + (m.length ? liHTML(m) : '<div class="rxt-none">Rien de précisé dans la fiche — vérifier la monographie.</div>');
+        });
+      } else adj += '<div class="rxt-none">Cochez un élément du profil pour voir les lignes de la fiche qui le concernent.</div>';
+      var pk = panel(d,'pk');
+      if (pk){ var pkl = lines(d).filter(function(x){ return x.tab === d.tabs.pk && /m[ée]tabolisme|excr[ée]tion|clairance|[ée]limination|demi-vie/i.test(x.t); }); if (pkl.length) adj += '<div class="rxt-dom">Élimination (pharmacocinétique)</div>'+liHTML(pkl); }
+      var ci = panel(d,'ci') || panelByLabel(d, /ci|contre/i);
+      if (ci) adj += '<details><summary>Contre-indications et précautions (fiche complète)</summary><div class="rxt-wrap">'+clone(ci)+'</div></details>';
+      h += sec('adj', 'Ajustements selon le patient', adj);
+      var ens = all.filter(function(x){ return x.tab !== d.tabs.ci && x.tab !== d.tabs.pk && TEACH.test(x.t); });
+      var notes = boxes(d, /notes ips|perles ips/i);
+      var eb = ens.length ? liHTML(ens) : '<div class="rxt-none">La fiche ne contient pas de point d’enseignement explicite.</div>';
+      if (notes.length) eb += '<details><summary>Notes IPS de la fiche</summary>'+notes.map(function(b){ return '<div class="info-box">'+b.innerHTML+'</div>'; }).join('')+'</details>';
+      var es = panel(d,'es') || panelByLabel(d, /effet|ei/i);
+      if (es) eb += '<details><summary>Effets indésirables à expliquer au patient</summary><div class="rxt-wrap">'+clone(es)+'</div></details>';
+      h += sec('ens', 'Quoi enseigner', eb);
+      var su = panel(d,'suivi') || panelByLabel(d, /suivi|surveillance/i);
+      h += sec('', 'Surveillance', su ? '<div class="rxt-wrap">'+clone(su)+'</div>' : '<div class="rxt-none">Non précisée dans la fiche.</div>');
+      h += '</div>';
+      html += h;
+    });
+    out.innerHTML = html;
+  }
+  function matches(q){
+    q = norm(q).trim(); if (q.length < 2) return [];
+    var a = DB.filter(function(d){ return norm(d.name).indexOf(q) === 0; });
+    var b = DB.filter(function(d){ return a.indexOf(d) < 0 && d.search.indexOf(q) >= 0; });
+    return a.concat(b).slice(0, 12);
+  }
+  var cur = -1, list = [];
+  function showSug(){
+    var parts = inp.value.split(','); var q = parts[parts.length-1];
+    list = matches(q); cur = -1;
+    if (!list.length){ sug.hidden = true; return; }
+    sug.innerHTML = list.map(function(d,i){ return '<div data-i="'+i+'">'+esc(d.name)+' <small>'+esc(d.cls)+'</small></div>'; }).join('');
+    sug.hidden = false;
+  }
+  function add(d){ if (d && CHOSEN.indexOf(d) < 0) CHOSEN.push(d); inp.value = ''; sug.hidden = true; render(); }
+  function addAll(){
+    var miss = [];
+    inp.value.split(',').forEach(function(q){ q = q.trim(); if (!q) return; var m = matches(q); if (m.length) add(m[0]); else miss.push(q); });
+    msg.textContent = miss.length ? 'Introuvable dans le répertoire : '+miss.join(', ') : DB.length+' molécules dans le répertoire.';
+    inp.value = ''; sug.hidden = true;
+  }
+  inp.addEventListener('input', showSug);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' && !sug.hidden){ cur = Math.min(cur+1, list.length-1); hl(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' && !sug.hidden){ cur = Math.max(cur-1, 0); hl(); e.preventDefault(); }
+    else if (e.key === 'Enter'){ e.preventDefault(); if (cur >= 0 && !sug.hidden){ var parts = inp.value.split(','); parts.pop(); var d = list[cur]; inp.value = parts.join(','); if (inp.value.trim()) addAll(); add(d); } else addAll(); }
+    else if (e.key === 'Escape') sug.hidden = true;
+  });
+  function hl(){ Array.prototype.forEach.call(sug.children, function(x,i){ x.classList.toggle('on', i === cur); }); }
+  sug.addEventListener('mousedown', function(e){ var t = e.target.closest('[data-i]'); if (!t) return; e.preventDefault(); var parts = inp.value.split(','); parts.pop(); var d = list[+t.dataset.i]; inp.value = parts.join(','); if (inp.value.trim()) addAll(); add(d); });
+  inp.addEventListener('blur', function(){ setTimeout(function(){ sug.hidden = true; }, 150); });
+  chips.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if (!b) return; CHOSEN.splice(+b.dataset.i, 1); render(); });
+  root.querySelectorAll('.rxt-prof input').forEach(function(i){ i.addEventListener('change', render); });
+  fetch('repertoire_medicaments.html').then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
+    parse(new DOMParser().parseFromString(t, 'text/html'));
+    msg.textContent = DB.length+' molécules dans le répertoire.';
+  }).catch(function(){ msg.textContent = 'Impossible de charger le répertoire (ouvrir le guide depuis le site en ligne).'; });
+})();
+</script>
       </div>
 
       <div class="block def" id="pg-rep" style="margin-top:14px;">
