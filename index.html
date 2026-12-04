@@ -75073,7 +75073,7 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
         var L = lines(a).filter(function(x){ return /interaction/i.test(x.box) || /interaction|autres infos|ei & interactions|ci & interactions/i.test(x.tab); });
         CHOSEN.forEach(function(b){
           if (a === b) return;
-          var keys = [norm(b.name.split(/[ (\/]/)[0])].filter(function(k){return k.length>=4;});
+          var w = norm(b.name.split(/[(\/]/)[0]).trim().split(/\s+/); var k0 = /^(acide|vitamine|acetate|sulfate|chlorure|concentre|toxine|ains|interactions|psn|insulines|antiacides|laxatifs|antihistaminiques|antitussifs|decongestionnants|corticosteroides|antifongiques)$/.test(w[0]) ? w.slice(0,2).join(' ') : w[0]; var keys = (k0.length >= 4 && k0.indexOf(' ') < 0 || w.length > 1 && k0.indexOf(' ') > 0) && !/^(ains|insulines|interactions|psn)$/.test(k0) ? [k0] : [];
           b.classes.forEach(function(c){ keys.push(norm(c)); });
           L.forEach(function(x){
             var nt = norm(x.t);
@@ -75120,7 +75120,7 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
   }
   function matches(q){
     q = norm(q).trim(); if (q.length < 2) return [];
-    var a = DB.filter(function(d){ return norm(d.name).indexOf(q) === 0; });
+    var a = DB.filter(function(d){ return norm(d.name).indexOf(q) === 0; }).sort(function(x,y){ return x.name.length - y.name.length; });
     var b = DB.filter(function(d){ return a.indexOf(d) < 0 && d.search.indexOf(q) >= 0; });
     return a.concat(b).slice(0, 12);
   }
@@ -75135,8 +75135,8 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
   function add(d){ if (d && CHOSEN.indexOf(d) < 0) CHOSEN.push(d); inp.value = ''; sug.hidden = true; render(); }
   function addAll(){
     var miss = [];
-    inp.value.split(',').forEach(function(q){ q = q.trim(); if (!q) return; var m = matches(q); if (m.length) add(m[0]); else miss.push(q); });
-    msg.textContent = miss.length ? 'Introuvable dans le répertoire : '+miss.join(', ') : DB.length+' molécules dans le répertoire.';
+    var amb = []; inp.value.split(',').forEach(function(q){ q = q.trim(); if (!q) return; var m = matches(q); if (m.length){ add(m[0]); var nq = norm(q); var others = m.slice(1).filter(function(d){ return norm(d.name).indexOf(nq) === 0; }); if (others.length) amb.push(q+' (aussi : '+others.map(function(d){return d.name;}).join(' · ')+')'); } else miss.push(q); });
+    msg.textContent = (miss.length ? 'Introuvable dans le répertoire : '+miss.join(', ')+'. ' : '') + (amb.length ? 'Plusieurs fiches possibles, la plus proche a été choisie — retirez-la et tapez le nom complet si ce n’est pas la bonne : '+amb.join(' ; ') : '') || DB.length+' molécules dans le répertoire.';
     inp.value = ''; sug.hidden = true;
   }
   inp.addEventListener('input', showSug);
