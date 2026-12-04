@@ -74999,7 +74999,7 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
     foie:  {n:'Fonction hépatique', re:/h[ée]pat|cirrh|child|transaminase|\balt\b|\bast\b|\bfoie\b|ict[èe]re/i},
     gross: {n:'Grossesse', re:/grossesse|enceinte|t[ée]ratog|trimestre|f[œo]e?t(us|al|ale)|contracept|embryo/i},
     allait:{n:'Allaitement', re:/allait|lait maternel/i},
-    age:   {n:'Personne âgée', re:/personnes? [âa]g[ée]e|sujets? [âa]g[ée]|g[ée]riatr|beers|\b(65|70|75|80) ans|chutes?\b|d[ée]lirium|anticholinerg/i},
+    age:   {n:'Personne âgée', re:/[âa]ge ?[≥>]|[≥>] ?(65|70|75|80) ans|personnes? [âa]g[ée]e|sujets? [âa]g[ée]|g[ée]riatr|beers|\b(65|70|75|80) ans|chutes?\b|d[ée]lirium|anticholinerg/i},
     qt:    {n:'QT', re:/\bqtc?\b|torsade/i},
     sang:  {n:'Saignement', re:/saignement|h[ée]morrag|anticoagul|antiplaquet|warfarine|\binr\b|thrombop[ée]nie/i},
     pedia: {n:'Pédiatrie', re:/enfant|p[ée]diatr|adolescent|\bans?\b.{0,6}(< ?18|moins de 18)|< ?(12|16|18) ans/i}
@@ -75060,6 +75060,7 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
   }
   function liHTML(arr){ return '<ul class="rxt-l">'+arr.map(function(x){ return '<li>'+esc(x.t)+'<span class="rxt-tag">'+esc(x.tab+(x.box?' · '+x.box:''))+'</span></li>'; }).join('')+'</ul>'; }
   function clone(el){ var c = el.cloneNode(true); c.removeAttribute('id'); c.classList.remove('tab-panel'); c.classList.remove('active'); return c.outerHTML; }
+  function inner(b){ var c = b.cloneNode(true); var h = c.querySelector('h4'); if (h && /m[ée]canisme|indication/i.test(h.textContent) && !/\(/.test(h.textContent)) h.remove(); return c.innerHTML; }
   function sec(cls, title, body){ return '<div class="rxt-sec '+cls+'"><div class="rxt-t">'+title+'</div>'+body+'</div>'; }
   function profile(){ return Array.prototype.map.call(root.querySelectorAll('.rxt-prof input:checked'), function(i){return i.value;}); }
   function render(){
@@ -75086,8 +75087,8 @@ Fer &rarr; constipation · interactions chélation nombreuses</div>
     CHOSEN.forEach(function(d){
       var h = '<div class="rxt-card"><div class="rxt-card-h"><b>'+esc(d.name)+'</b><span>'+esc(d.cls)+'</span></div>';
       var mec = boxes(d, /m[ée]canisme/i), ind = boxes(d, /indication/i);
-      h += sec('', 'Mécanisme', mec.length ? mec.map(function(b){ return '<div class="info-box blue">'+b.innerHTML+'</div>'; }).join('') : '<div class="rxt-none">Non précisé dans la fiche.</div>');
-      h += sec('', 'Indications', ind.length ? '<div class="info-grid">'+ind.map(function(b){ return '<div class="info-box green">'+b.innerHTML+'</div>'; }).join('')+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
+      h += sec('', 'Mécanisme', mec.length ? mec.map(function(b){ return '<div class="info-box blue">'+inner(b)+'</div>'; }).join('') : '<div class="rxt-none">Non précisé dans la fiche.</div>');
+      h += sec('', 'Indications', ind.length ? '<div class="info-grid">'+ind.map(function(b){ return '<div class="info-box green">'+inner(b)+'</div>'; }).join('')+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
       var dp = panel(d,'doses') || panelByLabel(d, /dose|posologie/i);
       h += sec('', 'Doses et formes', dp ? '<div class="rxt-wrap">'+clone(dp)+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
       var adj = '';
