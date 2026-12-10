@@ -3136,7 +3136,7 @@ m
   function mecShort(d){
     var b = boxes(d, /m[ée]canisme/i)[0]; if (!b) return 'non précisée dans la fiche';
     var c = b.cloneNode(true); var hh = c.querySelector('h4'); if (hh) hh.remove();
-    var t = c.textContent.replace(/\s+/g,' ').trim(); var m = t.match(/^.{20,}?[.;](\s|$)/);
+    var t = c.textContent.replace(/\s+/g,' ').trim(); var m = t.match(/^.{20,}?[a-zà-ÿ0-9)]{4}[.;](\s|$)/);
     t = (m ? m[0] : t).trim(); return t.length > 170 ? t.slice(0,167).replace(/\s+\S*$/,'')+'…' : t;
   }
   function interType(t){
