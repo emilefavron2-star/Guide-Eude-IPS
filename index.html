@@ -3292,7 +3292,7 @@ m
   inp.addEventListener('blur', function(){ setTimeout(function(){ sug.hidden = true; }, 150); });
   chips.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if (!b) return; CHOSEN.splice(+b.dataset.i, 1); render(); });
   root.querySelectorAll('.rxt-prof input').forEach(function(i){ i.addEventListener('change', render); });
-  fetch('repertoire_medicaments.html').then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
+  fetch('repertoire_medicaments.html',{cache:'no-cache'}).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
     parse(new DOMParser().parseFromString(t, 'text/html'));
     msg.textContent = DB.length+' molécules dans le répertoire.';
   }).catch(function(){ msg.textContent = 'Impossible de charger le répertoire (ouvrir le guide depuis le site en ligne).'; });
