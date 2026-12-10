@@ -3010,6 +3010,11 @@ m
 .rxt .rxt-sec.inter > .rxt-t { color:#956400; }
 .rxt ul.rxt-l { margin:0; padding-left:18px; line-height:1.55; font-size:13.5px; }
 .rxt ul.rxt-l li { margin:3px 0; }
+.rxt table.rxt-it { width:100%; border-collapse:collapse; font-size:13px; }
+.rxt table.rxt-it th { text-align:left; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink3); border-bottom:1px solid var(--cream3); padding:6px 8px; }
+.rxt table.rxt-it td { vertical-align:top; border-bottom:1px solid var(--cream3); padding:8px; }
+.rxt table.rxt-it td:first-child { width:22%; } .rxt table.rxt-it td:last-child { width:16%; color:var(--ink3); font-size:12px; }
+.rxt table.rxt-it p { margin:0 0 5px; } .rxt table.rxt-it p.rxt-it-m { color:var(--ink3); font-size:12.5px; }
 .rxt .rxt-tag { font-family:var(--mono); font-size:10.5px; color:var(--ink3); margin-left:6px; white-space:nowrap; }
 .rxt .rxt-dom { font-weight:700; font-size:13px; margin:8px 0 2px; }
 .rxt .rxt-none { color:var(--ink3); font-style:italic; font-size:13px; }
@@ -3128,6 +3133,34 @@ m
     });
     return res;
   }
+  function mecShort(d){
+    var b = boxes(d, /m[ée]canisme/i)[0]; if (!b) return 'non précisée dans la fiche';
+    var c = b.cloneNode(true); var hh = c.querySelector('h4'); if (hh) hh.remove();
+    var t = c.textContent.replace(/\s+/g,' ').trim(); var m = t.match(/^.{20,}?[.;](\s|$)/);
+    t = (m ? m[0] : t).trim(); return t.length > 170 ? t.slice(0,167).replace(/\s+\S*$/,'')+'…' : t;
+  }
+  function interType(t){
+    var pk = /CYP|P-?gp|glycoprot|OATP|UGT|absorption|ch[ée]lat|biodisponib|clairance|[ée]limin|excr[ée]t|concentration|taux s[ée]rique|inducteur|m[ée]tabolis/i.test(t);
+    var pd = /QT|torsade|saign|h[ée]morrag|s[ée]rotonin|s[ée]dat|SNC|d[ée]pression respiratoire|hypotens|hyperkali|hypokali|hypoglyc|bradycard|anticholin|n[ée]phrotox|ototox|my[ée]lo|h[ée]patotox|convuls|additi|synerg|antagonis|potentialis/i.test(t);
+    return pk && pd ? 'pharmacocinétique et pharmacodynamique' : pk ? 'pharmacocinétique (absorption, métabolisme ou élimination modifiés)' : pd ? 'pharmacodynamique (effets qui s’additionnent ou s’opposent)' : 'mécanisme non précisé dans la fiche';
+  }
+  function interTable(found){
+    var P = {}, order = [];
+    found.forEach(function(f){
+      var k = [f.a.id, f.b.id].sort().join('|');
+      if (!P[k]){ P[k] = {a:f.a, b:f.b, l:[]}; order.push(k); }
+      P[k].l.push(f);
+    });
+    return '<div class="rxt-wrap"><table class="rxt-it"><thead><tr><th>Molécules</th><th>Interaction et pharmacodynamique</th><th>Source</th></tr></thead><tbody>' +
+      order.map(function(k){
+        var r = P[k], all = r.l.map(function(f){return f.t;}).join(' ');
+        return '<tr><td><strong>'+esc(r.a.name)+'</strong><br>+ <strong>'+esc(r.b.name)+'</strong></td><td>' +
+          r.l.map(function(f){ return '<p>'+esc(f.t)+'</p>'; }).join('') +
+          '<p class="rxt-it-m"><strong>Type :</strong> '+interType(all)+'</p>' +
+          '<p class="rxt-it-m"><strong>Pharmacodynamie :</strong> '+esc(r.a.name.split(' (')[0])+' — '+esc(mecShort(r.a))+' · '+esc(r.b.name.split(' (')[0])+' — '+esc(mecShort(r.b))+'</p></td><td>' +
+          r.l.map(function(f){ return 'Fiche '+esc(f.a.name.split(' (')[0]); }).filter(function(v,i,s){return s.indexOf(v)===i;}).join('<br>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
   function liHTML(arr){ return '<ul class="rxt-l">'+arr.map(function(x){ return '<li>'+esc(x.t)+'<span class="rxt-tag">'+esc(x.tab+(x.box?' · '+x.box:''))+'</span></li>'; }).join('')+'</ul>'; }
   function clone(el){ var c = el.cloneNode(true); c.removeAttribute('id'); c.classList.remove('tab-panel'); c.classList.remove('active'); return c.outerHTML; }
   function inner(b){ var c = b.cloneNode(true); var h = c.querySelector('h4'); if (h && /m[ée]canisme|indication/i.test(h.textContent) && !/\(/.test(h.textContent)) h.remove(); return c.innerHTML; }
@@ -3148,11 +3181,11 @@ m
           L.forEach(function(x){
             var nt = norm(x.t);
             if (keys.some(function(k){ return new RegExp('(^|[^a-z])'+k.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&')).test(nt); }))
-              found.push({t:x.t, tab:'Fiche '+a.name+' → '+b.name, box:''});
+              found.push({t:x.t, a:a, b:b});
           });
         });
       });
-      html += '<div class="rxt-card">'+sec('inter','Interactions entre les molécules choisies', found.length ? liHTML(found) : '<div class="rxt-none">Aucune interaction entre ces molécules n’est mentionnée dans leurs fiches — vérifier un outil d’interactions (p. ex. Lexicomp, RxVigilance).</div>')+'</div>';
+      html += '<div class="rxt-card">'+sec('inter','Interactions entre les molécules choisies', found.length ? interTable(found) : '<div class="rxt-none">Aucune interaction entre ces molécules n’est mentionnée dans leurs fiches — vérifier un outil d’interactions (p. ex. Lexicomp, RxVigilance).</div>')+'</div>';
     }
     CHOSEN.forEach(function(d){
       var h = '<div class="rxt-card"><div class="rxt-card-h"><b>'+esc(d.name)+'</b><span>'+esc(d.cls)+'</span></div>';
