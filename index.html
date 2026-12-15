@@ -3017,6 +3017,10 @@ m
 .rxt table.rxt-it p { margin:0 0 5px; } .rxt table.rxt-it p.rxt-it-m { color:var(--ink3); font-size:12.5px; }
 .rxt .rxt-tag { font-family:var(--mono); font-size:10.5px; color:var(--ink3); margin-left:6px; white-space:nowrap; }
 .rxt .rxt-dom { font-weight:700; font-size:13px; margin:8px 0 2px; }
+.rxt .rxt-al { border-left:3px solid #9F2F2D; background:#FDEBEC; border-radius:var(--radius); padding:7px 10px; margin:5px 0; font-size:13.5px; line-height:1.5; }
+.rxt .rxt-al.j { border-color:#956400; background:#FBF3DB; } .rxt .rxt-al.i { border-color:#1F6C9F; background:#E1F3FE; } .rxt .rxt-al.v { border-color:var(--cream3); background:var(--cream); }
+.rxt .rxt-al .rxt-tag { white-space:normal; display:block; margin:3px 0 0; }
+.rxt .rxt-sub { font-size:12.5px; color:var(--ink3); margin:7px 0 2px; }
 .rxt .rxt-none { color:var(--ink3); font-style:italic; font-size:13px; }
 .rxt details { margin-top:4px; }
 .rxt details summary { cursor:pointer; font-size:13px; color:#1F6C9F; font-weight:600; }
@@ -3041,7 +3045,8 @@ m
               <label><input type="checkbox" value="foie"> Insuffisance hépatique ou cirrhose</label>
               <label><input type="checkbox" value="gross"> Grossesse ou projet de grossesse</label>
               <label><input type="checkbox" value="allait"> Allaitement</label>
-              <label><input type="checkbox" value="age"> Personne âgée (≥ 65 ans), risque de chute</label>
+              <label><input type="checkbox" value="age"> Personne âgée (≥ 65 ans)</label>
+              <label><input type="checkbox" value="chute"> Risque de chute ou antécédent de chute ou de fracture</label>
               <label><input type="checkbox" value="qt"> QT long ou autre Rx qui allonge le QT</label>
               <label><input type="checkbox" value="sang"> Risque de saignement ou anticoagulant</label>
               <label><input type="checkbox" value="pedia"> Enfant ou adolescent</label>
@@ -3058,7 +3063,7 @@ m
           </div>
           <div id="rxt-out"></div>
         </div>
-        <div class="u-708a45" style="margin-top:6px;"><em>Contenu tiré des fiches du répertoire des médicaments du guide (sources propres à chaque fiche). La mise en évidence selon le profil repère les lignes de la fiche qui en parlent : si rien n’apparaît, la fiche ne le précise pas — vérifier la monographie.</em></div>
+        <div class="u-708a45" style="margin-top:6px;"><em>Contenu tiré des fiches du répertoire des médicaments du guide (sources propres à chaque fiche). Les alertes selon le profil viennent de deux endroits : des règles par classe ou par molécule (source inscrite sous chacune) et les lignes de la fiche qui parlent du profil. « Non documenté » ne veut pas dire sécuritaire — vérifier la monographie.</em></div>
 <script>
 (function(){
   var DB = [], CHOSEN = [];
@@ -3075,6 +3080,7 @@ m
     gross: {n:'Grossesse', re:/grossesse|enceinte|t[ée]ratog|trimestre|f[œo]e?t(us|al|ale)|contracept|embryo/i},
     allait:{n:'Allaitement', re:/allait|lait maternel/i},
     age:   {n:'Personne âgée', re:/[âa]ge ?[≥>]|[≥>] ?(65|70|75|80) ans|personnes? [âa]g[ée]e|sujets? [âa]g[ée]|g[ée]riatr|beers|\b(65|70|75|80) ans|chutes?\b|d[ée]lirium|anticholinerg/i},
+    chute: {n:'Risque de chute', re:/chutes?\b(?! de| du| des| d’| d')/i},
     qt:    {n:'QT', re:/\bqtc?\b|torsade/i},
     sang:  {n:'Saignement', re:/saignement|h[ée]morrag|anticoagul|antiplaquet|warfarine|\binr\b|thrombop[ée]nie/i},
     pedia: {n:'Pédiatrie', re:/enfant|p[ée]diatr|adolescent|\bans?\b.{0,6}(< ?18|moins de 18)|< ?(12|16|18) ans/i}
@@ -3166,10 +3172,162 @@ m
   function inner(b){ var c = b.cloneNode(true); var h = c.querySelector('h4'); if (h && /m[ée]canisme|indication/i.test(h.textContent) && !/\(/.test(h.textContent)) h.remove(); return c.innerHTML; }
   function sec(cls, title, body){ return '<div class="rxt-sec '+cls+'"><div class="rxt-t">'+title+'</div>'+body+'</div>'; }
   function profile(){ return Array.prototype.map.call(root.querySelectorAll('.rxt-prof input:checked'), function(i){return i.value;}); }
+  /* ---- Alertes par profil : règles par molécule, indépendantes du texte des fiches (source de vérité : outils/profils_rx.js) ---- */
+  var G = {
+    OP:'morphine hydromorphone fentanyl tramadol oxycodone codeine tapentadol buprenorphine methadone',
+    BZ:'lorazepam benzodiazepines_cz temazepam oxazepam flurazepam diazepam midazolam',
+    Z:'zolpidem zopiclone eszopiclone',
+    ISRS:'escitalopram citalopram fluoxetine sertraline paroxetine fluvoxamine vortioxetine vilazodone',
+    IRSN:'venlafaxine desvenlafaxine duloxetine',
+    ATC:'amitriptyline nortriptyline desipramine clomipramine',
+    AP:'quetiapine risperidone aripiprazole clozapine olanzapine haloperidol paliperidone lurasidone brex-cari loxapine asenapine-ziprasidone',
+    AE:'gabapentin valproate levetiracetam lamotrigine carbamazepine phenytoine fosphenytoine topiramate lacosamide phenobarbital primidone oxcarbazepine',
+    H1:'diphenhydramine dimenhydrinate doxylamine',
+    VHA:'oxybutynine solifenacine tolterodine darifenacine trospium fesoterodine',
+    MYO:'cyclobenzaprine methocarbamol',
+    A1:'alpha1 alfuzosine tamsulosine silodosine',
+    AINS:'ains_mvl ains-rx meloxicam celecoxib',
+    SRAA:'ramipril perindopril lisinopril captopril-telmi losartan candesartan valsartan irbesartan olmesartan entresto',
+    BB:'bisoprolol metoprolol carvedilol propranolol nadolol bb-autres',
+    DIU:'furosemide bumetanide hctz thiazide-like spironolactone eplerenone amiloride',
+    BCC:'amlodipine bcc-dhp diltiazem verapamil',
+    SU:'glyburide glicazide repaglinide-glimepiride',
+    SGLT2:'empagliflozin dapagliflozin ertugliflozine',
+    IPP:'omeprazole pantoprazole esomeprazole lansoprazole rabeprazole dexlansoprazole'
+  };
+  var B23 = 'AGS Beers 2023 (guide, Polypharmacie)', PHL = 'Cours PHL6075, douleur aiguë (guide, Douleur)', KIEL = 'Kiel, UpToDate 2025 (guide, Chutes)', POLY = 'Guide, Polypharmacie — classes problématiques', MC = 'Monographie canadienne ';
+  /* [profils, groupes ou identifiants, niveau (r : éviter / contre-indiqué, j : prudence, i : facteur indirect), texte, source] */
+  var ALERTES = [
+    ['chute','OP','r','Risque de chute : opioïde = ataxie, altération psychomotrice, syncope. Antécédent de chute ou de fracture : éviter, sauf si aucune option plus sûre n’est disponible.',B23],
+    ['chute','OP','j','Nuance : la méta-analyse citée par UpToDate n’a pas montré de hausse des chutes avec les opioïdes. Beers les retient quand même : peser au cas par cas.',KIEL],
+    ['chute','BZ Z','r','Risque de chute et de fracture : antécédent de chute ou de fracture → éviter, sauf si aucune option plus sûre n’est disponible. Le risque suit la dose; une courte action n’est pas plus sûre.',B23+' · '+KIEL],
+    ['chute','ISRS IRSN ATC','r','Antidépresseur et chute : antécédent de chute ou de fracture → éviter, sauf si aucune option plus sûre n’est disponible.',B23],
+    ['chute','mirtazapine trazodone bupropion doxepine_fd','j','Les antidépresseurs, comme classe, sont associés aux chutes : évaluer la sédation et l’hypotension orthostatique.',KIEL],
+    ['chute','lemborexant daridorexant','j','Les sédatifs et hypnotiques, comme classe, sont associés aux chutes.',KIEL],
+    ['chute','AP','r','Antipsychotique et chute : antécédent de chute ou de fracture → éviter, sauf si aucune option plus sûre n’est disponible.',B23],
+    ['chute','AE','r','Antiépileptique (gabapentinoïdes inclus) et chute : antécédent de chute ou de fracture → éviter, sauf si aucune option plus sûre n’est disponible.',B23],
+    ['chute','H1 VHA','r','Anticholinergique et chute : antécédent de chute ou de fracture → éviter, sauf si aucune option plus sûre n’est disponible.',B23],
+    ['chute','MYO','r','Myorelaxant : sédation, effets anticholinergiques, ↑ du risque de fracture. Éviter chez l’aîné.',B23],
+    ['chute','baclofene tizanidine','j','Myorelaxant actif sur le SNC : compte dans le total des ≥ 3 médicaments du SNC qui augmentent chutes et fractures.',B23],
+    ['chute','A1','r','Alpha-bloquant : hypotension orthostatique et chutes. Mesurer la TA couché-debout.',POLY],
+    ['chute','SRAA BB BCC DIU hydralazine minoxidil clonidine methyldopa nitroglycerin isosorbide','j','Hypotension orthostatique plus fréquente chez l’aîné avec les antihypertenseurs et les diurétiques : mesurer la TA couché-debout, revoir après tout ajout ou toute hausse de dose.','Guide, Polypharmacie — pharmacologie du vieillissement'],
+    ['age','OP','r','≥ 65 ans : réduire la dose initiale de 25 à 50 %. Éviter la mépéridine et l’association avec une benzodiazépine. Surveiller la constipation et les chutes.',PHL],
+    ['age','OP','j','Délirium présent ou risque élevé : éviter, sauf situation précise.',B23],
+    ['age','BZ Z','r','À éviter en première ligne, quelle que soit la durée : chutes, fractures, troubles de mémoire, sédation diurne, dépendance. Aggrave le délirium.',B23+' · '+POLY],
+    ['age','H1','r','Antihistaminique de 1re génération : fortement anticholinergique (chutes, délirium, démence). Éviter; préférer la 2e génération.',B23],
+    ['age','VHA','j','Anticholinergique : confusion, rétention urinaire, constipation, vision trouble. Éviter si délirium présent ou risque élevé.',B23+' · '+POLY],
+    ['age','ATC','r','Tricyclique : anticholinergique, à éviter chez la personne âgée (confusion, rétention, chutes, hypotension orthostatique).','Beers (guide, Polyneuropathie)'],
+    ['age','ATC','j','STOPP : à cesser si démence, glaucome à angle fermé, trouble de conduction, prostatisme, constipation chronique, chutes récentes, rétention urinaire ou hypotension orthostatique.','STOPP/START v.3 (guide, Polypharmacie)'],
+    ['age','IRSN','j','STOPP : ne pas utiliser si HTA sévère (TAS > 180 ou TAD > 105 mmHg).','STOPP/START v.3 (guide, Polypharmacie)'],
+    ['age','AP','r','Surmortalité chez la personne atteinte d’un TNC; AVC, chutes, symptômes extrapyramidaux, QT. Agitation d’une démence ou d’un délirium : seulement si les mesures non pharmacologiques ont échoué et qu’il y a danger.',B23+' · '+POLY],
+    ['age','MYO','r','Myorelaxant pour plainte musculosquelettique : mal toléré et efficacité douteuse aux doses tolérées. Éviter.',B23],
+    ['age','A1','j','Hypotension orthostatique et chutes.',POLY],
+    ['age','AINS','r','Saignement digestif, insuffisance rénale, ↑ TA, décompensation cardiaque. Risque majeur avec IECA/ARA + diurétique (triple whammy).',POLY],
+    ['age','IPP','j','Au long cours : réévaluer l’indication (C. difficile, fractures, hypomagnésémie, carence en B12).',POLY],
+    ['age','SU','r','Sulfonylurée (glyburide, gliclazide, glimépiride) : hypoglycémie. Éviter en 1re ou 2e intention; si nécessaire, préférer une courte action.',B23+' · '+POLY],
+    ['age','SGLT2','j','Infections urogénitales et acidocétose euglycémique : surveiller.',B23],
+    ['age','warfarine','r','Éviter de l’amorcer pour une FA non valvulaire ou une TEV, sauf si les AOD sont contre-indiqués. Déjà en cours avec INR stables : peut être poursuivie.',B23],
+    ['age','rivaroxaban','r','Traitement au long cours (FA, TEV) : plus de saignements que l’apixaban. Éviter au profit d’une option plus sûre.',B23],
+    ['age','dabigatran','j','Plus de saignements digestifs que l’apixaban : prudence au long cours. Éviter si ClCr < 30 mL/min.',B23],
+    ['age','prasugrel ticagrelor','j','Plus de saignements majeurs que le clopidogrel, surtout ≥ 75 ans. Prasugrel ≥ 75 ans : envisager 5 mg.',B23],
+    ['age','aspirine','r','Prévention primaire : éviter de l’amorcer, envisager la déprescription. Reste indiquée en prévention secondaire.',B23],
+    ['age','digoxin','r','Éviter en 1re intention pour le contrôle de la fréquence en FA : clairance rénale diminuée, risque de toxicité.',B23],
+    ['age','testosterone','r','Éviter, sauf hypogonadisme confirmé et symptomatique.',B23],
+    ['age','famotidine prednisone dexamethasone','j','Délirium présent ou risque élevé : éviter (anti-H2, corticostéroïde oral ou parentéral).',B23],
+    ['age rein','baclofene','r','Encéphalopathie : éviter si DFGe < 60 mL/min ou dialyse. Sinon, dose minimale et surveillance de l’état mental.',B23],
+    ['age rein','ciprofloxacin','j','ClCr < 30 mL/min : réduire la dose (convulsions, confusion, rupture tendineuse).',B23],
+    ['age rein','nitrofurantoine','r','Éviter si ClCr < 30 mL/min (toxicité pulmonaire, hépatique et nerveuse).',B23],
+    ['qt','AP','r','Les antipsychotiques, comme classe, peuvent allonger le QT. Syndrome du QT long : éviter les médicaments qui l’allongent.','Guide, Délirium · Guide, Arythmies'],
+    ['qt','lurasidone','r','Ne pas associer à un médicament qui allonge le QTc.',MC+'Taro-Lurasidone, 28 août 2020'],
+    ['qt','clozapine','j','Prudence si maladie cardiovasculaire, antécédents familiaux de QT long ou autre médicament qui allonge le QTc.',MC+'Clozaril, 10 juillet 2025'],
+    ['qt','aripiprazole','j','Cas d’allongement du QT très rares; incidence comparable au placebo dans les essais.',MC+'Abilify, 11 février 2021'],
+    ['qt','brex-cari','j','Brexpiprazole : allongement du QTc plus marqué chez les femmes.',MC+'Rexulti, 23 janvier 2024'],
+    ['qt','flecainide','r','Allonge PR, QRS et QT selon la dose : suivi par ECG.',MC+'Apo-Flecainide, 13 janvier 2026'],
+    ['qt','donepezil','r','Cas d’allongement du QTc et de torsades : prudence si antécédents personnels ou familiaux, ou autre médicament qui allonge le QTc. Peut aussi ralentir le cœur.',MC+'pms-Donepezil, 14 mai 2025'],
+    ['qt','venlafaxine','r','Cas de QTc long et de torsades, même aux doses thérapeutiques : prudence si maladie cardiovasculaire, antécédents familiaux, hypokaliémie ou hypomagnésémie.',MC+'Effexor XR, 31 octobre 2023'],
+    ['qt','tacrolimus','r','Peut allonger le QT et causer des torsades : prudence si facteurs de risque ou autre médicament qui allonge le QT.',MC+'Prograf, 17 décembre 2025'],
+    ['qt','tizanidine','r','Cas d’allongement du QT et de torsades : prudence avec un autre médicament qui allonge le QT.',MC+'Apo-Tizanidine, 11 décembre 2025'],
+    ['qt','ozanimod','r','QTcF > 450 ms (homme) ou > 470 ms (femme) : avis en cardiologie avant de commencer.',MC+'Zeposia, 28 août 2024'],
+    ['qt','famotidine','j','QT long signalé en insuffisance rénale.',MC+'Teva-Famotidine, 20 juillet 2021'],
+    ['qt','loperamide','j','Abus ou surdosage : QT long et torsades. Respecter la dose maximale.',MC+'Imodium, 12 mars 2026'],
+    ['qt','ivabradine','r','Contre-indiquée si le QT est déjà long : la bradycardie peut l’aggraver et provoquer des torsades.',MC+'Lancora, 30 mai 2025'],
+    ['qt','bisoprolol','i','N’allonge pas le QTc par lui-même. Prudence avec un autre médicament qui allonge le QT; association avec le sotalol à éviter.',MC+'Apo-Bisoprolol, 8 avril 2026'],
+    ['qt','BB diltiazem verapamil digoxin','i','Ralentit la fréquence cardiaque : sur un QT long, une bradycardie persistante favorise les torsades. Surveiller la fréquence cardiaque et le QTc.','Lilly, ch. 12 (guide, Arythmies) · STOPP (guide, Polypharmacie)'],
+    ['qt','furosemide bumetanide hctz thiazide-like','i','N’allonge pas le QT directement, mais fait baisser K⁺ et Mg²⁺ : sur un QT long, l’hypokaliémie et l’hypomagnésémie favorisent les torsades. Doser et corriger.','Lilly, ch. 12 (guide, Arythmies)'],
+    ['qt','IPP','i','Au long cours : hypomagnésémie possible, qui favorise les torsades. Doser le Mg²⁺.','Lilly, ch. 12 (guide, Arythmies) · '+MC+'Pantoloc, 10 novembre 2026'],
+    ['rein','morphine','r','DFG < 30 : risquée (métabolite M6G). Préférer l’hydromorphone ou le fentanyl.',PHL],
+    ['rein','OP','j','DFG < 30 : réduire la dose et espacer les intervalles.',PHL],
+    ['rein','oxycodone','j','Concentrations plus élevées en insuffisance rénale.',MC+'Supeudol, 19 mars 2025'],
+    ['rein','methadone','j','Ajuster selon la réponse clinique.',MC+'Metadol, 20 mars 2026'],
+    ['rein','buprenorphine','j','Ajustement rarement nécessaire; prudence si ClCr < 30 mL/min (métabolites accumulés).',MC+'Suboxone, 16 mars 2023'],
+    ['rein','AINS','r','DFG < 30 : éviter. Risque majeur avec IECA/ARA + diurétique (triple whammy).',PHL+' · '+POLY],
+    ['rein','dabigatran','r','Éviter si ClCr < 30 mL/min.',B23],
+    ['rein','rivaroxaban','j','Réduire si ClCr 15–50 mL/min, éviter si < 15 mL/min.',B23],
+    ['foie','AINS','r','Cirrhose : éviter (syndrome hépatorénal, hémorragie).','Guide, Hypertension portale'],
+    ['foie','BZ OP','r','Cirrhose : prudence extrême (encéphalopathie hépatique).','Guide, Hypertension portale'],
+    ['foie','celecoxib','r','Child-Pugh 5–6 : dose la plus faible. Atteinte sévère (Child-Pugh > 9) : contre-indiqué.',MC+'Celebrex, 9 juillet 2025'],
+    ['foie sang','warfarine','j','Insuffisance hépatique modérée ou grave : effet anticoagulant accru. Surveiller l’INR.',MC+'Taro-Warfarin, 8 avril 2026'],
+    ['foie','apixaban','r','Contre-indiqué si hépatopathie avec coagulopathie et risque de saignement; non recommandé si atteinte grave; prudence en Child-Pugh A ou B.',MC+'Teva-Apixaban, 19 août 2025'],
+    ['foie','rivaroxaban','r','Contre-indiqué si hépatopathie avec coagulopathie et risque de saignement (y compris Child-Pugh B et C).',MC+'Apo-Rivaroxaban, 30 janvier 2026'],
+    ['gross','SRAA','r','Tératogène : éviter ou cesser chez toute personne enceinte ou qui essaie de le devenir.','Cours PHL6075, HTA (guide, Hypertension artérielle)'],
+    ['gross','AINS','r','Contre-indiqué au 3e trimestre.',PHL],
+    ['gross','celecoxib','r','Contre-indiqué au 3e trimestre; prudence avant. Dès environ 20 semaines : risque d’oligoamnios.',MC+'Celebrex, 9 juillet 2025'],
+    ['gross','OP','j','Court terme seulement si nécessaire : sevrage néonatal possible.',PHL],
+    ['gross allait','spironolactone','r','Contre-indiquée pendant la grossesse et l’allaitement.',MC+'Teva-Spironolactone, 29 janvier 2026'],
+    ['gross','empagliflozin','r','Ne pas utiliser; cesser si une grossesse survient.',MC+'Jardiance, 31 juillet 2025'],
+    ['gross','dabigatran','r','Éviter, sauf si le bienfait prévu l’emporte sur le risque; éviter de devenir enceinte pendant le traitement.',MC+'Pradaxa, 22 avril 2025'],
+    ['gross','rivaroxaban','r','Contre-indiqué.',MC+'Apo-Rivaroxaban, 30 janvier 2026'],
+    ['allait','rivaroxaban','r','Contre-indiqué.',MC+'Apo-Rivaroxaban, 30 janvier 2026'],
+    ['allait','celecoxib','r','Contre-indiqué.',MC+'Celebrex, 9 juillet 2025'],
+    ['gross','dolutegravir','j','Seulement si les bienfaits l’emportent sur les risques.',MC+'Tivicay, 24 octobre 2025'],
+    ['gross allait','testosterone','r','Ne pas utiliser. Éviter aussi le contact peau à peau avec le site d’application du gel : peut nuire au fœtus.',MC+'AndroGel, 1er août 2025'],
+    ['sang','ISRS IRSN','r','Altère l’agrégation plaquettaire : ↑ du risque de saignement, davantage avec AAS, AINS, warfarine ou autre anticoagulant.',MC+'Zoloft, 22 août 2023 (effet des ISRS et IRSN) · Guide, Fibrillation auriculaire'],
+    ['sang','AINS','r','↑ du risque de saignement, surtout digestif. Avec un anticoagulant : à éviter.','Guide, Fibrillation auriculaire · Guide, Arthrose'],
+    ['sang','clomipramine','j','Prudence si antécédent de trouble hémorragique.','Monographie canadienne Anafranil, révisée le 2 mai 2023'],
+    ['sang','prednisone','j','Ulcère gastroduodénal avec hémorragie possible; effet variable sur les anticoagulants oraux : surveiller l’INR.',MC+'Teva-Prednisone, 15 janvier 2025']
+  ];
+  function inG(id, g){ return g.split(' ').some(function(x){ return G[x] ? (' '+G[x]+' ').indexOf(' '+id+' ') >= 0 : x === id; }); }
+  function alertes(id, k){ return ALERTES.filter(function(a){ return a[0].split(' ').indexOf(k) >= 0 && inG(id, a[1]); }); }
+  var NIV = { r:'À éviter ou à risque', j:'Prudence', i:'Facteur indirect' };
+  function alHTML(arr){ return arr.map(function(a){ return '<div class="rxt-al '+a[2]+'"><b>'+NIV[a[2]]+'</b> '+esc(a[3])+' <span class="rxt-tag">'+esc(a[4])+'</span></div>'; }).join(''); }
+  /* Lignes de la fiche qui touchent le profil sans le nommer */
+  var INDIR = {
+    qt:    {n:'Dans la fiche — peut favoriser les torsades sur un QT long (bradycardie, K⁺ ou Mg²⁺ bas)', re:/hypokali|hypomagn|bradycard/i},
+    chute: {n:'Dans la fiche — effets qui peuvent mener à une chute', re:/hypotension|orthostat|somnol|s[ée]dati|[ée]tourdis|vertige|ataxie|syncope|confusion|hypoglyc/i}
+  };
+  /* Associations à risque parmi les molécules choisies */
+  function combos(prof){
+    var n = function(g){ return CHOSEN.filter(function(d){ return inG(d.id, g); }); }, nm = function(a){ return a.map(function(d){ return d.name.split(' (')[0]; }).join(' + '); }, r = [];
+    var op = n('OP'), bz = n('BZ'), ga = n('gabapentin'), has = function(k){ return prof.indexOf(k) >= 0; };
+    if (has('age') || has('chute')){
+      if (op.length && bz.length) r.push(['','','r',nm(op.concat(bz))+' : opioïde + benzodiazépine, ↑ du risque de surdosage. Éviter.',B23]);
+      if (op.length && ga.length) r.push(['','','r',nm(op.concat(ga))+' : opioïde + gabapentinoïde, sédation sévère et dépression respiratoire. Éviter, sauf transition ou réduction de la dose d’opioïde.',B23]);
+      var sn = n('OP BZ Z ISRS IRSN ATC AP AE MYO baclofene tizanidine'); if (sn.length >= 3) r.push(['','','r',nm(sn)+' : ≥ 3 médicaments actifs sur le SNC, ↑ des chutes et des fractures. En réduire le nombre.',B23]);
+      var ac = n('H1 VHA ATC'); if (ac.length >= 2) r.push(['','','r',nm(ac)+' : ≥ 2 anticholinergiques, ↑ du déclin cognitif, du délirium et des chutes. En réduire le nombre.',B23]);
+    }
+    if (has('age') || has('rein')){
+      var t = [n('AINS'), n('SRAA'), n('DIU')]; if (t[0].length && t[1].length && t[2].length) r.push(['','','r',nm(t[0].concat(t[1], t[2]))+' : AINS + IECA/ARA + diurétique (triple whammy), risque d’insuffisance rénale aiguë.',POLY]);
+    }
+    return r;
+  }
+  function profilHTML(d, prof, all){
+    return prof.map(function(k){
+      var al = alertes(d.id, k), m = all.filter(function(x){ return DOM[k].re.test(x.t); });
+      var ind = INDIR[k] ? all.filter(function(x){ return INDIR[k].re.test(x.t) && m.indexOf(x) < 0; }) : [];
+      var h = '<div class="rxt-dom">'+DOM[k].n+'</div>' + alHTML(al);
+      if (m.length) h += (al.length ? '<div class="rxt-sub">Dans la fiche</div>' : '') + liHTML(m);
+      if (ind.length) h += '<div class="rxt-sub">'+INDIR[k].n+'</div>' + liHTML(ind);
+      if (!al.length && !m.length) h += '<div class="rxt-al v"><b>Non documenté</b> '+(ind.length ? 'Aucune mention directe de ce profil dans la fiche.' : 'La fiche ne dit rien sur ce profil.')+' L’absence d’alerte ne veut pas dire que c’est sécuritaire : vérifier la monographie.</div>';
+      return h;
+    }).join('');
+  }
+  /* ---- fin des alertes par profil ---- */
   function render(){
     chips.innerHTML = CHOSEN.map(function(d,i){ return '<span class="rxt-chip">'+esc(d.name)+'<button type="button" data-i="'+i+'" aria-label="Retirer">×</button></span>'; }).join('');
     if (!CHOSEN.length){ out.innerHTML = ''; return; }
     var prof = profile(), html = '';
+    var cb = combos(prof);
+    if (cb.length) html += '<div class="rxt-card">'+sec('adj','Associations à risque selon le profil', alHTML(cb))+'</div>';
     if (CHOSEN.length > 1){
       var found = [];
       CHOSEN.forEach(function(a){
@@ -3189,24 +3347,19 @@ m
     }
     CHOSEN.forEach(function(d){
       var h = '<div class="rxt-card"><div class="rxt-card-h"><b>'+esc(d.name)+'</b><span>'+esc(d.cls)+'</span></div>';
+      var all = lines(d);
+      h += sec('adj', 'Alertes selon le profil', prof.length ? profilHTML(d, prof, all) : '<div class="rxt-none">Cochez un élément du profil (étape 1) pour voir les alertes.</div>');
       var mec = boxes(d, /m[ée]canisme/i), ind = boxes(d, /indication/i);
       h += sec('', 'Mécanisme', mec.length ? mec.map(function(b){ return '<div class="info-box blue">'+inner(b)+'</div>'; }).join('') : '<div class="rxt-none">Non précisé dans la fiche.</div>');
       h += sec('', 'Indications', ind.length ? '<div class="info-grid">'+ind.map(function(b){ return '<div class="info-box green">'+inner(b)+'</div>'; }).join('')+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
       var dp = panel(d,'doses') || panelByLabel(d, /dose|posologie/i);
       h += sec('', 'Doses et formes', dp ? '<div class="rxt-wrap">'+clone(dp)+'</div>' : '<div class="rxt-none">Non précisées dans la fiche.</div>');
       var adj = '';
-      var all = lines(d);
-      if (prof.length){
-        prof.forEach(function(k){
-          var m = all.filter(function(x){ return DOM[k].re.test(x.t); });
-          adj += '<div class="rxt-dom">'+DOM[k].n+'</div>' + (m.length ? liHTML(m) : '<div class="rxt-none">Rien de précisé dans la fiche — vérifier la monographie.</div>');
-        });
-      } else adj += '<div class="rxt-none">Cochez un élément du profil pour voir les lignes de la fiche qui le concernent.</div>';
       var pk = panel(d,'pk');
       if (pk){ var pkl = lines(d).filter(function(x){ return x.tab === d.tabs.pk && /m[ée]tabolisme|excr[ée]tion|clairance|[ée]limination|demi-vie/i.test(x.t); }); if (pkl.length) adj += '<div class="rxt-dom">Élimination (pharmacocinétique)</div>'+liHTML(pkl); }
       var ci = panel(d,'ci') || panelByLabel(d, /ci|contre/i);
       if (ci) adj += '<details><summary>Contre-indications et précautions (fiche complète)</summary><div class="rxt-wrap">'+clone(ci)+'</div></details>';
-      h += sec('adj', 'Ajustements selon le patient', adj);
+      h += sec('', 'Élimination et contre-indications', adj || '<div class="rxt-none">Non précisées dans la fiche.</div>');
       var ens = all.filter(function(x){ return x.tab !== d.tabs.ci && x.tab !== d.tabs.pk && TEACH.test(x.t); });
       var notes = boxes(d, /notes ips|perles ips/i);
       var eb = ens.length ? liHTML(ens) : '<div class="rxt-none">La fiche ne contient pas de point d’enseignement explicite.</div>';
@@ -3259,11 +3412,26 @@ m
       var bg = t.style.background; t.style.background = '#FBF3DB'; setTimeout(function(){ t.style.background = bg; }, 1800);
     }, 150);
   });
+  function dist(a, b){
+    var D = [], i, j; for (i = 0; i <= a.length; i++){ D[i] = [i]; for (j = 1; j <= b.length; j++) D[i][j] = i ? 0 : j; }
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++){
+      D[i][j] = Math.min(D[i-1][j]+1, D[i][j-1]+1, D[i-1][j-1]+(a[i-1] === b[j-1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) D[i][j] = Math.min(D[i][j], D[i-2][j-2]+1);
+    }
+    return D[a.length][b.length];
+  }
+  function proches(q){
+    if (q.length < 5) return [];
+    return DB.map(function(d){ return {d:d, n:Math.min.apply(null, d.search.split(/[^a-z0-9]+/).filter(function(w){ return w.length > 4; }).map(function(w){ return dist(q, w); }).concat(99))}; })
+      .filter(function(x){ return x.n <= (q.length > 7 ? 2 : 1); }).sort(function(x,y){ return x.n - y.n; }).slice(0, 5).map(function(x){ return x.d; });
+  }
+  function exact(q){ q = norm(q).trim(); return DB.some(function(d){ return d.search.indexOf(q) >= 0; }); }
   function matches(q){
     q = norm(q).trim(); if (q.length < 2) return [];
     var a = DB.filter(function(d){ return norm(d.name).indexOf(q) === 0; }).sort(function(x,y){ return x.name.length - y.name.length; });
     var b = DB.filter(function(d){ return a.indexOf(d) < 0 && d.search.indexOf(q) >= 0; });
-    return a.concat(b).slice(0, 12);
+    if (a.length || b.length) return a.concat(b).slice(0, 12);
+    return proches(q);
   }
   var cur = -1, list = [];
   function showSug(){
@@ -3276,7 +3444,7 @@ m
   function add(d){ if (d && CHOSEN.indexOf(d) < 0) CHOSEN.push(d); inp.value = ''; sug.hidden = true; render(); }
   function addAll(){
     var miss = [];
-    var amb = []; inp.value.split(',').forEach(function(q){ q = q.trim(); if (!q) return; var m = matches(q); if (m.length){ add(m[0]); var nq = norm(q); var others = m.slice(1).filter(function(d){ return norm(d.name).indexOf(nq) === 0; }); if (others.length) amb.push(q+' (aussi : '+others.map(function(d){return d.name;}).join(' · ')+')'); } else miss.push(q); });
+    var amb = []; inp.value.split(',').forEach(function(q){ q = q.trim(); if (!q) return; var m = matches(q); if (m.length && !exact(q)){ miss.push(q+' (vouliez-vous dire : '+m.map(function(d){ return d.name; }).join(' · ')+' ?)'); } else if (m.length){ add(m[0]); var nq = norm(q); var others = m.slice(1).filter(function(d){ return norm(d.name).indexOf(nq) === 0; }); if (others.length) amb.push(q+' (aussi : '+others.map(function(d){return d.name;}).join(' · ')+')'); } else miss.push(q); });
     msg.textContent = (miss.length ? 'Introuvable dans le répertoire : '+miss.join(', ')+'. ' : '') + (amb.length ? 'Plusieurs fiches possibles, la plus proche a été choisie — retirez-la et tapez le nom complet si ce n’est pas la bonne : '+amb.join(' ; ') : '') || DB.length+' molécules dans le répertoire.';
     inp.value = ''; sug.hidden = true;
   }
